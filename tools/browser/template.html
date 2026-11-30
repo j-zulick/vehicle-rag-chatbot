@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare AHC on U.S. 2006–2007 Land Cruisers with Toyota sources.">
+<title>Vehicle RAG Chatbot</title>
+<!-- CHAT_STYLE -->
+</head>
+<body>
+<main>
+  <header>
+    <h1>Land Cruiser AHC reference chat</h1>
+    <p>Compare Active Height Control on U.S. 2006 and 2007 Land Cruisers. Each supported answer links to its Toyota source.</p>
+  </header>
+  <div class="layout">
+    <section class="panel" aria-label="Ask a question">
+      <form id="form">
+        <label for="question">Question</label>
+        <textarea id="question" maxlength="300" rows="3" required></textarea>
+        <label for="market">Market</label>
+        <select id="market"><option value="us">United States</option><option value="ca">Canada</option></select>
+        <button type="submit">Find an answer</button>
+      </form>
+      <div id="examples" aria-label="Try an example"></div>
+    </section>
+    <section class="panel" id="result" aria-live="polite"></section>
+  </div>
+  <p class="foot">Toyota owner’s manuals and brochures · 2006–2007 AHC focus</p>
+</main>
+<!-- CHAT_DATA -->
+<!-- CHAT_SCRIPT -->
+</body>
+</html>
