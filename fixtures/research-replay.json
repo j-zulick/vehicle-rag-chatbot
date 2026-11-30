@@ -1,0 +1,73 @@
+[
+  {
+    "id": "local-answer",
+    "request": { "question": "Was AHC an option on the 2007 Toyota Land Cruiser?", "market": "us" },
+    "expected": { "decision": "bundled_answer", "answerStatus": "supported", "calls": [], "accepted": 0, "excluded": [] }
+  },
+  {
+    "id": "research-offer",
+    "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us" },
+    "expected": { "decision": "offer_research", "answerStatus": "partial", "calls": [], "accepted": 0, "excluded": [] }
+  },
+  {
+    "id": "verified-gap",
+    "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": {
+      "sources": [{ "id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional." }]
+    },
+    "expected": { "decision": "researched_answer", "answerStatus": "supported", "outcome": "verified", "calls": ["research", "verify"], "accepted": 1, "excluded": [] }
+  },
+  {
+    "id": "conflicting-evidence",
+    "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": {
+      "sources": [
+        { "id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional." },
+        { "id": "S2", "path": "test-land-cruiser-2008-b", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) was not offered." }
+      ]
+    },
+    "expected": { "decision": "offer_research", "answerStatus": "partial", "outcome": "conflicting_evidence", "calls": ["research", "verify", "verify"], "accepted": 0, "excluded": ["conflicting_evidence", "conflicting_evidence"] }
+  },
+  {
+    "id": "wrong-year",
+    "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": {
+      "sources": [{ "id": "S1", "path": "test-land-cruiser-2006", "quote": "For the 2006 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional." }]
+    },
+    "expected": { "decision": "offer_research", "answerStatus": "partial", "outcome": "insufficient_evidence", "calls": ["research"], "accepted": 0, "excluded": ["model_year_unconfirmed"] }
+  },
+  {
+    "id": "wrong-market",
+    "request": { "question": "Was AHC optional for the 2008 Toyota Land Cruiser?", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": {
+      "sources": [{ "id": "S1", "path": "test-land-cruiser-2008-canada", "quote": "For the 2008 Toyota Land Cruiser in Canada, Active Height Control (AHC) is optional." }]
+    },
+    "expected": { "decision": "offer_research", "answerStatus": "insufficient_evidence", "outcome": "insufficient_evidence", "calls": ["research"], "accepted": 0, "excluded": ["market_unconfirmed"] }
+  },
+  {
+    "id": "changed-quote",
+    "request": { "question": "Was AHC optional for the 2008 Toyota Land Cruiser?", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": {
+      "sources": [{ "id": "S1", "path": "test-land-cruiser-2008-changed", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional.", "drift": "quote_removed" }]
+    },
+    "expected": { "decision": "offer_research", "answerStatus": "insufficient_evidence", "outcome": "insufficient_evidence", "calls": ["research", "verify"], "accepted": 0, "excluded": ["quote_not_verified"] }
+  },
+  {
+    "id": "provider-outage",
+    "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": { "status": 503 },
+    "expected": { "decision": "offer_research", "answerStatus": "partial", "outcome": "provider_unavailable", "calls": ["research"], "accepted": 0, "excluded": [] }
+  },
+  {
+    "id": "provider-authentication",
+    "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": { "status": 403 },
+    "expected": { "decision": "offer_research", "answerStatus": "partial", "outcome": "authentication_failed", "calls": ["research"], "accepted": 0, "excluded": [] }
+  },
+  {
+    "id": "provider-timeout",
+    "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
+    "provider": { "running": true },
+    "expected": { "decision": "offer_research", "answerStatus": "partial", "outcome": "timed_out", "calls": ["research"], "accepted": 0, "excluded": [] }
+  }
+]

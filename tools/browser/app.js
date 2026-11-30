@@ -3,9 +3,34 @@ const result = document.querySelector("#result");
 const form = document.querySelector("#form");
 const question = document.querySelector("#question");
 const market = document.querySelector("#market");
+const researchEnabled = document.body.dataset.research === "enabled";
 const titles = { supported: "Answer supported", partial: "Partial answer",
   clarification_needed: "More detail needed", insufficient_evidence: "Insufficient evidence",
   out_of_scope: "Outside this collection" };
+const researchStatus = {
+  verified: "SerpVet verified a new Toyota passage. The answer includes it below.",
+  conflicting_evidence: "Verified sources conflict. The lookup left this fact unresolved.",
+  insufficient_evidence: "The lookup did not establish this fact. The bundled answer is shown.",
+  provider_unavailable: "Live research is unavailable. The bundled answer is shown.",
+  timed_out: "Live research timed out. The bundled answer is shown.",
+  authentication_failed: "SerpVet authentication failed. The bundled answer is shown.",
+  research_busy: "A lookup is already running. The bundled answer is shown.",
+};
+const exclusions = {
+  source_mismatch: "Source identity could not be confirmed",
+  invalid_quote: "Invalid quotation",
+  model_year_unconfirmed: "Requested model year could not be confirmed",
+  market_unconfirmed: "U.S. market could not be confirmed",
+  topic_unconfirmed: "Requested specification could not be confirmed",
+  verification_limit: "Verification limit reached",
+  verification_unavailable: "Source verification was unavailable",
+  verification_source_mismatch: "Verifier could not confirm source identity",
+  quote_not_verified: "Exact quote or source integrity could not be verified",
+  conflicting_evidence: "Conflicting evidence",
+  incomplete_verification: "Verification incomplete",
+  factory_source_required: "Toyota documentation required",
+};
+let revision = 0;
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -13,24 +38,91 @@ function element(tag, text) {
   return node;
 }
 
+function sourceLink(url, label) {
+  const link = element("a", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function showReceipt(receipt) {
+  const details = element("details");
+  details.append(element("summary", "Research receipt"),
+    element("p", "Bundled evidence gap · " + describeMissingLandCruiserFact(receipt.requested) + " · U.S. market"));
+  for (const [label, evidence] of [["Accepted evidence", receipt.accepted], ["Excluded evidence", receipt.excluded]]) {
+    details.append(element("h3", label));
+    if (!evidence.length) {
+      details.append(element("p", "None"));
+      continue;
+    }
+    const list = element("ul");
+    for (const row of evidence) {
+      const item = element("li");
+      if (row.url) item.append(sourceLink(row.url, row.url));
+      if (row.reason) item.append(element("p", exclusions[row.reason] ?? row.reason));
+      if (row.quote) item.append(element("p", "“" + row.quote + "”"));
+      list.append(item);
+    }
+    details.append(list);
+  }
+  result.append(details);
+}
+
+function render(route, input, current, browserStatus) {
+  const { answer, receipt, gaps } = route;
+  result.replaceChildren(element("h2", titles[answer.status]));
+  result.dataset.status = answer.status;
+  const outcome = receipt?.outcome ?? browserStatus;
+  if (outcome) result.append(element("p", researchStatus[outcome]));
+  if (!answer.citations.length) result.append(element("p", answer.output));
+  for (const citation of answer.citations) {
+    const article = element("article");
+    const label = citation.locator ? citation.title + " · " + citation.locator : citation.title;
+    article.append(element("p", citation.summary), sourceLink(citation.url, label));
+    result.append(article);
+  }
+  if (answer.citations.length && answer.missing?.length) {
+    result.append(element("p", "Unverified: " + answer.missing.map(describeMissingLandCruiserFact).join(", ") + "."));
+  }
+  if (receipt) showReceipt(receipt);
+  if (researchEnabled && gaps?.length) {
+    const choices = element("div");
+    choices.className = "research";
+    choices.append(element("p", "Ask SerpVet to look up one missing fact."));
+    for (const gap of gaps) {
+      const button = element("button", "Research " + describeMissingLandCruiserFact(gap));
+      button.type = "button";
+      button.addEventListener("click", async () => {
+        for (const item of choices.querySelectorAll("button")) item.disabled = true;
+        choices.append(element("p", "Checking sources with SerpVet…"));
+        try {
+          const response = await fetch("/api/research", {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify({ ...input, gap, optIn: true }),
+          });
+          if (current !== revision) return;
+          if (response.status === 429) return render(route, input, current, "research_busy");
+          if (!response.ok) throw new Error("Research request failed");
+          const updated = await response.json();
+          if (current === revision) render(updated, input, current);
+        } catch {
+          if (current === revision) render(route, input, current, "provider_unavailable");
+        }
+      });
+      choices.append(button);
+    }
+    result.append(choices);
+  }
+}
+
 function show() {
+  const current = ++revision;
   try {
-    const answer = landCruiserChat({ question: question.value.trim(), market: market.value, corpus });
-    result.replaceChildren(element("h2", titles[answer.status]));
-    result.dataset.status = answer.status;
-    if (!answer.citations.length) result.append(element("p", answer.output));
-    for (const citation of answer.citations) {
-      const article = element("article");
-      const source = element("a", citation.locator ? citation.title + " · " + citation.locator : citation.title);
-      source.href = citation.url;
-      source.target = "_blank";
-      source.rel = "noopener noreferrer";
-      article.append(element("p", citation.summary), source);
-      result.append(article);
-    }
-    if (answer.citations.length && answer.missing?.length) {
-      result.append(element("p", "Unverified: " + answer.missing.map(describeMissingLandCruiserFact).join(", ") + "."));
-    }
+    const input = { question: question.value.trim(), market: market.value };
+    const route = researchEnabled ? decideLandCruiserResearch({ ...input, corpus }) :
+      { answer: landCruiserChat({ ...input, corpus }) };
+    render(route, input, current);
   } catch (error) {
     result.replaceChildren(element("h2", "Check your question"), element("p", error.message));
     result.dataset.status = "invalid";
