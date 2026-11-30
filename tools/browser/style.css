@@ -21,3 +21,8 @@ form button{background:var(--accent);border-color:var(--accent);color:white;font
 a{color:var(--accent);overflow-wrap:anywhere}
 .foot{margin-top:18px;font-size:.87rem}
 @media(max-width:680px){.layout{grid-template-columns:1fr}}
+.research,details{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+.research button{margin:0 8px 8px 0;background:#edf3ec}
+details summary{cursor:pointer;font-weight:650}
+details h3{font-size:.95rem;margin-bottom:6px}
+details li{margin-bottom:8px}

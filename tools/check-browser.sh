@@ -16,6 +16,7 @@ const test = `<script>
   const buttons = document.querySelectorAll("#examples button");
   buttons[1].click();
   verify(result.dataset.status === "partial");
+  verify(!document.body.dataset.research && !result.querySelector("button"));
   verify(result.textContent.includes("2008 AHC availability"));
   buttons[2].click();
   verify(result.dataset.status === "clarification_needed");

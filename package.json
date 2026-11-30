@@ -1,6 +1,6 @@
 {
   "name": "vehicle-rag-chatbot",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "demo": "node tools/land-cruiser-chat.mjs 'Compare AHC on 2006 and 2007 Land Cruisers'",
+    "serve": "node tools/serve.mjs",
     "test": "node --test",
     "agent": "node tools/agent.mjs",
     "mcp": "node tools/agent.mjs --mcp"

@@ -3,8 +3,8 @@ set -euo pipefail
 
 repo=$GITHUB_REPOSITORY
 sha=$GITHUB_SHA
-tag=v0.2.0
-archive=vehicle-rag-chatbot-0.2.0.tar.gz
+tag=v0.3.0
+archive=vehicle-rag-chatbot-0.3.0.tar.gz
 assets=$1
 files=("$archive" verification-receipt.json SHA256SUMS vehicle-rag-chatbot-demo.html)
 expected_assets=$(printf '%s\n' "${files[@]}" | jq -R . | jq -sc sort)
@@ -20,6 +20,12 @@ current_main() {
   test "$(git ls-remote --exit-code origin refs/heads/main)" = "$sha"$'\t'refs/heads/main
 }
 current_main
+jq -e --arg sha "$sha" '
+  .version == "0.3.0" and .commit == $sha and
+  .checks == {build:"passed", tests:"passed", researchEndpoint:"passed", chrome:"passed"} and
+  .research.provider == "fixture-verified"
+' "$assets/verification-receipt.json" >/dev/null
+cmp chatbot/index.html "$assets/vehicle-rag-chatbot-demo.html"
 (cd "$assets" && sha256sum --check SHA256SUMS)
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
@@ -27,7 +33,7 @@ releases=$(gh api --paginate "repos/$repo/releases" |
   jq -sc --arg tag "$tag" '[.[][] | select(.tag_name == $tag)]')
 if [[ "$(jq length <<< "$releases")" == 0 ]]; then
   test -z "$(git ls-remote origin "refs/tags/$tag")"
-  gh release create "$tag" --repo "$repo" --target "$sha" --title 0.2.0 --draft \
+  gh release create "$tag" --repo "$repo" --target "$sha" --title 0.3.0 --draft \
     --notes-file CHANGELOG.md "${asset_paths[@]}"
 else
   test "$(jq length <<< "$releases")" = 1
