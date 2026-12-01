@@ -16,6 +16,7 @@ const test = `<script>
   verify(result.querySelectorAll(".vehicle").length === 3 && result.textContent.includes("J100"));
   verify(result.querySelector('a[href$="#page=2"]') && result.querySelector('a[href$="#page=5"]') && result.querySelector('a[href$="#page=6"]'));
   verify(result.textContent.includes("May 20, 2005"));
+  verify(result.querySelector("details").textContent.includes("land-cruiser-answer-receipt/1"));
   const buttons = document.querySelectorAll("#examples button");
   buttons[1].click();
   verify(result.dataset.status === "partial");

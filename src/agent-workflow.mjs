@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { withReviewedCatalog } from "./catalog.mjs";
+import { applyRetrievalReceipt, prepareAnswerCorpus, supabaseFromEnvironment } from "./answer-retrieval.mjs";
 import { scopeLandCruiserQuestion, retrieveLandCruiserYear, composeLandCruiserAnswer } from "./land-cruiser.mjs";
 
 const { name, version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url)));
@@ -13,8 +13,10 @@ export const workflow = {
   inputDescription: "A question and optional market. Omit to run the sample question.",
   demo: () => ({ question: "Compare AHC on 2006 and 2007 Land Cruisers", market: "us" }),
   async prepare({ question, market }) {
-    const selected = await withReviewedCatalog(corpus, process.env.VEHICLE_CATALOG_DIR);
-    return { question, market, passages: selected.passages };
+    const prepared = await prepareAnswerCorpus({ question, market, corpus }, {
+      catalogDir: process.env.VEHICLE_CATALOG_DIR, retrieval: supabaseFromEnvironment(),
+    });
+    return { question, market, passages: prepared.corpus.passages, runs: prepared.runs };
   },
   roles: {
     scope_question: input => scopeLandCruiserQuestion({ ...input, corpus }),
@@ -36,7 +38,8 @@ export const workflow = {
       } }];
     },
   ],
-  finish(_input, outcomes) {
-    return outcomes.get("scope").output.decision ?? outcomes.get("answer").output;
+  finish({ runs, market = "us" }, outcomes) {
+    const held = outcomes.get("scope").output.decision;
+    return applyRetrievalReceipt(held ? { ...held, market } : outcomes.get("answer").output, runs);
   },
 };

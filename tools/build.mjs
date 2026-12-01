@@ -4,7 +4,7 @@ import { landCruiserChat } from "../src/land-cruiser.mjs";
 const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const write = (path, content) => writeFile(new URL(`../${path}`, import.meta.url), content);
 const corpus = JSON.parse(await read("fixtures/land-cruiser.json"));
-const source = (await Promise.all(["src/feed.mjs", "src/vehicle-identity.mjs", "src/scoped-evidence.mjs", "src/land-cruiser.mjs", "src/research-decision.mjs"].map(read)))
+const source = (await Promise.all(["src/feed.mjs", "src/answer-receipt.mjs", "src/vehicle-identity.mjs", "src/scoped-evidence.mjs", "src/land-cruiser.mjs", "src/research-decision.mjs"].map(read)))
   .join("\n").replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, "");
 const example = "Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?";
 const examples = [

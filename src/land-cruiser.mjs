@@ -1,3 +1,4 @@
+import { withAnswerReceipt } from "./answer-receipt.mjs";
 import { textValue, token, webUrl } from "./feed.mjs";
 import { resolveVehicle } from "./vehicle-identity.mjs";
 import { selectScopedEvidence } from "./scoped-evidence.mjs";
@@ -124,7 +125,7 @@ export function composeLandCruiserAnswer({ market, retrieved, vehicles = [] }) {
 
 export function landCruiserChat({ question, corpus, market = "us" }) {
   const scope = scopeLandCruiserQuestion({ question, corpus, market });
-  if (scope.decision) return scope.decision;
+  if (scope.decision) return withAnswerReceipt({ ...scope.decision, market });
   const retrieved = scope.years.map((year, index) => retrieveLandCruiserYear({ year, topics: scope.topics, corpus, vehicle: scope.vehicles[index] }));
-  return composeLandCruiserAnswer({ market, retrieved, vehicles: scope.vehicles });
+  return withAnswerReceipt(composeLandCruiserAnswer({ market, retrieved, vehicles: scope.vehicles }));
 }

@@ -1,5 +1,11 @@
 # 0.3.0
 
+## 1.0.0
+
+- Stabilize the versioned answer receipt across the keyless demo, served chat, CLI, and existing MCP tool.
+- Verify catalog recovery across restarted processes and older MCP clients.
+- Document clean setup, configuration, backup and restore for the self-hostable loopback server.
+
 ## 0.5.0
 
 - Apply canonical vehicle scope before exact and keyword retrieval.

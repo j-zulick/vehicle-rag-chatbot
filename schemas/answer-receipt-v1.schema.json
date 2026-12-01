@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Toyota Land Cruiser answer receipt v1",
+  "type": "object",
+  "required": ["schema", "outcome", "scope", "evidence", "gaps", "retrieval"],
+  "properties": {
+    "schema": { "const": "land-cruiser-answer-receipt/1" },
+    "outcome": { "type": "string" },
+    "scope": { "type": "array", "items": { "$ref": "#/$defs/scope" } },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["passageId", "scope", "topic", "decision", "outcome"],
+        "properties": {
+          "passageId": { "type": "string" },
+          "scope": { "$ref": "#/$defs/scope" },
+          "topic": { "type": "string" },
+          "source": {
+            "type": "object",
+            "required": ["id", "kind"],
+            "properties": { "id": { "type": "string" }, "kind": { "type": "string" }, "url": { "type": "string" } }
+          },
+          "decision": { "type": "string" },
+          "outcome": { "type": "string" },
+          "locator": { "type": ["string", "null"] },
+          "basis": { "type": "string" }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["year", "topic"],
+        "properties": { "year": { "type": "integer" }, "topic": { "type": "string" } }
+      }
+    },
+    "retrieval": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scope", "topic", "outcome"],
+        "properties": { "scope": { "$ref": "#/$defs/scope" }, "topic": { "type": "string" }, "outcome": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "required": ["market"],
+      "properties": {
+        "market": { "type": "string" },
+        "year": { "type": "integer" },
+        "makeId": { "type": "string" },
+        "modelId": { "type": "string" },
+        "seriesId": { "type": "string" },
+        "chassisId": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

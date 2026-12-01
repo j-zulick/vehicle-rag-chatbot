@@ -117,6 +117,11 @@ function render(route, input, current, browserStatus) {
       result.append(item);
     }
   }
+  if (answer.receipt) {
+    const details = element("details");
+    details.append(element("summary", "Answer receipt"), element("pre", JSON.stringify(answer.receipt, null, 2)));
+    result.append(details);
+  }
   if (receipt) showReceipt(receipt);
   if (researchEnabled && gaps?.length) {
     const choices = element("div");

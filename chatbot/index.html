@@ -37,6 +37,8 @@ details li{margin-bottom:8px}
 
 .vehicle{font-size:.82rem;background:#edf3ec;padding:7px 10px;margin:5px 0;border-radius:4px}
 #result article p + p{margin-top:12px}
+
+#result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -137,6 +139,55 @@ function normalizeFeed(feed) {
   return { schema: "evidence-feed/1", source_id: sourceId, records };
 }
 
+function citationEvidence(citation, parent = citation) {
+  return {
+    passageId: citation.id,
+    scope: citation.scope ?? { market: "us", year: parent.year },
+    topic: parent.topic,
+    source: {
+      id: citation.source?.id ?? citation.url,
+      kind: citation.source?.kind ?? "toyota_factory",
+      title: citation.title, url: citation.url,
+      ...(citation.source?.publicationYear ? { publicationYear: citation.source.publicationYear } : {}),
+    },
+    locator: citation.locator ?? null,
+    basis: citation.basis ?? parent.basis,
+    decision: "accepted",
+    outcome: citation.outcome ?? "supported",
+  };
+}
+
+function withAnswerReceipt(answer) {
+  const { citations, status, vehicles = [], evidence = [], missing = [], forumExperience = [], retrieval = [] } = answer;
+  const accepted = citations.flatMap(citation => [
+    citationEvidence(citation),
+    ...(citation.supporting ?? []).map(row => citationEvidence(row, citation)),
+  ]);
+  const reviewed = evidence.flatMap(fact => fact.decisions.filter(row => row.decision !== "accepted").map(row => ({
+    ...row,
+    scope: vehicles.find(vehicle => vehicle.year === fact.year) ?? { market: "us", year: fact.year },
+    topic: fact.topic,
+    outcome: fact.outcome,
+  })));
+  const forum = forumExperience.map(row => ({
+    passageId: row.id, scope: row.scope, topic: "ahc_availability", source: row.source,
+    locator: row.locator, decision: "context_only", outcome: "forum_experience",
+  }));
+  const excluded = retrieval.flatMap(run => run.excluded.map(row => ({
+    passageId: row.passageId, source: { id: row.sourceId, kind: row.kind }, scope: run.scope,
+    topic: run.topic, decision: row.reason, outcome: run.outcome,
+  })));
+  return {
+    ...answer,
+    receipt: {
+      schema: "land-cruiser-answer-receipt/1", outcome: status,
+      scope: vehicles.length ? vehicles : typeof answer.market === "string" ? [{ market: answer.market }] : [],
+      evidence: [...accepted, ...reviewed, ...forum, ...excluded],
+      gaps: missing, retrieval: retrieval.map(({ scope, topic, outcome }) => ({ scope, topic, outcome })),
+    },
+  };
+}
+
 const marketNames = {
   us: /\b(?:u\.s\.?a?\.?|usa?|united states|american)(?![a-z])/i,
   ca: /\b(?:canada|canadian)\b/i,
@@ -193,8 +244,9 @@ function selectScopedEvidence({ rows, vehicle, year, topic, today }) {
       ? evidenceScopeMismatch(vehicle, row.scope)
       : "vehicle_unresolved";
     const key = JSON.stringify([row.source.id, row.locator, row.scope.chassisId ?? null, row.outcome, row.summary]);
+    const reference = { passageId: row.id, source: { id: row.source.id, kind: row.source.kind }, locator: row.locator };
     if (reason || !isReviewed(row, today) || seen.has(key)) {
-      decisions.push({ passageId: row.id, decision: reason ?? (seen.has(key) ? "duplicate" : "stale") });
+      decisions.push({ ...reference, decision: reason ?? (seen.has(key) ? "duplicate" : "stale") });
       continue;
     }
     seen.add(key);
@@ -202,7 +254,7 @@ function selectScopedEvidence({ rows, vehicle, year, topic, today }) {
   }
   const conflict = new Set(eligible.map(row => row.outcome)).size > 1;
   const stale = decisions.some(row => row.decision === "stale");
-  for (const row of eligible) decisions.push({ passageId: row.id, decision: conflict ? "conflicting" : "accepted" });
+  for (const row of eligible) decisions.push({ passageId: row.id, source: { id: row.source.id, kind: row.source.kind }, locator: row.locator, decision: conflict ? "conflicting" : "accepted" });
   return {
     outcome: conflict ? "conflicting_evidence" : eligible[0]?.outcome ?? (stale ? "stale_evidence" : "missing_evidence"),
     decisions, passages: conflict ? [] : eligible,
@@ -332,9 +384,9 @@ function composeLandCruiserAnswer({ market, retrieved, vehicles = [] }) {
 
 function landCruiserChat({ question, corpus, market = "us" }) {
   const scope = scopeLandCruiserQuestion({ question, corpus, market });
-  if (scope.decision) return scope.decision;
+  if (scope.decision) return withAnswerReceipt({ ...scope.decision, market });
   const retrieved = scope.years.map((year, index) => retrieveLandCruiserYear({ year, topics: scope.topics, corpus, vehicle: scope.vehicles[index] }));
-  return composeLandCruiserAnswer({ market, retrieved, vehicles: scope.vehicles });
+  return withAnswerReceipt(composeLandCruiserAnswer({ market, retrieved, vehicles: scope.vehicles }));
 }
 
 
@@ -471,6 +523,11 @@ function render(route, input, current, browserStatus) {
       item.append(sourceLink(row.source.url, row.source.title + " · " + row.locator));
       result.append(item);
     }
+  }
+  if (answer.receipt) {
+    const details = element("details");
+    details.append(element("summary", "Answer receipt"), element("pre", JSON.stringify(answer.receipt, null, 2)));
+    result.append(details);
   }
   if (receipt) showReceipt(receipt);
   if (researchEnabled && gaps?.length) {

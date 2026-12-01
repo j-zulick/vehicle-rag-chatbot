@@ -29,3 +29,5 @@ details li{margin-bottom:8px}
 
 .vehicle{font-size:.82rem;background:#edf3ec;padding:7px 10px;margin:5px 0;border-radius:4px}
 #result article p + p{margin-top:12px}
+
+#result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
