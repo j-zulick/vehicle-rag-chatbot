@@ -50,7 +50,7 @@ export async function runWorkflow(workflow, request, options = {}) {
     throw new TypeError("Invalid worker timeout");
   }
   const inputSha = digest(request, INPUT_LIMIT);
-  const input = workflow.prepare ? workflow.prepare(request) : request;
+  const input = workflow.prepare ? await workflow.prepare(request) : request;
   const stages = workflow.stages;
   if (stages.length > STAGE_LIMIT) throw new TypeError("Workflow exceeds its stage limit");
   const deadline = AbortSignal.timeout(45_000);
