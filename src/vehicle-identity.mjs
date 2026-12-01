@@ -14,6 +14,10 @@ export function resolveVehicle({ question, year, market, identity }) {
   if (chassisId && (!chassis || (year && (!rule || rule.seriesId !== chassis.seriesId)))) {
     return { status: "clarification_needed", reason: chassis ? "chassis_year_conflict" : "unknown_chassis", year, market, chassisId };
   }
+  const series = question.match(/\b(?:LC|J)(100|200|250)\b/i)?.[1];
+  if (series && rule && rule.seriesId !== "J" + series) {
+    return { status: "clarification_needed", reason: "series_year_conflict", year, market };
+  }
   const alias = identity.aliases.find(label => question.toLowerCase().includes(label));
   if (!rule && !chassis) return { status: "unresolved", reason: "no_reviewed_market_year_rule", year, market };
   const modelId = chassis?.modelId ?? rule.modelId;

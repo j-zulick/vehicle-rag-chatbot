@@ -26,7 +26,7 @@ current_main() {
 current_main
 jq -e --arg sha "$sha" --arg version "$version" '
   .version == $version and .commit == $sha and
-  .checks == {build:"passed", tests:"passed", researchEndpoint:"passed", chrome:"passed"} and
+  .checks == {build:"passed", tests:"passed", researchEndpoint:"passed", chrome:"passed", retrieval:"passed", normalization:"passed"} and
   .research.provider == "fixture-verified"
 ' "$assets/verification-receipt.json" >/dev/null
 cmp chatbot/index.html "$assets/$demo"

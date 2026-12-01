@@ -1,6 +1,6 @@
 {
   "name": "vehicle-rag-chatbot",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,7 @@
     "serve": "node tools/serve.mjs",
     "test": "node --test",
     "agent": "node tools/agent.mjs",
-    "mcp": "node tools/agent.mjs --mcp"
+    "mcp": "node tools/agent.mjs --mcp",
+    "evaluate": "node tools/evaluate-retrieval.mjs"
   }
 }

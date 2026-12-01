@@ -1,5 +1,11 @@
 # 0.3.0
 
+## 0.5.0
+
+- Apply canonical vehicle scope before exact and keyword retrieval.
+- Distinguish Toyota factory sources from reviewed forum experience and record citation recheck holds.
+- Add a bounded normalization dry run, labeled evaluation and disposable database migration check.
+
 ## 0.4.0
 
 - Compare U.S. 2005–2007 factory AHC with Toyota’s brochures and May 2005 announcement for model year 2006.
