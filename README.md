@@ -68,6 +68,8 @@ npm run mcp --silent
 
 The local chat is at `http://127.0.0.1:8789/`. Open `chatbot/index.html` directly for the downloadable experience. The stdio MCP tool is `answer_land_cruiser` and accepts a question plus an optional market. The CLI accepts a question and `--market us`. The existing optional SerpVet research path is covered by offline replays and uses its existing project binding when configured. [Release history](CHANGELOG.md)
 
+The versioned answer receipt is available in the browser’s **Answer receipt** panel, the CLI’s `receipt` field, and the MCP run’s `result.receipt`. Every cited passage carries its vehicle scope, source identity, locator where available, decision, and outcome. [Self-hosting and upgrades](docs/OPERATIONS.md) · [Receipt schema](schemas/answer-receipt-v1.schema.json)
+
 ### Store and replay reviewed evidence
 
 Extract a bundled passage to inspect the catalog format, then save it to a private directory. The `save` command is for operator-reviewed evidence. It validates record shape and scope fields. Source accuracy remains part of the review.

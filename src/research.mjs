@@ -1,3 +1,4 @@
+import { withAnswerReceipt } from "./answer-receipt.mjs";
 import { composeLandCruiserAnswer } from "./land-cruiser.mjs";
 import { decideLandCruiserResearch } from "./research-decision.mjs";
 import { ResearchUnavailable } from "./serpvet.mjs";
@@ -145,6 +146,6 @@ export async function researchLandCruiser(input, adapter, { timeoutMs = 85_000 }
     ...gap, title: "Toyota source verified by SerpVet", url: row.url, summary: row.quote, basis: "verified_exact_quote" }));
   const missing = route.answer.missing.filter(item => item !== gap);
   return { ...route, decision: "researched_answer", gaps: missing, receipt,
-    answer: composeLandCruiserAnswer({ market: "us", vehicles: route.answer.vehicles, retrieved: [{ citations: [...route.answer.citations, ...citations], missing, evidence: route.answer.evidence }] }),
+    answer: withAnswerReceipt(composeLandCruiserAnswer({ market: "us", vehicles: route.answer.vehicles, retrieved: [{ citations: [...route.answer.citations, ...citations], missing, evidence: route.answer.evidence }] })),
   };
 }
