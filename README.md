@@ -40,6 +40,21 @@ The live resolver returned the full-size family for 2007 U.S. Land Cruiser with 
 
 The Automotive snapshot contains **6,016 embedded IH8MUD rows across 3,722 distinct URLs**. **Seven** rows have both canonical model and series IDs, and **one** row has a chassis ID. These counts describe populated corpus coverage. The reviewed identity fixture and Toyota evidence example run independently of the forum index.
 
+## Scoped retrieval and measured coverage
+
+The optional server adapter checks the Supabase vehicle resolver first, then filters a reviewed passage sample by canonical make, model, series, market, model year and topic. It rechecks returned scope before keyword ranking. Toyota factory evidence can support an equipment answer. Reviewed forum experience appears separately and retains its source kind in the receipt.
+
+| Seven labeled fixture queries | Exact filters | Exact filters and keyword ranking |
+| --- | ---: | ---: |
+| Resolver coverage | 4/7 | 4/7 |
+| Correct-passage recall | 4/4 | 4/4 |
+| Wrong-scope exclusions across queries | 20 | 20 |
+| Correct holds | 4/4 | 4/4 |
+
+The normalization dry run accepted 2 of 6 reviewed fixture inputs, deduplicated 1, and held 3 as unresolved. Vector ranking was outside this run. A citation recheck distinguishes a changed source revision, a missing passage, and unavailable verification. The fixture confirms each hold. [Pilot setup and replay](docs/SCOPED-RETRIEVAL.md)
+
+The live read-only Supabase check inspected the seven rows with canonical model and series populated. None of those rows supplied both `market` and `year` metadata keys. The table sample and live resolver checks are separate from the offline retrieval metrics. The new reviewed-passage table and hosted adapter acceptance are pending an approved deployment target.
+
 ## Run locally
 
 Use Node.js 22 or newer. No package install is required.

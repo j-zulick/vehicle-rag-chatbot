@@ -34,6 +34,11 @@ jobs:
         env:
           SCREENSHOT_PATH: ${{ runner.temp }}/land-cruiser-demo.png
         run: bash tools/check-browser.sh
+      - name: Replay scoped retrieval and normalization
+        run: |
+          node tools/evaluate-retrieval.mjs > "$RUNNER_TEMP/retrieval-evaluation.json"
+          npm install --prefix "$RUNNER_TEMP/pglite" --no-audit --no-fund --ignore-scripts @electric-sql/pglite@0.5.16
+          node tools/check-normalization-sql.mjs "$RUNNER_TEMP/pglite/node_modules/@electric-sql/pglite/dist/index.js" > "$RUNNER_TEMP/normalization-sql.json"
       - id: package
         name: Package the exact source and verification receipt
         run: bash tools/package-release.sh "$RUNNER_TEMP" "$GITHUB_SHA" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

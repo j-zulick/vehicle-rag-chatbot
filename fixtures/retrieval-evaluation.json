@@ -1,0 +1,19 @@
+{
+  "sample": [
+    {"id":"exact","modelText":"Land Cruiser","market":"us","year":2007,"fingerprint":"sample-one"},
+    {"id":"duplicate","modelText":"LandCruiser","market":"us","year":2007,"fingerprint":"sample-one"},
+    {"id":"alias","modelText":"UZJ100","market":"us","year":2007,"fingerprint":"sample-two"},
+    {"id":"no-market","modelText":"Land Cruiser","year":2007,"fingerprint":"sample-three"},
+    {"id":"label-only","modelText":"Land Cruiser","market":"us","fingerprint":"sample-four"},
+    {"id":"conflict","modelText":"Land Cruiser UZJ100","market":"us","year":2024,"fingerprint":"sample-five"}
+  ],
+  "queries": [
+    {"id":"exact","question":"Was AHC factory offered on the 2005 U.S. Land Cruiser?","expected":["lc-2005-ahc-availability"],"outcome":"retrieved","resolved":true},
+    {"id":"alias","question":"Was AHC offered on the 2007 UZJ100?","expected":["lc-2007-ahc-availability"],"outcome":"retrieved","resolved":true},
+    {"id":"ambiguous","question":"Was AHC offered on the Land Cruiser?","expected":[],"outcome":"vehicle_hold","resolved":false},
+    {"id":"wrong-market","question":"Was AHC offered on the 2006 Canadian Land Cruiser?","expected":[],"outcome":"vehicle_hold","resolved":false},
+    {"id":"wrong-year","question":"Was AHC offered on the 2024 U.S. Land Cruiser?","expected":[],"outcome":"missing_evidence","resolved":true},
+    {"id":"chassis-conflict","question":"Was AHC offered on the 2024 U.S. Land Cruiser UZJ100?","expected":[],"outcome":"vehicle_hold","resolved":false},
+    {"id":"match-with-decoys","question":"Was AHC offered on the 2006 U.S. Land Cruiser?","expected":["lc-2006-ahc-availability","lc-2006-ahc-announcement"],"outcome":"retrieved","resolved":true}
+  ]
+}

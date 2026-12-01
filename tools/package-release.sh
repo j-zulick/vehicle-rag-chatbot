@@ -18,8 +18,9 @@ jq --exit-status '.result != null and (.trace | length > 0)' "$assets/agent-rece
 jq --exit-status '.status == "supported" and ([.citations[].outcome] == ["not_offered","offered_as_option","offered_as_option"])' "$assets/demo-receipt.json" >/dev/null
 jq --null-input --arg version "$version" --arg commit "$sha" --arg ci "$ci" \
   --slurpfile agent "$assets/agent-receipt.json" --slurpfile research "$assets/research-receipt.json" \
-  --slurpfile demo "$assets/demo-receipt.json" \
-  '{version:$version,commit:$commit,ci:$ci,checks:{build:"passed",tests:"passed",researchEndpoint:"passed",chrome:"passed"},agent:$agent[0],research:$research[0],demo:$demo[0]}' \
+  --slurpfile demo "$assets/demo-receipt.json" --slurpfile evaluation "$assets/retrieval-evaluation.json" \
+  --slurpfile normalization "$assets/normalization-sql.json" \
+  '{version:$version,commit:$commit,ci:$ci,checks:{build:"passed",tests:"passed",researchEndpoint:"passed",chrome:"passed",retrieval:"passed",normalization:"passed"},agent:$agent[0],research:$research[0],demo:$demo[0],evaluation:$evaluation[0],normalization:$normalization[0]}' \
   > "$assets/verification-receipt.json"
 git archive --format=tar --prefix="$name/" HEAD | gzip -n > "$assets/$archive"
 cp chatbot/index.html "$assets/$demo"

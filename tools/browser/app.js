@@ -109,6 +109,14 @@ function render(route, input, current, browserStatus) {
       }
     }
   }
+  if (answer.forumExperience?.length) {
+    result.append(element("h3", "Forum experience"));
+    for (const row of answer.forumExperience) {
+      const item = element("p", row.summary + " ");
+      item.append(sourceLink(row.source.url, row.source.title + " · " + row.locator));
+      result.append(item);
+    }
+  }
   if (receipt) showReceipt(receipt);
   if (researchEnabled && gaps?.length) {
     const choices = element("div");

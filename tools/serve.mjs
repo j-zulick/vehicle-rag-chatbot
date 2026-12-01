@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { answerWithRetrieval, supabaseFromEnvironment } from "../src/answer-retrieval.mjs";
 import { withReviewedCatalog } from "../src/catalog.mjs";
 import { decideLandCruiserResearch } from "../src/research-decision.mjs";
 import { researchLandCruiser } from "../src/research.mjs";
@@ -21,7 +22,7 @@ const json = (res, status, value) => {
   res.end(JSON.stringify(value));
 };
 
-export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CATALOG_DIR } = {}) {
+export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CATALOG_DIR, retrieval } = {}) {
   let active = false;
   return createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, async (req, res) => {
     const expectedHost = loopback + ":" + req.socket.localPort;
@@ -55,6 +56,13 @@ export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CAT
     }
 
     const { question, market, gap, optIn } = request;
+    if (req.url === "/api/answer") {
+      try {
+        return json(res, 200, await answerWithRetrieval({ question, market, corpus }, { catalogDir, retrieval }));
+      } catch {
+        return json(res, 400, { error: "answer_unavailable" });
+      }
+    }
     let selectedCorpus;
     try {
       selectedCorpus = await withReviewedCatalog(corpus, catalogDir);
@@ -64,7 +72,6 @@ export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CAT
     const input = { question, market, gap, optIn, corpus: selectedCorpus };
     try {
       const route = decideLandCruiserResearch(input);
-      if (req.url === "/api/answer") return json(res, 200, route);
       if (optIn !== true) return json(res, 400, { error: "opt_in_required" });
       if (!route.gaps?.some(item => item.year === gap?.year && item.topic === gap?.topic)) return json(res, 200, route);
     } catch {
@@ -89,7 +96,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     endpoint: process.env.SERPVET_CALL_URL,
     token: process.env.SERPVET_PROJECT_TOKEN,
   });
-  createChatServer(adapter).listen(port, loopback, () => {
+  createChatServer(adapter, { retrieval: supabaseFromEnvironment() }).listen(port, loopback, () => {
     console.log(`Chat at http://${loopback}:${port}/ · SerpVet ${adapter ? "configured" : "unavailable"}`);
   });
 }
