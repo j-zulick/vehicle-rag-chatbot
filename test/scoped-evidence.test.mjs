@@ -48,6 +48,11 @@ test("catalog persistence is available to a restarted CLI and the outage path ci
   const restarted = readFromNewProcess();
   assert.equal(restarted.citations.length, 1);
   assert.ok(restarted.evidence[0].decisions.some(row => row.decision === "duplicate"));
+  const agent = JSON.parse(execFileSync(process.execPath, ["tools/agent.mjs", "-"], {
+    input: JSON.stringify({ question: availability }), encoding: "utf8",
+    env: { ...process.env, VEHICLE_CATALOG_DIR: directory },
+  }));
+  assert.deepEqual(agent.result, restarted);
   const recovered = await withReviewedCatalog(withoutReviewed, directory);
   const outcome = await researchLandCruiser({
     question: "Compare AHC options on the 2007 and 2008 Land Cruisers", corpus: recovered,
