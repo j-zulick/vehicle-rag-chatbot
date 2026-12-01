@@ -2,9 +2,9 @@
 
 **Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?**
 
-![The keyless demo showing J100 vehicle scope and Toyota citations for model years 2005, 2006, and 2007](https://github.com/j-zulick/toyots-land-cruiser-rag-chatbot/releases/download/v0.4.0/land-cruiser-demo.png)
+![The keyless demo showing J100 vehicle scope and Toyota citations for model years 2005, 2006, and 2007](https://github.com/j-zulick/vehicle-rag-chatbot/releases/download/v0.4.0/land-cruiser-demo.png)
 
-[Download the keyless HTML demo](https://github.com/j-zulick/toyots-land-cruiser-rag-chatbot/releases/latest/download/toyots-land-cruiser-rag-chatbot-demo.html) and open it in a browser. The page runs from the downloaded file with no account, API key, or server.
+[Download the keyless HTML demo](https://github.com/j-zulick/vehicle-rag-chatbot/releases/latest/download/vehicle-rag-chatbot-demo.html) and open it in a browser. The page runs from the downloaded file with no account, API key, or server.
 
 | U.S. model year | Factory AHC | Toyota evidence |
 | --- | --- | --- |
