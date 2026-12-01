@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { withReviewedCatalog } from "../src/catalog.mjs";
 import { decideLandCruiserResearch } from "../src/research-decision.mjs";
 import { researchLandCruiser } from "../src/research.mjs";
 import { createSerpVetAdapter } from "../src/serpvet.mjs";
@@ -20,7 +21,7 @@ const json = (res, status, value) => {
   res.end(JSON.stringify(value));
 };
 
-export function createChatServer(adapter) {
+export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CATALOG_DIR } = {}) {
   let active = false;
   return createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, async (req, res) => {
     const expectedHost = loopback + ":" + req.socket.localPort;
@@ -29,13 +30,13 @@ export function createChatServer(adapter) {
       res.writeHead(200, { ...headers, "content-type": "text/html; charset=utf-8" });
       return res.end(html);
     }
-    if (req.method !== "POST" || req.url !== "/api/research") return json(res, 404, { error: "not_found" });
+    if (req.method !== "POST" || !["/api/answer", "/api/research"].includes(req.url)) return json(res, 404, { error: "not_found" });
     if (req.headers.origin !== "http://" + expectedHost ||
         req.headers["content-type"]?.split(";")[0] !== "application/json") {
       return json(res, 403, { error: "same_origin_json_required" });
     }
 
-    let input;
+    let request;
     try {
       let length = 0;
       const chunks = [];
@@ -47,15 +48,28 @@ export function createChatServer(adapter) {
         }
         chunks.push(chunk);
       }
-      const { question, market, gap, optIn } = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-      input = { question, market, gap, optIn, corpus };
-      if (optIn !== true) return json(res, 400, { error: "opt_in_required" });
-      const route = decideLandCruiserResearch(input);
-      if (!route.gaps?.some(item => item.year === gap?.year && item.topic === gap?.topic)) return json(res, 200, route);
+      request = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+      if (!request || typeof request !== "object" || Array.isArray(request)) throw new TypeError("Expected a question object");
     } catch {
       return json(res, 400, { error: "invalid_question" });
     }
 
+    const { question, market, gap, optIn } = request;
+    let selectedCorpus;
+    try {
+      selectedCorpus = await withReviewedCatalog(corpus, catalogDir);
+    } catch {
+      return json(res, 503, { error: "catalog_unavailable" });
+    }
+    const input = { question, market, gap, optIn, corpus: selectedCorpus };
+    try {
+      const route = decideLandCruiserResearch(input);
+      if (req.url === "/api/answer") return json(res, 200, route);
+      if (optIn !== true) return json(res, 400, { error: "opt_in_required" });
+      if (!route.gaps?.some(item => item.year === gap?.year && item.topic === gap?.topic)) return json(res, 200, route);
+    } catch {
+      return json(res, 400, { error: "invalid_question" });
+    }
     if (active) return json(res, 429, { error: "research_busy" });
     active = true;
     try {

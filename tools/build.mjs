@@ -4,14 +4,16 @@ import { landCruiserChat } from "../src/land-cruiser.mjs";
 const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const write = (path, content) => writeFile(new URL(`../${path}`, import.meta.url), content);
 const corpus = JSON.parse(await read("fixtures/land-cruiser.json"));
-const source = (await Promise.all(["src/feed.mjs", "src/land-cruiser.mjs", "src/research-decision.mjs"].map(read)))
+const source = (await Promise.all(["src/feed.mjs", "src/vehicle-identity.mjs", "src/scoped-evidence.mjs", "src/land-cruiser.mjs", "src/research-decision.mjs"].map(read)))
   .join("\n").replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, "");
-const example = "Compare AHC on 2006 and 2007 Land Cruisers";
+const example = "Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?";
 const examples = [
   { question: example, market: "us", status: "supported" },
   { question: "Compare AHC options on 2007 and 2008 Land Cruisers", market: "us", status: "partial" },
   { question: "What are the AHC height modes?", market: "us", status: "clarification_needed" },
   { question: "How do I bleed the AHC on my 2007 Land Cruiser?", market: "us", status: "insufficient_evidence" },
+  { question: "What series is the 2024 U.S. Land Cruiser?", market: "us", status: "supported" },
+  { question: "Is a 2024 U.S. Land Cruiser with chassis UZJ100 a 250 series?", market: "us", status: "clarification_needed" },
 ];
 for (const { question, market, status } of examples) {
   if (landCruiserChat({ question, market, corpus }).status !== status) throw new Error(question);
