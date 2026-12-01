@@ -2,15 +2,6 @@
   "market": "us",
   "records": [
     {
-      "id": "lc-2006-ahc-availability",
-      "year": 2006,
-      "topic": "ahc_availability",
-      "text": "Toyota offered height control as factory equipment in selected U.S. 2006 Land Cruiser option packages. That model-year listing does not establish what is fitted to an individual vehicle.",
-      "title": "Toyota U.S. 2006 Land Cruiser eBrochure",
-      "url": "https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf",
-      "locator": "Options and packages, p. 5"
-    },
-    {
       "id": "lc-2006-ahc-modes",
       "year": 2006,
       "topic": "ahc_modes",
@@ -18,15 +9,6 @@
       "title": "Toyota 2006 Land Cruiser Owner’s Manual (OM60B63U)",
       "url": "https://manuals.plus/m/62b52b44cc218e46208a86142fcd3ad15bb08b54329e818890d829c6264e8c8f.pdf",
       "locator": "Active height control suspension, Vehicle height modes"
-    },
-    {
-      "id": "lc-2007-ahc-availability",
-      "year": 2007,
-      "topic": "ahc_availability",
-      "text": "Toyota lists AHC as an option for the U.S. 2007 Land Cruiser, paired with Adaptive Variable Suspension and automatic load leveling. Check individual vehicle equipment separately.",
-      "title": "Toyota U.S. 2007 Land Cruiser eBrochure",
-      "url": "https://xr793.com/wp-content/uploads/2025/02/2007-Toyota-Land-Cruiser-Specs.pdf",
-      "locator": "Options, p. 6"
     },
     {
       "id": "lc-2007-ahc-modes",
@@ -76,6 +58,161 @@
       "text": "Toyota describes the U.S. 2025 Land Cruiser as the second model year of the 250-series redesign.",
       "title": "2025 Toyota Land Cruiser",
       "url": "https://pressroom.toyota.com/vehicle/2025-toyota-land-cruiser/"
+    }
+  ],
+  "identity": {
+    "make": "Toyota",
+    "models": [
+      {
+        "id": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "makeId": "TOYOTA",
+        "family": "Land Cruiser",
+        "name": "Land Cruiser (full-size)"
+      },
+      {
+        "id": "TOYOTA_LAND_CRUISER_PRADO",
+        "makeId": "TOYOTA",
+        "family": "Land Cruiser",
+        "name": "Land Cruiser (250 series)"
+      }
+    ],
+    "aliases": [
+      "land cruiser",
+      "landcruiser",
+      "lc100",
+      "lc250"
+    ],
+    "chassis": [
+      {
+        "id": "UZJ100",
+        "modelId": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "seriesId": "J100"
+      }
+    ],
+    "rules": [
+      {
+        "market": "us",
+        "from": 1998,
+        "to": 2007,
+        "modelId": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "seriesId": "J100"
+      },
+      {
+        "market": "us",
+        "from": 2021,
+        "to": 2021,
+        "modelId": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "seriesId": "J200"
+      },
+      {
+        "market": "us",
+        "from": 2024,
+        "to": 2025,
+        "modelId": "TOYOTA_LAND_CRUISER_PRADO",
+        "seriesId": "J250"
+      }
+    ]
+  },
+  "passages": [
+    {
+      "id": "lc-2005-ahc-availability",
+      "topic": "ahc_availability",
+      "scope": {
+        "makeId": "TOYOTA",
+        "modelId": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "market": "us",
+        "year": 2005,
+        "seriesId": "J100"
+      },
+      "source": {
+        "id": "lc-2005-brochure",
+        "title": "Toyota U.S. 2005 Land Cruiser eBrochure",
+        "url": "https://www.auto-brochures.com/makes/Toyota/Land%20Cruiser/Toyota_US%20LandCruiser_2005.pdf#page=2",
+        "kind": "toyota_factory",
+        "modelYear": 2005
+      },
+      "locator": "Packages and options, PDF p. 2, and suspension specifications, PDF p. 3",
+      "summary": "2005 Land Cruiser · No factory AHC offering. Toyota’s U.S. option list omits AHC, and its suspension specifications describe front torsion bars and rear coil springs.",
+      "outcome": "not_offered",
+      "review": {
+        "state": "reviewed"
+      }
+    },
+    {
+      "id": "lc-2006-ahc-availability",
+      "topic": "ahc_availability",
+      "scope": {
+        "makeId": "TOYOTA",
+        "modelId": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "market": "us",
+        "year": 2006,
+        "seriesId": "J100"
+      },
+      "source": {
+        "id": "lc-2006-brochure",
+        "title": "Toyota U.S. 2006 Land Cruiser eBrochure",
+        "url": "https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf#page=5",
+        "kind": "toyota_factory",
+        "modelYear": 2006,
+        "publicationYear": 2005
+      },
+      "locator": "Option combinations, p. 5",
+      "summary": "2006 Land Cruiser · Factory AHC was introduced as an option. The brochure lists four-wheel height control in selected option combinations.",
+      "outcome": "offered_as_option",
+      "review": {
+        "state": "reviewed"
+      }
+    },
+    {
+      "id": "lc-2006-ahc-announcement",
+      "topic": "ahc_availability",
+      "scope": {
+        "makeId": "TOYOTA",
+        "modelId": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "market": "us",
+        "year": 2006,
+        "seriesId": "J100"
+      },
+      "source": {
+        "id": "lc-2006-press-announcement",
+        "title": "Toyota’s 2006 Land Cruiser announcement",
+        "url": "https://www.autointell.com/News-2005/May-2005/May-2005-4/May-25-05-p10.htm",
+        "kind": "toyota_factory",
+        "modelYear": 2006,
+        "publicationYear": 2005
+      },
+      "locator": "Equipment changes, May 20, 2005",
+      "summary": "Toyota announced the new optional hydraulic height-control system on May 20, 2005, for the 2006 Land Cruiser.",
+      "outcome": "offered_as_option",
+      "review": {
+        "state": "reviewed"
+      },
+      "supplemental": true
+    },
+    {
+      "id": "lc-2007-ahc-availability",
+      "topic": "ahc_availability",
+      "scope": {
+        "makeId": "TOYOTA",
+        "modelId": "TOYOTA_LAND_CRUISER_FULLSIZE",
+        "market": "us",
+        "year": 2007,
+        "seriesId": "J100"
+      },
+      "source": {
+        "id": "lc-2007-brochure",
+        "title": "Toyota U.S. 2007 Land Cruiser eBrochure",
+        "url": "https://cdn.dealereprocess.org/cdn/brochures/toyota/2007-landcruiser.pdf#page=6",
+        "kind": "toyota_factory",
+        "modelYear": 2007,
+        "publicationYear": 2006
+      },
+      "locator": "Options, p. 6",
+      "summary": "2007 Land Cruiser · Factory AHC was offered as an option alongside Adaptive Variable Suspension and automatic load leveling.",
+      "outcome": "offered_as_option",
+      "review": {
+        "state": "reviewed"
+      }
     }
   ]
 }

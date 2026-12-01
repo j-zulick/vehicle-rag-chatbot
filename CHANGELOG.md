@@ -1,10 +1,18 @@
 # 0.3.0
 
+## 0.4.0
+
+- Compare U.S. 2005–2007 factory AHC with Toyota’s brochures and May 2005 announcement for model year 2006.
+- Resolve the vehicle first, display its series, and hold conflicting chassis and model-year requests.
+- Persist reviewed passages locally with duplicate, staleness, and scope checks.
+
+## 0.3.0
+
 - Offer a lookup when a U.S. Land Cruiser question has a gap in the bundled evidence. Each opt-in sends one model year and topic to SerpVet from the local server.
 - Check Toyota factory sources against SerpVet’s live exact-quote verification and the requested model year, market, and topic. Preserve the bundled answer on conflicts, weak evidence, or provider failures.
 - Show a research receipt with source URLs and evidence decisions. Verify the optional provider path with synthetic fixtures. Live SerpVet acceptance is pending.
 
-# 0.2.0
+## 0.2.0
 
 Code-first agent release for Vehicle RAG Chatbot. Adds a coordinator, bounded worker roles, a replayable JSON receipt, an MCP tool and optional model ordering. The verified agent path runs without workflow orchestration setup.
 

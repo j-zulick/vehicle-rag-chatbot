@@ -1,6 +1,6 @@
 {
-  "name": "vehicle-rag-chatbot",
-  "version": "0.3.0",
+  "name": "toyots-land-cruiser-rag-chatbot",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "demo": "node tools/land-cruiser-chat.mjs 'Compare AHC on 2006 and 2007 Land Cruisers'",
+    "demo": "node tools/land-cruiser-chat.mjs 'Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?'",
     "serve": "node tools/serve.mjs",
     "test": "node --test",
     "agent": "node tools/agent.mjs",

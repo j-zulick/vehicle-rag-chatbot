@@ -3,10 +3,14 @@ set -euo pipefail
 
 repo=$GITHUB_REPOSITORY
 sha=$GITHUB_SHA
-tag=v0.3.0
-archive=vehicle-rag-chatbot-0.3.0.tar.gz
+version=$(node -p 'require("./package.json").version')
+name=$(node -p 'require("./package.json").name')
+tag="v$version"
+archive="$name-$version.tar.gz"
+demo="$name-demo.html"
+[[ "$repo" == "j-zulick/$name" ]] || { echo "Unexpected release destination." >&2; exit 1; }
 assets=$1
-files=("$archive" verification-receipt.json SHA256SUMS vehicle-rag-chatbot-demo.html)
+files=("$archive" verification-receipt.json SHA256SUMS "$demo" land-cruiser-demo.png)
 expected_assets=$(printf '%s\n' "${files[@]}" | jq -R . | jq -sc sort)
 assets=$(cd "$assets" && pwd)
 asset_paths=()
@@ -20,12 +24,12 @@ current_main() {
   test "$(git ls-remote --exit-code origin refs/heads/main)" = "$sha"$'\t'refs/heads/main
 }
 current_main
-jq -e --arg sha "$sha" '
-  .version == "0.3.0" and .commit == $sha and
+jq -e --arg sha "$sha" --arg version "$version" '
+  .version == $version and .commit == $sha and
   .checks == {build:"passed", tests:"passed", researchEndpoint:"passed", chrome:"passed"} and
   .research.provider == "fixture-verified"
 ' "$assets/verification-receipt.json" >/dev/null
-cmp chatbot/index.html "$assets/vehicle-rag-chatbot-demo.html"
+cmp chatbot/index.html "$assets/$demo"
 (cd "$assets" && sha256sum --check SHA256SUMS)
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
@@ -33,7 +37,7 @@ releases=$(gh api --paginate "repos/$repo/releases" |
   jq -sc --arg tag "$tag" '[.[][] | select(.tag_name == $tag)]')
 if [[ "$(jq length <<< "$releases")" == 0 ]]; then
   test -z "$(git ls-remote origin "refs/tags/$tag")"
-  gh release create "$tag" --repo "$repo" --target "$sha" --title 0.3.0 --draft \
+  gh release create "$tag" --repo "$repo" --target "$sha" --title "$version" --draft \
     --notes-file CHANGELOG.md "${asset_paths[@]}"
 else
   test "$(jq length <<< "$releases")" = 1

@@ -6,7 +6,7 @@ const market = document.querySelector("#market");
 const researchEnabled = document.body.dataset.research === "enabled";
 const titles = { supported: "Answer supported", partial: "Partial answer",
   clarification_needed: "More detail needed", insufficient_evidence: "Insufficient evidence",
-  out_of_scope: "Outside this collection" };
+  out_of_scope: "Outside this collection", conflicting_evidence: "Conflicting evidence", stale_evidence: "Evidence review needed" };
 const researchStatus = {
   verified: "SerpVet verified a new Toyota passage. The answer includes it below.",
   conflicting_evidence: "Verified sources conflict. The lookup left this fact unresolved.",
@@ -75,15 +75,39 @@ function render(route, input, current, browserStatus) {
   result.dataset.status = answer.status;
   const outcome = receipt?.outcome ?? browserStatus;
   if (outcome) result.append(element("p", researchStatus[outcome]));
+  for (const vehicle of answer.vehicles ?? []) {
+    if (vehicle.status !== "resolved") continue;
+    const detail = [vehicle.year, vehicle.make, vehicle.modelFamily, vehicle.market.toUpperCase(), vehicle.seriesId, vehicle.chassisId].filter(Boolean);
+    const reasons = {
+      explicit_chassis: "Exact chassis match",
+      alias_and_market_year: "Name and market-year match",
+      market_year_in_land_cruiser_tool: "Market-year match",
+    };
+    const entry = element("p", detail.join(" · ") + " — " + reasons[vehicle.reason]);
+    entry.className = "vehicle";
+    result.append(entry);
+  }
   if (!answer.citations.length) result.append(element("p", answer.output));
   for (const citation of answer.citations) {
     const article = element("article");
     const label = citation.locator ? citation.title + " · " + citation.locator : citation.title;
     article.append(element("p", citation.summary), sourceLink(citation.url, label));
+    for (const supporting of citation.supporting ?? []) {
+      const note = element("p", supporting.summary + " ");
+      note.append(sourceLink(supporting.url, supporting.title + " · " + supporting.locator));
+      article.append(note);
+    }
     result.append(article);
   }
   if (answer.citations.length && answer.missing?.length) {
     result.append(element("p", "Unverified: " + answer.missing.map(describeMissingLandCruiserFact).join(", ") + "."));
+  }
+  if (answer.citations.length) {
+    for (const item of answer.evidence ?? []) {
+      if (item.outcome === "conflicting_evidence" || item.outcome === "stale_evidence") {
+        result.append(element("p", describeMissingLandCruiserFact(item) + " requires evidence review."));
+      }
+    }
   }
   if (receipt) showReceipt(receipt);
   if (researchEnabled && gaps?.length) {
@@ -116,14 +140,22 @@ function render(route, input, current, browserStatus) {
   }
 }
 
-function show() {
+async function show() {
   const current = ++revision;
   try {
     const input = { question: question.value.trim(), market: market.value };
-    const route = researchEnabled ? decideLandCruiserResearch({ ...input, corpus }) :
-      { answer: landCruiserChat({ ...input, corpus }) };
-    render(route, input, current);
+    if (!researchEnabled) {
+      render({ answer: landCruiserChat({ ...input, corpus }) }, input, current);
+      return;
+    }
+    const response = await fetch("/api/answer", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input),
+    });
+    if (!response.ok) throw new Error("Unable to load the answer. Check the question or server catalog.");
+    const route = await response.json();
+    if (current === revision) render(route, input, current);
   } catch (error) {
+    if (current !== revision) return;
     result.replaceChildren(element("h2", "Check your question"), element("p", error.message));
     result.dataset.status = "invalid";
   }

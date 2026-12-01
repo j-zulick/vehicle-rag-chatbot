@@ -1,57 +1,78 @@
-# Vehicle RAG Chatbot
+# Toyota Land Cruiser RAG Chatbot
 
-Compare Active Height Control (AHC) on U.S. 2006 and 2007 Toyota Land Cruisers with year-specific Toyota references.
+**Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?**
 
-## Run the agent
+![The keyless demo showing J100 vehicle scope and Toyota citations for model years 2005, 2006, and 2007](https://github.com/j-zulick/toyots-land-cruiser-rag-chatbot/releases/download/v0.4.0/land-cruiser-demo.png)
 
-Use Node.js 22 or newer. The default run uses the bundled evidence and runs locally.
+[Download the keyless HTML demo](https://github.com/j-zulick/toyots-land-cruiser-rag-chatbot/releases/latest/download/toyots-land-cruiser-rag-chatbot-demo.html) and open it in a browser. The page runs from the downloaded file with no account, API key, or server.
 
-```sh
-npm run agent --silent
-npm run agent --silent -- input.json
-npm run agent --silent -- -
+| U.S. model year | Factory AHC | Toyota evidence |
+| --- | --- | --- |
+| 2005 | No factory offering | [Options, PDF p. 2](https://www.auto-brochures.com/makes/Toyota/Land%20Cruiser/Toyota_US%20LandCruiser_2005.pdf#page=2) and [suspension specifications, PDF p. 3](https://www.auto-brochures.com/makes/Toyota/Land%20Cruiser/Toyota_US%20LandCruiser_2005.pdf#page=3) |
+| 2006 | Introduced as an option | [Option combinations, p. 5](https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf#page=5) and [Toyota’s May 20, 2005 announcement for model year 2006](https://www.autointell.com/News-2005/May-2005/May-2005-4/May-25-05-p10.htm) |
+| 2007 | Offered again as an option | [Options, p. 6](https://cdn.dealereprocess.org/cdn/brochures/toyota/2007-landcruiser.pdf#page=6) |
+
+The 2005 answer rests on a reviewed option list, matching suspension specifications, and the introduction in Toyota’s 2006 announcement. The demo gives a missing source a separate outcome. Contradictory reviewed passages go on hold. Option availability does not establish the equipment on a specific vehicle.
+
+## How the data model was built
+
+```mermaid
+flowchart LR
+  Vehicle["Resolved vehicle scope"] --> Evidence["Scoped evidence"]
+  Source["Toyota document"] --> Passage["Page and reviewed passage"]
+  Passage --> Evidence
+  Evidence --> Answer["Answer with citation"]
 ```
 
-Supply `{"question":"Compare AHC on 2006 and 2007 Land Cruisers","market":"us"}` as a JSON file or stdin. Open `chatbot/index.html` for the browser demo. The direct text CLI at `tools/land-cruiser-chat.mjs` still returns the original answer object.
+The Automotive Supabase schema separates identity from the text corpus. The relationships below were checked through its Postgres constraints.
 
-## Features
-
-- Classify the question by market, year and topic, then delegate each requested year in parallel. Assemble the answer in the original question order with its source summaries.
-- Focus on 2006–2007 factory AHC availability and selectable height modes. Selected 2021, 2024 and 2025 reference facts remain available. Clarify ambiguous questions. Preserve known and missing parts of comparisons and keep VIN/service questions outside the curated answer.
-- The bundled HTML chat uses the same retrieval and answer functions locally. The agent CLI shows the scope, per-year retrieval and composition steps in its trace.
-
-## Optional SerpVet research
-
-The downloadable [standalone HTML demo](https://github.com/j-zulick/vehicle-rag-chatbot/releases/latest/download/vehicle-rag-chatbot-demo.html) and the CLI and MCP commands use the bundled catalog. To try the research flow, provide these values through the local server's runtime environment and run `npm run serve`.
-
-| Variable | Value |
+| Observed table | Relationship |
 | --- | --- |
-| `SERPVET_CALL_URL` | The authorized SerpVet HTTPS API endpoint ending in `/v1/call` |
-| `SERPVET_PROJECT_TOKEN` | A project bearer token granted SerpVet's `research` and `verify` tools |
-| `PORT` | Optional local port, default `8789` |
+| `vehicle_model` | `make_id` references `vehicle_make.id`. Models also carry a family. |
+| `vehicle_chassis` | `model_id` and `series_id` reference `vehicle_model.id` and `vehicle_series.id`. UZJ100 links to the full-size model and J100. |
+| `model_alias` | Optional foreign keys connect a name or identifier to make, model, series, and chassis. |
+| `market_model_naming` | Each rule has a market and model-year range. It references a model and can provide a series hint. |
+| `scraped_content` | Optional foreign keys connect each embedded content row to resolved make, model, series, and chassis. |
 
-Open [http://127.0.0.1:8789/](http://127.0.0.1:8789/) and try **Compare AHC options on 2007 and 2008 Land Cruisers**. The bundled 2007 answer appears first. Choose **Research 2008 AHC availability** to send one normalized U.S. model-year and topic request to SerpVet. The browser sends its question to the local server. SerpVet receives the normalized gap and the credential stays server-side.
+The public fixture mirrors a reviewed subset of this taxonomy. It resolves identity first, then matches an equipment passage on make, model, market, year, and series. Each passage identifies a Toyota document and a page or section, stores a short reviewed summary, and records an equipment outcome. Publication year lives on the source. Applicable model year lives on the source and the vehicle scope. The evidence document–passage links in the diagram are implemented in the local fixture and catalog. Hosted tables for this evidence model are a later track.
 
-The worker runs one depth-1 lookup and checks up to four exact citations under an 85-second deadline. Toyota documentation must explicitly establish the requested vehicle, model year, U.S. market and topic in the verified passage. The answer adds that passage verbatim. When verified evidence conflicts or a quote cannot be checked, the answer shows what the catalog already supports and explains the hold. Expand **Research receipt** to see the accepted and excluded evidence. A provider outage, missing configuration, timeout or authentication failure preserves the bundled answer.
+The live resolver returned the full-size family for 2007 U.S. Land Cruiser with series and chassis unset. The demo adds J100 via its reviewed 100-series model-year rule and leaves the chassis unset. The live resolver returns J250 for 2024 and J100 for the explicit chassis UZJ100. An explicit chassis can override the year in the live resolver, so the demo checks those signals together and holds 2024/U.S./UZJ100 before selecting citations.
 
-Provider behavior is fixture-verified. Live acceptance is pending a run using a scoped project token. For live acceptance, use the same browser flow once, expand the receipt, and check that a verified Toyota passage answers the gap or that the expected hold is backed by the recorded sources and outcome. If the opt-in reports authentication failure, check that the server was started with the project credential and that its SerpVet grant includes both tools.
+The Automotive snapshot contains **6,016 embedded IH8MUD rows across 3,722 distinct URLs**. **Seven** rows have both canonical model and series IDs, and **one** row has a chassis ID. These counts describe populated corpus coverage. The reviewed identity fixture and Toyota evidence example run independently of the forum index.
 
-## AHC evidence
+## Run locally
 
-The query router accepts Active, Automatic, or Adjustable Height Control as AHC. It retrieves factory availability from Toyota’s [2006 eBrochure](https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf) and [2007 eBrochure](https://xr793.com/wp-content/uploads/2025/02/2007-Toyota-Land-Cruiser-Specs.pdf), and the selectable modes from the [2006 owner’s manual mirror](https://manuals.plus/m/62b52b44cc218e46208a86142fcd3ad15bb08b54329e818890d829c6264e8c8f.pdf) and [2007 Toyota owner’s manual](https://assets.sia.toyota.com/publications/en/om-s/OM60C79U/pdf/OM60C79U.pdf). Factory availability is year-level evidence. Individual equipment needs its own records.
+Use Node.js 22 or newer. No package install is required.
 
-## Agent runtime and MCP
+```sh
+npm run build
+npm run demo --silent
+npm run serve
+npm run mcp --silent
+```
 
-A Node.js coordinator dispatches named worker roles with at most four active workers and a fixed role and time budget. Receipts include the input digest, planning order, per-worker outcome and output digest, and final result digest. Worker threads separate execution contexts for trusted built-in tools.
+The local chat is at `http://127.0.0.1:8789/`. Open `chatbot/index.html` directly for the downloadable experience. The stdio MCP tool is `answer_land_cruiser` and accepts a question plus an optional market. The CLI accepts a question and `--market us`. The existing optional SerpVet research path is covered by offline replays and uses its existing project binding when configured. [Release history](CHANGELOG.md)
 
-To run the MCP server, use `npm run mcp --silent` or configure an MCP client to launch `node /absolute/path/to/tools/agent.mjs --mcp`. The server exposes `answer_land_cruiser`. Pass a JSON object in the tool's `input` argument, or omit the argument for the demo. It supports modern `2026-07-28` discovery and legacy initialization.
+### Store and replay reviewed evidence
 
-The default coordinator uses code to determine role eligibility and execution order. To experiment with model ordering, provide `OPENAI_API_KEY` through your environment and set `--model MODEL_ID`. The Responses API receives eligible role IDs and role types. The coordinator requires the model to return the exact eligible set and uses the local workers to determine results. MCP always uses the keyless path.
+Extract a bundled passage to inspect the catalog format, then save it to a private directory. The `save` command is for operator-reviewed evidence. It validates record shape and scope fields. Source accuracy remains part of the review.
 
-## Verify
+```sh
+node -e 'console.log(JSON.stringify(require("./fixtures/land-cruiser.json").passages[0]))' > /tmp/land-cruiser-reviewed.json
+node tools/catalog.mjs save ./catalog-data /tmp/land-cruiser-reviewed.json
+node tools/catalog.mjs list ./catalog-data
+VEHICLE_CATALOG_DIR=./catalog-data npm run demo --silent
+```
 
-Run `npm run build`, `git diff --exit-code`, and `npm test`. Run `node tools/replay-research.mjs` to inspect the synthetic fixture receipts. The fixtures use Workflow Agent Runner's `id`, `request`, and `expected` case format. They cover local answers, opt-in, a verified gap, conflicts, wrong-year and wrong-market quotes, quote drift, outage, authentication and timeout.
+Set `VEHICLE_CATALOG_DIR` for the local server, CLI, or MCP process to read the catalog at runtime. Each save writes a checksummed record. A duplicate is idempotent. A stale or conflicting passage is held and remains visible in the evidence decisions. The standalone HTML reads its bundled data without access to the server-side catalog.
 
-CI also runs `node --test tools/check-research-server.mjs` on a loopback-capable runner and `bash tools/check-browser.sh` with Chrome. The release attaches the source archive, verification receipt, self-contained demo and `SHA256SUMS`. The receipt records the tested commit, CI run, bundled agent proof and fixture outcomes.
+### Verify
 
-Based on the domain code from Innotui’s Evidence Workflow Suite at `8bc4bee4436d29e7599308a4e358bfb316188450`.
+```sh
+npm run build
+npm test
+node --test tools/check-research-server.mjs
+bash tools/check-browser.sh
+```
+
+The browser check uses Chrome or Chromium. Set `CHROME` to its executable path if needed. Release downloads include the source archive, standalone demo, verification receipt, captured demo screenshot, and `SHA256SUMS`.

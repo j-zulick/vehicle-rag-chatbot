@@ -145,6 +145,6 @@ export async function researchLandCruiser(input, adapter, { timeoutMs = 85_000 }
     ...gap, title: "Toyota source verified by SerpVet", url: row.url, summary: row.quote, basis: "verified_exact_quote" }));
   const missing = route.answer.missing.filter(item => item !== gap);
   return { ...route, decision: "researched_answer", gaps: missing, receipt,
-    answer: composeLandCruiserAnswer({ market: "us", retrieved: [{ citations: [...route.answer.citations, ...citations], missing }] }),
+    answer: composeLandCruiserAnswer({ market: "us", vehicles: route.answer.vehicles, retrieved: [{ citations: [...route.answer.citations, ...citations], missing, evidence: route.answer.evidence }] }),
   };
 }
