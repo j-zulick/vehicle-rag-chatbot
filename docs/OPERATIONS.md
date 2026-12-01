@@ -2,7 +2,7 @@
 
 ## Clean setup and verification
 
-Use Node.js 22 or newer and a recent Chrome or Chromium. Check out the desired published tag from `https://github.com/j-zulick/toyots-land-cruiser-rag-chatbot.git`, or extract its source archive after running `sha256sum --check SHA256SUMS` from the download directory. On macOS, use `shasum -a 256 -c SHA256SUMS`.
+Use Node.js 22 or newer and a recent Chrome or Chromium. Check out the desired published tag from `https://github.com/j-zulick/vehicle-rag-chatbot.git`, or extract its source archive after running `sha256sum --check SHA256SUMS` from the download directory. On macOS, use `shasum -a 256 -c SHA256SUMS`.
 
 From the source directory, run:
 
