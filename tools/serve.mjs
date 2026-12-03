@@ -3,14 +3,15 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { answerWithRetrieval, supabaseFromEnvironment } from "../src/answer-retrieval.mjs";
 import { withReviewedCatalog } from "../src/catalog.mjs";
+import { createCrossvetSpotlight } from "../src/crossvet-spotlight.mjs";
+import { landCruiserChat } from "../src/land-cruiser.mjs";
 import { decideLandCruiserResearch } from "../src/research-decision.mjs";
 import { researchLandCruiser } from "../src/research.mjs";
 import { createSerpVetAdapter } from "../src/serpvet.mjs";
 
 const root = new URL("../", import.meta.url);
 const corpus = JSON.parse(await readFile(new URL("fixtures/land-cruiser.json", root), "utf8"));
-const html = (await readFile(new URL("chatbot/index.html", root), "utf8"))
-  .replace("<body>", '<body data-research="enabled">');
+const html = await readFile(new URL("chatbot/index.html", root), "utf8");
 const loopback = "127.0.0.1";
 const headers = {
   "cache-control": "no-store",
@@ -22,16 +23,23 @@ const json = (res, status, value) => {
   res.end(JSON.stringify(value));
 };
 
-export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CATALOG_DIR, retrieval } = {}) {
+export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CATALOG_DIR, retrieval, spotlight } = {}) {
   let active = false;
+  let spotlightActive = false;
+  // Keep the model integration on the public fixture even when the server is used with private data.
+  const review = catalogDir || retrieval ? null : spotlight;
+  const servedHtml = html.replace("<body>", review
+    ? '<body data-research="enabled" data-crossvet="enabled">' : '<body data-research="enabled">');
   return createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, async (req, res) => {
     const expectedHost = loopback + ":" + req.socket.localPort;
     if (req.headers.host !== expectedHost) return json(res, 403, { error: "local_access_only" });
     if (req.method === "GET" && req.url === "/") {
       res.writeHead(200, { ...headers, "content-type": "text/html; charset=utf-8" });
-      return res.end(html);
+      return res.end(servedHtml);
     }
-    if (req.method !== "POST" || !["/api/answer", "/api/research"].includes(req.url)) return json(res, 404, { error: "not_found" });
+    if (req.method !== "POST" || !["/api/answer", "/api/research", "/api/crossvet-spotlight"].includes(req.url)) {
+      return json(res, 404, { error: "not_found" });
+    }
     if (req.headers.origin !== "http://" + expectedHost ||
         req.headers["content-type"]?.split(";")[0] !== "application/json") {
       return json(res, 403, { error: "same_origin_json_required" });
@@ -56,6 +64,25 @@ export function createChatServer(adapter, { catalogDir = process.env.VEHICLE_CAT
     }
 
     const { question, market, gap, optIn } = request;
+    if (req.url === "/api/crossvet-spotlight") {
+      if (!review) return json(res, 404, { error: "not_found" });
+      if (optIn !== true) return json(res, 400, { error: "opt_in_required" });
+      if (spotlightActive) return json(res, 429, { error: "spotlight_busy" });
+      let answer;
+      try {
+        answer = landCruiserChat({ question, market, corpus });
+      } catch {
+        return json(res, 400, { error: "invalid_question" });
+      }
+      spotlightActive = true;
+      try {
+        return json(res, 200, await review(answer));
+      } catch {
+        return json(res, 200, { status: "unavailable" });
+      } finally {
+        spotlightActive = false;
+      }
+    }
     if (req.url === "/api/answer") {
       try {
         return json(res, 200, await answerWithRetrieval({ question, market, corpus }, { catalogDir, retrieval }));
@@ -96,7 +123,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     endpoint: process.env.SERPVET_CALL_URL,
     token: process.env.SERPVET_PROJECT_TOKEN,
   });
-  createChatServer(adapter, { retrieval: supabaseFromEnvironment() }).listen(port, loopback, () => {
+  const spotlight = createCrossvetSpotlight({
+    model: process.env.VEHICLE_CROSSVET_MODEL,
+    token: process.env.CROSSVET_TOKEN,
+  });
+  createChatServer(adapter, { retrieval: supabaseFromEnvironment(), spotlight }).listen(port, loopback, () => {
     console.log(`Chat at http://${loopback}:${port}/ · SerpVet ${adapter ? "configured" : "unavailable"}`);
   });
 }

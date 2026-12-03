@@ -4,6 +4,7 @@ const form = document.querySelector("#form");
 const question = document.querySelector("#question");
 const market = document.querySelector("#market");
 const researchEnabled = document.body.dataset.research === "enabled";
+const crossvetEnabled = document.body.dataset.crossvet === "enabled";
 const titles = { supported: "Answer supported", partial: "Partial answer",
   clarification_needed: "More detail needed", insufficient_evidence: "Insufficient evidence",
   out_of_scope: "Outside this collection", conflicting_evidence: "Conflicting evidence", stale_evidence: "Evidence review needed" };
@@ -69,6 +70,77 @@ function showReceipt(receipt) {
   result.append(details);
 }
 
+function addEvidenceFilter(cards) {
+  const years = [...new Set(cards.map(({ citation }) => citation.year))].sort((a, b) => a - b);
+  if (years.length < 2) return null;
+  const control = element("label", "Show cited evidence for ");
+  const select = element("select");
+  const all = element("option", "All model years");
+  all.value = "";
+  select.append(all);
+  for (const year of years) {
+    const option = element("option", String(year));
+    option.value = year;
+    select.append(option);
+  }
+  select.addEventListener("change", () => {
+    for (const { article, citation } of cards) {
+      article.hidden = Boolean(select.value) && String(citation.year) !== select.value;
+    }
+  });
+  control.className = "evidence-filter";
+  control.append(select);
+  result.append(control);
+  return select;
+}
+
+function addCrossvetSpotlight(input, current, cards, filter) {
+  if (!cards.some(({ citation }) => citation.topic === "ahc_availability" && citation.source?.kind === "toyota_factory")) return;
+  const section = element("div");
+  section.className = "research";
+  const button = element("button", "Ask Crossvet which source to open first");
+  button.type = "button";
+  const status = element("p");
+  status.setAttribute("role", "status");
+  section.append(button, element("p", "Sends the reviewed Toyota summaries to the configured model. A model call may incur a charge."), status);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    status.textContent = "Reviewing the cited sources…";
+    try {
+      const response = await fetch("/api/crossvet-spotlight", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...input, optIn: true }),
+      });
+      if (!response.ok) throw new Error("Crossvet request could not run");
+      const review = await response.json();
+      if (current !== revision || !status.isConnected) return;
+      const selection = cards.find(({ citation }) => citation.id === review.passageId);
+      if (review.status !== "selected" || !selection) {
+        const reason = review.status === "spend_or_rate_limit" ? "Crossvet hit a budget or rate limit."
+          : review.status === "invalid_selection" ? "Crossvet did not choose an eligible citation."
+            : "Crossvet could not select a source.";
+        status.textContent = reason + " The answer and citations are unchanged.";
+        return;
+      }
+      if (filter) {
+        filter.value = String(selection.citation.year);
+        filter.dispatchEvent(new Event("change"));
+      }
+      selection.article.classList.add("spotlight");
+      selection.article.prepend(element("strong", "Suggested first read"));
+      const cost = review.cost === null ? "cost unavailable" : "reported cost " + review.cost.toLocaleString("en-US", {
+        style: "currency", currency: "USD", maximumFractionDigits: 6,
+      });
+      status.textContent = review.model + " · " + cost;
+    } catch {
+      if (current === revision && status.isConnected) {
+        status.textContent = "Crossvet is unavailable. The answer and citations are unchanged.";
+      }
+    }
+  });
+  result.append(section);
+}
+
 function render(route, input, current, browserStatus) {
   const { answer, receipt, gaps } = route;
   result.replaceChildren(element("h2", titles[answer.status]));
@@ -88,7 +160,7 @@ function render(route, input, current, browserStatus) {
     result.append(entry);
   }
   if (!answer.citations.length) result.append(element("p", answer.output));
-  for (const citation of answer.citations) {
+  const cards = answer.citations.map(citation => {
     const article = element("article");
     const label = citation.locator ? citation.title + " · " + citation.locator : citation.title;
     article.append(element("p", citation.summary), sourceLink(citation.url, label));
@@ -97,8 +169,10 @@ function render(route, input, current, browserStatus) {
       note.append(sourceLink(supporting.url, supporting.title + " · " + supporting.locator));
       article.append(note);
     }
-    result.append(article);
-  }
+    return { article, citation };
+  });
+  const filter = addEvidenceFilter(cards);
+  result.append(...cards.map(({ article }) => article));
   if (answer.citations.length && answer.missing?.length) {
     result.append(element("p", "Unverified: " + answer.missing.map(describeMissingLandCruiserFact).join(", ") + "."));
   }
@@ -117,6 +191,7 @@ function render(route, input, current, browserStatus) {
       result.append(item);
     }
   }
+  if (crossvetEnabled && !receipt) addCrossvetSpotlight(input, current, cards, filter);
   if (answer.receipt) {
     const details = element("details");
     details.append(element("summary", "Answer receipt"), element("pre", JSON.stringify(answer.receipt, null, 2)));
