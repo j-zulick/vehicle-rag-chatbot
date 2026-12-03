@@ -17,6 +17,17 @@ const test = `<script>
   verify(result.querySelector('a[href$="#page=2"]') && result.querySelector('a[href$="#page=5"]') && result.querySelector('a[href$="#page=6"]'));
   verify(result.textContent.includes("May 20, 2005"));
   verify(result.querySelector("details").textContent.includes("land-cruiser-answer-receipt/1"));
+  const receiptBeforeFilter = result.querySelector("pre").textContent;
+  const modelYear = result.querySelector(".evidence-filter select");
+  modelYear.value = "2007";
+  modelYear.dispatchEvent(new Event("change"));
+  verify(result.querySelectorAll("article:not([hidden])").length === 1);
+  verify(result.querySelector("article:not([hidden]) a[href$='#page=6']"));
+  verify(result.querySelector("pre").textContent === receiptBeforeFilter);
+  modelYear.value = "";
+  modelYear.dispatchEvent(new Event("change"));
+  verify(result.querySelectorAll("article:not([hidden])").length === 3);
+  verify(!document.body.dataset.crossvet);
   const buttons = document.querySelectorAll("#examples button");
   buttons[1].click();
   verify(result.dataset.status === "partial");

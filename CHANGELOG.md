@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Filter existing citation cards by model year without changing the answer receipt or evidence gaps.
+- Add an opt-in Crossvet source spotlight to the local server. The model can select one of the eligible bundled Toyota citations and report its model and cost. Private catalog and server retrieval modes keep the action disabled.
+- Replay invalid selections, the budget or rate-limit response, and same-origin opt-in in keyless fixtures.
+
 ## 1.0.0
 
 - Stabilize the versioned answer receipt across the keyless demo, served chat, CLI, and existing MCP tool.

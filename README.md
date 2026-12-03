@@ -70,6 +70,16 @@ The local chat is at `http://127.0.0.1:8789/`. Open `chatbot/index.html` directl
 
 The versioned answer receipt is available in the browser’s **Answer receipt** panel, the CLI’s `receipt` field, and the MCP run’s `result.receipt`. Every cited passage carries its vehicle scope, source identity, locator where available, decision, and outcome. [Self-hosting and upgrades](docs/OPERATIONS.md) · [Receipt schema](schemas/answer-receipt-v1.schema.json)
 
+### Compare sources by model year
+
+Ask about 2005–2007 factory AHC, then choose a year under **Show cited evidence for**. The view narrows the citation cards. Open each Toyota source from its card or reset to all years. The answer receipt and evidence holds remain visible.
+
+### Try Crossvet with the bundled evidence
+
+For a local model-assisted demo, start Crossvet at its default loopback address with `crossvet start`. On the same machine run `VEHICLE_CROSSVET_MODEL=provider:model npm run serve`, replacing `provider:model` with a named model you have configured and permitted. If your Crossvet service uses a token, supply `CROSSVET_TOKEN` to the local server through your usual secret store.
+
+After asking a covered question, choose **Ask Crossvet which source to open first**. The server sends only reviewed Toyota summaries from the bundled public example. Crossvet can select an already-cited passage and report its model and cost. A missing or invalid choice leaves the answer, citations, and receipt intact. The optional action is disabled when private catalog or server retrieval is configured. The downloadable HTML remains keyless. Configure spending limits in Crossvet before making an optional model call. [Crossvet](https://github.com/j-zulick/crossvet)
+
 ### Store and replay reviewed evidence
 
 Extract a bundled passage to inspect the catalog format, then save it to a private directory. The `save` command is for operator-reviewed evidence. It validates record shape and scope fields. Source accuracy remains part of the review.

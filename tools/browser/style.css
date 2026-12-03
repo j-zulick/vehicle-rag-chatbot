@@ -31,3 +31,7 @@ details li{margin-bottom:8px}
 #result article p + p{margin-top:12px}
 
 #result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+.evidence-filter{display:block;margin-top:14px}
+.evidence-filter select{margin-inline-start:4px}
+#result article.spotlight{border-left:3px solid var(--accent);padding-left:12px}
+.spotlight strong{display:block;color:var(--accent);margin-bottom:6px}
