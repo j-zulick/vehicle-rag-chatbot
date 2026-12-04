@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Report per-case retrieval metrics in `npm run evaluate`: eligible corpus and eligible expected passages, retrieved relevant passages, requested and returned counts, and wrong-year and wrong-market picks counted separately.
+- Add labeled synthetic cases for fewer eligible passages than requested, zero eligible passages (a hold with recall not applicable) and conflicting eligible factory evidence.
+- Fail the evaluation on any wrong-scope pick, even when recall stays the same or improves.
+
 ## 1.1.0
 
 - Filter existing citation cards by model year without changing the answer receipt or evidence gaps.

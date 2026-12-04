@@ -15,5 +15,10 @@
     {"id":"wrong-year","question":"Was AHC offered on the 2024 U.S. Land Cruiser?","expected":[],"outcome":"missing_evidence","resolved":true},
     {"id":"chassis-conflict","question":"Was AHC offered on the 2024 U.S. Land Cruiser UZJ100?","expected":[],"outcome":"vehicle_hold","resolved":false},
     {"id":"match-with-decoys","question":"Was AHC offered on the 2006 U.S. Land Cruiser?","expected":["lc-2006-ahc-availability","lc-2006-ahc-announcement"],"outcome":"retrieved","resolved":true}
+  ],
+  "stress": [
+    {"id":"fewer-than-k","synthetic":true,"question":"Was AHC offered on the 2007 U.S. Land Cruiser?","k":3,"expected":["lc-2007-ahc-availability"],"outcome":"retrieved","resolved":true,"eligibleCorpus":1},
+    {"id":"zero-eligible","synthetic":true,"question":"Was AHC offered on the 2005 U.S. Land Cruiser?","k":8,"rows":{"omit":["lc-2005-ahc-availability"],"add":[{"from":"lc-2005-ahc-availability","id":"synthetic-2005-canadian-near-miss","scope":{"market":"ca"}},{"from":"lc-2005-ahc-availability","id":"synthetic-2004-us-near-miss","scope":{"year":2004}}]},"expected":[],"outcome":"missing_evidence","resolved":true,"eligibleCorpus":0},
+    {"id":"conflicting-eligible","synthetic":true,"question":"Was AHC offered on the 2007 U.S. Land Cruiser?","k":8,"rows":{"add":[{"from":"lc-2007-ahc-availability","id":"synthetic-2007-contradictory-factory","outcome":"not_offered","summary":"Synthetic contradictory factory statement used only by the retrieval evaluator."}]},"expected":[],"outcome":"conflicting_evidence","resolved":true,"eligibleCorpus":2}
   ]
 }
