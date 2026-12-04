@@ -50,8 +50,9 @@ The optional server adapter checks the Supabase vehicle resolver first, then fil
 | Correct-passage recall | 4/4 | 4/4 |
 | Wrong-scope exclusions across queries | 20 | 20 |
 | Correct holds | 4/4 | 4/4 |
+| Wrong-year / wrong-market picks | 0 / 0 | 0 / 0 |
 
-The normalization dry run accepted 2 of 6 reviewed fixture inputs, deduplicated 1, and held 3 as unresolved. Vector ranking was outside this run. A citation recheck distinguishes a changed source revision, a missing passage, and unavailable verification. The fixture confirms each hold. [Pilot setup and replay](docs/SCOPED-RETRIEVAL.md)
+The normalization dry run accepted 2 of 6 reviewed fixture inputs, deduplicated 1, and held 3 as unresolved. Vector ranking was outside this run. A citation recheck distinguishes a changed source revision, a missing passage, and unavailable verification. The fixture confirms each hold. Three labeled synthetic cases cover fewer eligible passages than requested, zero eligible passages (held, recall not applicable) and conflicting eligible factory evidence (held). [Pilot setup, metrics and replay](docs/SCOPED-RETRIEVAL.md)
 
 The live read-only Supabase check inspected the seven rows with canonical model and series populated. None of those rows supplied both `market` and `year` metadata keys. The table sample and live resolver checks are separate from the offline retrieval metrics. The new reviewed-passage table and hosted adapter acceptance are pending an approved deployment target.
 

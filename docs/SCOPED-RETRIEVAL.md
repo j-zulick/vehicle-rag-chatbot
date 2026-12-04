@@ -6,6 +6,27 @@ Run `npm run evaluate --silent` to reproduce the exact filter and keyword result
 
 `recheckCitation` accepts a reviewed passage with an expected `source.revision` and a source lookup. Its contract expects the retrieved document identity, revision, and matching passage ID, locator, and summary. The caller can retain the result as the pilot record’s `recheck` field. A known change, missing passage, or unavailable recheck excludes that record from candidate selection.
 
+### Per-case metrics
+
+Each case in both modes reports:
+
+- `eligibleCorpus`: passages whose make, model, market, year and series exactly match the resolved vehicle, on the asked topic, with a current review. The evaluator computes this set itself, so a retriever cannot widen it.
+- `eligibleExpected` and `retrievedRelevant`: labeled passages inside the eligible set, and how many of those were returned.
+- `requestedK`, `achievableK` (requested k capped at the eligible count) and `returned`.
+- `wrongYearPicks` and `wrongMarketPicks`, counted separately. A row can count in both.
+- `recall`: retrieved relevant over eligible expected. It is `not_applicable` when the vehicle is unresolved (`vehicle_hold`), nothing is eligible (`no_eligible`), or the labeled answer is a hold (`expected_hold`).
+- `decision`: the cited passages with source and locator, or the hold.
+
+Any wrong-year, wrong-market or out-of-scope pick fails the run, even if recall stays the same or improves. Retrieval is never widened to fill k.
+
+The `stress` cases in `fixtures/retrieval-evaluation.json` are labeled synthetic. Each derives its rows from a reviewed passage:
+
+| Case | Requested k | Eligible | Returned | Decision |
+| --- | ---: | ---: | ---: | --- |
+| `fewer-than-k` (2007 U.S.) | 3 | 1 | 1 | Cites `lc-2007-brochure`, recall 1/1 |
+| `zero-eligible` (2005 U.S., only Canadian and 2004 near-misses) | 8 | 0 | 0 | Hold `no_eligible`, recall not applicable |
+| `conflicting-eligible` (2007 U.S. plus a contradictory factory row) | 8 | 2 | 0 | Hold `conflicting_evidence` |
+
 ## Disposable database check
 
 With Node.js 22 or later, install `@electric-sql/pglite@0.5.16` into a temporary prefix and run the same test as CI.
