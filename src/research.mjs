@@ -66,9 +66,29 @@ function candidates(report) {
   return found;
 }
 
+async function loadGuardSources(adapter, report, signal) {
+  if (!/^[a-f0-9]{64}$/.test(report.report_sha256 ?? "") || typeof adapter.report !== "function") return [];
+  try {
+    const result = await adapter.report(report.job_id, signal);
+    if (result?.status === "ok" && result.report?.job_id === report.job_id &&
+        result.report_sha256 === report.report_sha256) return list(result.report.sources);
+  } catch (error) {
+    if (signal.aborted) throw error;
+  }
+  return [];
+}
+
+function pageVetStatus(guard) {
+  if (guard == null) return "missing";
+  if (guard.status === "blocked" && guard.allowed === false) return "blocked";
+  if (guard.status === "ok" && guard.allowed === true) return "verified";
+  return "unverified";
+}
+
 async function verifyEvidence(adapter, report, gap, signal, receipt) {
   const verified = [];
   const proposed = candidates(report);
+  let guardSources;
   for (const [index, entry] of proposed.entries()) {
     const source = report.sources?.[entry.source_id];
     const publicSource = safeSourceUrl(source?.url);
@@ -80,6 +100,14 @@ async function verifyEvidence(adapter, report, gap, signal, receipt) {
     if (index >= maxCitations) { exclude("verification_limit"); continue; }
     const reason = checkScope({ ...gap, quote: entry.quote });
     if (reason) { exclude(reason); continue; }
+    let guard = source.guard;
+    if (guard === undefined) {
+      guardSources ??= await loadGuardSources(adapter, report, signal);
+      const matching = guardSources.filter(row => row?.source_id === entry.source_id && row.url === source.url);
+      if (matching.length === 1) guard = matching[0].guard;
+    }
+    const guardStatus = pageVetStatus(guard);
+    if (guardStatus !== "verified") { exclude("pagevet_guard_" + guardStatus); continue; }
     let result;
     try {
       result = await adapter.verify({ job_id: report.job_id, source_id: entry.source_id, quote: entry.quote }, signal);
@@ -94,7 +122,7 @@ async function verifyEvidence(adapter, report, gap, signal, receipt) {
         result.integrity.warc_ok === false || result.integrity.warc_matches_evidence === false ||
         result.integrity.raw_ok === false || !["present_at_locator", "moved"].includes(result.quote?.status) ||
         !["unchanged", "changed_quote_present"].includes(result.drift)) { exclude("quote_not_verified"); continue; }
-    verified.push({ ...record, quote: entry.quote, toyota: publicSource.toyota });
+    verified.push({ ...record, quote: entry.quote, toyota: publicSource.toyota, pageVetGuard: guardStatus });
   }
 
   const stances = new Set(verified.map(row => availability(row.quote)).filter(Boolean));
@@ -108,6 +136,10 @@ async function verifyEvidence(adapter, report, gap, signal, receipt) {
   if (availabilityConflict || reportedConflict) {
     receipt.excluded.push(...verified.map(({ toyota, ...row }) => ({ ...row, reason: "conflicting_evidence" })));
     return "conflicting_evidence";
+  }
+  if (receipt.excluded.some(row => row.reason.startsWith("pagevet_guard_"))) {
+    receipt.excluded.push(...verified.map(({ toyota, ...row }) => ({ ...row, reason: "incomplete_verification" })));
+    return "pagevet_guard_hold";
   }
   if (uncheckedConflict || receipt.excluded.some(row => row.reason === "verification_limit")) {
     receipt.excluded.push(...verified.map(({ toyota, ...row }) => ({ ...row, reason: "incomplete_verification" })));

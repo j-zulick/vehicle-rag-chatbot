@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
+
+- Require a PageVet guard result for new Toyota citations from SerpVet. A missing, unverified, or blocked result leaves the fact unresolved and records why in the research receipt.
 
 - Report per-case retrieval metrics in `npm run evaluate`: eligible corpus and eligible expected passages, retrieved relevant passages, requested and returned counts, and wrong-year and wrong-market picks counted separately.
 - Add labeled synthetic cases for fewer eligible passages than requested, zero eligible passages (a hold with recall not applicable) and conflicting eligible factory evidence.

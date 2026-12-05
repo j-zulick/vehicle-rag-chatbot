@@ -38,7 +38,7 @@ The public fixture mirrors a reviewed subset of this taxonomy. It resolves ident
 
 The live resolver returned the full-size family for 2007 U.S. Land Cruiser with series and chassis unset. The demo adds J100 via its reviewed 100-series model-year rule and leaves the chassis unset. The live resolver returns J250 for 2024 and J100 for the explicit chassis UZJ100. An explicit chassis can override the year in the live resolver, so the demo checks those signals together and holds 2024/U.S./UZJ100 before selecting citations.
 
-The Automotive snapshot contains **6,016 embedded IH8MUD rows across 3,722 distinct URLs**. **Seven** rows have both canonical model and series IDs, and **one** row has a chassis ID. These counts describe populated corpus coverage. The reviewed identity fixture and Toyota evidence example run independently of the forum index.
+The reviewed identity fixture and Toyota evidence example run independently of the forum index. Corpus-wide filter coverage requires a dated count of records with populated identity fields.
 
 ## Scoped retrieval and measured coverage
 
@@ -67,7 +67,7 @@ npm run serve
 npm run mcp --silent
 ```
 
-The local chat is at `http://127.0.0.1:8789/`. Open `chatbot/index.html` directly for the downloadable experience. The stdio MCP tool is `answer_land_cruiser` and accepts a question plus an optional market. The CLI accepts a question and `--market us`. The existing optional SerpVet research path is covered by offline replays and uses its existing project binding when configured. [Release history](CHANGELOG.md)
+The local chat is at `http://127.0.0.1:8789/`. Open `chatbot/index.html` directly for the downloadable experience. The stdio MCP tool is `answer_land_cruiser` and accepts a question plus an optional market. The CLI accepts a question and `--market us`. The optional SerpVet lookup requires a PageVet clearance and an exact quote recheck before it can add a citation. If guard evidence is missing, unverified, or blocked, the lookup leaves the fact unresolved and shows the reason in its research receipt. The included replay uses synthetic evidence. [Release history](CHANGELOG.md)
 
 The versioned answer receipt is available in the browser’s **Answer receipt** panel, the CLI’s `receipt` field, and the MCP run’s `result.receipt`. Every cited passage carries its vehicle scope, source identity, locator where available, decision, and outcome. [Self-hosting and upgrades](docs/OPERATIONS.md) · [Receipt schema](schemas/answer-receipt-v1.schema.json)
 

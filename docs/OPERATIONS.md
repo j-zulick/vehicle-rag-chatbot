@@ -24,7 +24,7 @@ Expect a three-year response, matching answer receipts via CLI and MCP, successf
 | `PORT` | Loopback HTTP port. Defaults to 8789. |
 | `VEHICLE_CATALOG_DIR` | Absolute path to the operator-reviewed catalog directory. Set it for the server and MCP processes to share the catalog. CLI can also take `--catalog`. |
 | `VEHICLE_SUPABASE_URL`, `VEHICLE_SUPABASE_API_KEY`, `VEHICLE_SUPABASE_READ_TOKEN` | Optional approved read-only retrieval profile. See [Scoped retrieval](SCOPED-RETRIEVAL.md). |
-| `SERPVET_CALL_URL`, `SERPVET_PROJECT_TOKEN` | Existing optional research binding for opt-in evidence gaps in served mode. Its built-in replay uses fixtures. |
+| `SERPVET_CALL_URL`, `SERPVET_PROJECT_TOKEN` | Optional research binding for opt-in evidence gaps in served mode. The lookup uses `research` and `verify`. If the compact response omits PageVet summaries, it also needs read-only `research_report` access for the same job. A missing summary or denied report access leaves the gap unresolved. The built-in replay uses fixtures. |
 
 The server listens on loopback. To operate it from another trusted machine, use an authenticated SSH forward to the machine running the process and open the forwarded loopback port. The same-origin API expects the actual loopback host and port. Hosting and protected remote acceptance require a separately approved target.
 
