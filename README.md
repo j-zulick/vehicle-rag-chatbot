@@ -14,6 +14,8 @@
 
 The 2005 answer rests on a reviewed option list, matching suspension specifications, and the introduction in Toyota’s 2006 announcement. The demo gives a missing source a separate outcome. Contradictory reviewed passages go on hold. Option availability does not establish the equipment on a specific vehicle.
 
+[Evidence map: one supported year, one held year](docs/EVIDENCE-MAP.md) traces the cited year from vehicle identity to the brochure page, and states what would reopen the held year.
+
 ## How the data model was built
 
 ```mermaid
