@@ -13,6 +13,8 @@
     "test": "node --test",
     "agent": "node tools/agent.mjs",
     "mcp": "node tools/agent.mjs --mcp",
-    "evaluate": "node tools/evaluate-retrieval.mjs"
+    "evaluate": "node tools/evaluate-retrieval.mjs",
+    "demo:rack": "node tools/steering-rack.mjs",
+    "evaluate:rack": "node --test test/steering-rack.test.mjs"
   }
 }
