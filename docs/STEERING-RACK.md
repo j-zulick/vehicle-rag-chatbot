@@ -1,5 +1,7 @@
 # 2002 U.S. Land Cruiser steering gear
 
+Open `chatbot/index.html#rack-lookup` directly to use the keyless browser intake. It accepts the vehicle market and model year, model code, manufacture month, requested component and offered number. A single reference still requires a vehicle-specific parts check. The source links and the expandable decision receipt come from the same matcher as the CLI. Choose **Try an August 2002 example** to see the overlapping rows; both dates are shown to month precision. The owner’s actual truck, invoices and part numbers are outside these examples.
+
 Run `npm run demo:rack --silent` with Node 22.12+ or a current Node 24 LTS. This offline pilot uses reviewed source annotations. It needs no model, packages, network access or database. The five demo inputs are illustrative and do not describe the owner's truck. Run `npm run evaluate:rack --silent` for regression controls.
 
 For a single lookup:

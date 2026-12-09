@@ -12,6 +12,10 @@ header p,.foot,.quiet{color:var(--muted)}
 form,#examples{display:grid;gap:9px}
 label{font-size:.9rem;font-weight:650}
 textarea,select,button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px;color:inherit}
+input[type=month]{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px;color:inherit}
+#rack-example{background:var(--paper);color:var(--accent)}
+main>section+section{margin-top:2.5rem}
+#rack-answer pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
 textarea{width:100%;min-height:84px;resize:vertical}
 button{cursor:pointer}
 form button{background:var(--accent);border-color:var(--accent);color:white;font-weight:650;margin-top:5px}

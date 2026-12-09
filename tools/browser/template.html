@@ -3,16 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare AHC on U.S. 2005–2007 Land Cruisers with Toyota sources.">
+<meta name="description" content="Check the 2002 U.S. Land Cruiser steering gear production split and compare factory height control by model year.">
 <title>Toyota Land Cruiser RAG Chatbot</title>
 <!-- CHAT_STYLE -->
 </head>
 <body>
 <main>
   <header>
-    <h1>Land Cruiser AHC reference chat</h1>
-    <p>Compare factory height control by U.S. model year using Toyota’s brochures and announcement.</p>
+    <h1>Land Cruiser parts and equipment</h1>
+    <nav aria-label="Reference tools"><a href="#rack-lookup">2002 steering gear</a> · <a href="#ahc-lookup">Factory height control</a></nav>
   </header>
+  <section id="rack-lookup" aria-labelledby="rack-heading">
+    <h2 id="rack-heading">2002 U.S. steering gear lookup</h2>
+    <p>The August production change can affect the catalog entry for the power steering gear. Use the manufacture date from the vehicle label.</p>
+    <div class="layout">
+      <form class="panel" id="rack-form">
+        <label for="rack-market">Market</label>
+        <select id="rack-market"><option value="US">United States</option><option value="">Unknown or different market</option></select>
+        <label for="rack-year">Model year</label>
+        <select id="rack-year"><option value="2002">2002</option><option value="">Unknown or different year</option></select>
+        <label for="rack-code">Vehicle model code</label>
+        <select id="rack-code" name="code"><option value="">Unknown or different code</option></select>
+        <label for="rack-build">Manufacture month and year</label>
+        <input id="rack-build" type="month" name="build">
+        <label for="rack-component">Requested component</label>
+        <select id="rack-component"><option value="power-steering-gear">Power steering gear (44250)</option><option value="">Complete assembly or another item</option></select>
+        <label for="rack-candidate">Part number offered</label>
+        <select id="rack-candidate" name="candidate"><option value="">No number supplied</option><option value="other">Other number</option></select>
+        <button type="submit">Check the catalog</button>
+        <button type="button" id="rack-example">Try an August 2002 example</button>
+      </form>
+      <section class="panel" id="rack-answer" aria-label="Steering gear catalog result" aria-live="polite"></section>
+    </div>
+  </section>
+  <section id="ahc-lookup" aria-labelledby="ahc-heading">
+  <h2 id="ahc-heading">Factory height control</h2>
+  <p>Compare factory height control by U.S. model year using Toyota’s brochures and announcement.</p>
   <div class="layout">
     <section class="panel" aria-label="Ask a question">
       <form id="form">
@@ -26,6 +52,7 @@
     </section>
     <section class="panel" id="result" aria-live="polite"></section>
   </div>
+  </section>
 </main>
 <!-- CHAT_DATA -->
 <!-- CHAT_SCRIPT -->

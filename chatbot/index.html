@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare AHC on U.S. 2005–2007 Land Cruisers with Toyota sources.">
+<meta name="description" content="Check the 2002 U.S. Land Cruiser steering gear production split and compare factory height control by model year.">
 <title>Toyota Land Cruiser RAG Chatbot</title>
 <style>
 :root{color-scheme:light;--ink:#182b28;--muted:#4a6158;--line:#cfdad3;--accent:#19594d;--paper:#fff;--page:#f3f5ee}
@@ -20,6 +20,10 @@ header p,.foot,.quiet{color:var(--muted)}
 form,#examples{display:grid;gap:9px}
 label{font-size:.9rem;font-weight:650}
 textarea,select,button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px;color:inherit}
+input[type=month]{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px;color:inherit}
+#rack-example{background:var(--paper);color:var(--accent)}
+main>section+section{margin-top:2.5rem}
+#rack-answer pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
 textarea{width:100%;min-height:84px;resize:vertical}
 button{cursor:pointer}
 form button{background:var(--accent);border-color:var(--accent);color:white;font-weight:650;margin-top:5px}
@@ -48,9 +52,35 @@ details li{margin-bottom:8px}
 <body>
 <main>
   <header>
-    <h1>Land Cruiser AHC reference chat</h1>
-    <p>Compare factory height control by U.S. model year using Toyota’s brochures and announcement.</p>
+    <h1>Land Cruiser parts and equipment</h1>
+    <nav aria-label="Reference tools"><a href="#rack-lookup">2002 steering gear</a> · <a href="#ahc-lookup">Factory height control</a></nav>
   </header>
+  <section id="rack-lookup" aria-labelledby="rack-heading">
+    <h2 id="rack-heading">2002 U.S. steering gear lookup</h2>
+    <p>The August production change can affect the catalog entry for the power steering gear. Use the manufacture date from the vehicle label.</p>
+    <div class="layout">
+      <form class="panel" id="rack-form">
+        <label for="rack-market">Market</label>
+        <select id="rack-market"><option value="US">United States</option><option value="">Unknown or different market</option></select>
+        <label for="rack-year">Model year</label>
+        <select id="rack-year"><option value="2002">2002</option><option value="">Unknown or different year</option></select>
+        <label for="rack-code">Vehicle model code</label>
+        <select id="rack-code" name="code"><option value="">Unknown or different code</option></select>
+        <label for="rack-build">Manufacture month and year</label>
+        <input id="rack-build" type="month" name="build">
+        <label for="rack-component">Requested component</label>
+        <select id="rack-component"><option value="power-steering-gear">Power steering gear (44250)</option><option value="">Complete assembly or another item</option></select>
+        <label for="rack-candidate">Part number offered</label>
+        <select id="rack-candidate" name="candidate"><option value="">No number supplied</option><option value="other">Other number</option></select>
+        <button type="submit">Check the catalog</button>
+        <button type="button" id="rack-example">Try an August 2002 example</button>
+      </form>
+      <section class="panel" id="rack-answer" aria-label="Steering gear catalog result" aria-live="polite"></section>
+    </div>
+  </section>
+  <section id="ahc-lookup" aria-labelledby="ahc-heading">
+  <h2 id="ahc-heading">Factory height control</h2>
+  <p>Compare factory height control by U.S. model year using Toyota’s brochures and announcement.</p>
   <div class="layout">
     <section class="panel" aria-label="Ask a question">
       <form id="form">
@@ -64,8 +94,9 @@ details li{margin-bottom:8px}
     </section>
     <section class="panel" id="result" aria-live="polite"></section>
   </div>
+  </section>
 </main>
-<script type="application/json" id="data">{"corpus":{"market":"us","records":[{"id":"lc-2006-ahc-modes","year":2006,"topic":"ahc_modes","text":"For AHC-equipped 2006 Land Cruisers, Toyota describes three selectable heights: high (HI), normal (N), and low (LO).","title":"Toyota 2006 Land Cruiser Owner’s Manual (OM60B63U)","url":"https://manuals.plus/m/62b52b44cc218e46208a86142fcd3ad15bb08b54329e818890d829c6264e8c8f.pdf","locator":"Active height control suspension, Vehicle height modes"},{"id":"lc-2007-ahc-modes","year":2007,"topic":"ahc_modes","text":"For AHC-equipped 2007 Land Cruisers, Toyota identifies high (HI), normal (N), and low (LO) as the three driver-selectable height modes.","title":"Toyota 2007 Land Cruiser Owner’s Manual (OM60C79U)","url":"https://assets.sia.toyota.com/publications/en/om-s/OM60C79U/pdf/OM60C79U.pdf","locator":"Active height control suspension, Vehicle height modes"},{"id":"lc-2021-seating","year":2021,"topic":"seating","text":"For the U.S. 2021 model year, Toyota added an optional third row to the Land Cruiser Heritage Edition. The 2020 Heritage Edition had only a two-row configuration.","title":"Toyota Land Cruiser Defines and Refines 65 Years of Brand Heritage","url":"https://pressroom.toyota.com/toyota-land-cruiser-defines-and-refines-65-years-of-brand-heritage/"},{"id":"lc-2024-series","year":2024,"topic":"series","text":"Toyota identifies the redesigned U.S. 2024 Land Cruiser as the 250 series.","title":"The Evolution of a Legend: The All-New 2024 Land Cruiser","url":"https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"},{"id":"lc-2024-powertrain","year":2024,"topic":"powertrain","text":"The U.S. 2024 Land Cruiser uses Toyota's turbocharged i-FORCE MAX hybrid system and full-time four-wheel drive.","title":"The Evolution of a Legend: The All-New 2024 Land Cruiser","url":"https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"},{"id":"lc-2024-name","year":2024,"topic":"grades","text":"Toyota used 1958 as a grade name for the U.S. 2024 Land Cruiser.","title":"The Evolution of a Legend: The All-New 2024 Land Cruiser","url":"https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"},{"id":"lc-2025-series","year":2025,"topic":"series","text":"Toyota describes the U.S. 2025 Land Cruiser as the second model year of the 250-series redesign.","title":"2025 Toyota Land Cruiser","url":"https://pressroom.toyota.com/vehicle/2025-toyota-land-cruiser/"}],"identity":{"make":"Toyota","models":[{"id":"TOYOTA_LAND_CRUISER_FULLSIZE","makeId":"TOYOTA","family":"Land Cruiser","name":"Land Cruiser (full-size)"},{"id":"TOYOTA_LAND_CRUISER_PRADO","makeId":"TOYOTA","family":"Land Cruiser","name":"Land Cruiser (250 series)"}],"aliases":["land cruiser","landcruiser","lc100","lc250"],"chassis":[{"id":"UZJ100","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","seriesId":"J100"}],"rules":[{"market":"us","from":1998,"to":2007,"modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","seriesId":"J100"},{"market":"us","from":2021,"to":2021,"modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","seriesId":"J200"},{"market":"us","from":2024,"to":2025,"modelId":"TOYOTA_LAND_CRUISER_PRADO","seriesId":"J250"}]},"passages":[{"id":"lc-2005-ahc-availability","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2005,"seriesId":"J100"},"source":{"id":"lc-2005-brochure","title":"Toyota U.S. 2005 Land Cruiser eBrochure","url":"https://www.auto-brochures.com/makes/Toyota/Land%20Cruiser/Toyota_US%20LandCruiser_2005.pdf#page=2","kind":"toyota_factory","modelYear":2005},"locator":"Packages and options, PDF p. 2, and suspension specifications, PDF p. 3","summary":"2005 Land Cruiser · No factory AHC offering. Toyota’s U.S. option list omits AHC, and its suspension specifications describe front torsion bars and rear coil springs.","outcome":"not_offered","review":{"state":"reviewed"}},{"id":"lc-2006-ahc-availability","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2006,"seriesId":"J100"},"source":{"id":"lc-2006-brochure","title":"Toyota U.S. 2006 Land Cruiser eBrochure","url":"https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf#page=5","kind":"toyota_factory","modelYear":2006,"publicationYear":2005},"locator":"Option combinations, p. 5","summary":"2006 Land Cruiser · Factory AHC was introduced as an option. The brochure lists four-wheel height control in selected option combinations.","outcome":"offered_as_option","review":{"state":"reviewed"}},{"id":"lc-2006-ahc-announcement","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2006,"seriesId":"J100"},"source":{"id":"lc-2006-press-announcement","title":"Toyota’s 2006 Land Cruiser announcement","url":"https://www.autointell.com/News-2005/May-2005/May-2005-4/May-25-05-p10.htm","kind":"toyota_factory","modelYear":2006,"publicationYear":2005},"locator":"Equipment changes, May 20, 2005","summary":"Toyota announced the new optional hydraulic height-control system on May 20, 2005, for the 2006 Land Cruiser.","outcome":"offered_as_option","review":{"state":"reviewed"},"supplemental":true},{"id":"lc-2007-ahc-availability","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2007,"seriesId":"J100"},"source":{"id":"lc-2007-brochure","title":"Toyota U.S. 2007 Land Cruiser eBrochure","url":"https://cdn.dealereprocess.org/cdn/brochures/toyota/2007-landcruiser.pdf#page=6","kind":"toyota_factory","modelYear":2007,"publicationYear":2006},"locator":"Options, p. 6","summary":"2007 Land Cruiser · Factory AHC was offered as an option alongside Adaptive Variable Suspension and automatic load leveling.","outcome":"offered_as_option","review":{"state":"reviewed"}}]},"examples":[{"question":"Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?","market":"us","status":"supported"},{"question":"Compare AHC options on 2007 and 2008 Land Cruisers","market":"us","status":"partial"},{"question":"What are the AHC height modes?","market":"us","status":"clarification_needed"},{"question":"How do I bleed the AHC on my 2007 Land Cruiser?","market":"us","status":"insufficient_evidence"},{"question":"What series is the 2024 U.S. Land Cruiser?","market":"us","status":"supported"},{"question":"Is a 2024 U.S. Land Cruiser with chassis UZJ100 a 250 series?","market":"us","status":"clarification_needed"}]}</script>
+<script type="application/json" id="data">{"corpus":{"market":"us","records":[{"id":"lc-2006-ahc-modes","year":2006,"topic":"ahc_modes","text":"For AHC-equipped 2006 Land Cruisers, Toyota describes three selectable heights: high (HI), normal (N), and low (LO).","title":"Toyota 2006 Land Cruiser Owner’s Manual (OM60B63U)","url":"https://manuals.plus/m/62b52b44cc218e46208a86142fcd3ad15bb08b54329e818890d829c6264e8c8f.pdf","locator":"Active height control suspension, Vehicle height modes"},{"id":"lc-2007-ahc-modes","year":2007,"topic":"ahc_modes","text":"For AHC-equipped 2007 Land Cruisers, Toyota identifies high (HI), normal (N), and low (LO) as the three driver-selectable height modes.","title":"Toyota 2007 Land Cruiser Owner’s Manual (OM60C79U)","url":"https://assets.sia.toyota.com/publications/en/om-s/OM60C79U/pdf/OM60C79U.pdf","locator":"Active height control suspension, Vehicle height modes"},{"id":"lc-2021-seating","year":2021,"topic":"seating","text":"For the U.S. 2021 model year, Toyota added an optional third row to the Land Cruiser Heritage Edition. The 2020 Heritage Edition had only a two-row configuration.","title":"Toyota Land Cruiser Defines and Refines 65 Years of Brand Heritage","url":"https://pressroom.toyota.com/toyota-land-cruiser-defines-and-refines-65-years-of-brand-heritage/"},{"id":"lc-2024-series","year":2024,"topic":"series","text":"Toyota identifies the redesigned U.S. 2024 Land Cruiser as the 250 series.","title":"The Evolution of a Legend: The All-New 2024 Land Cruiser","url":"https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"},{"id":"lc-2024-powertrain","year":2024,"topic":"powertrain","text":"The U.S. 2024 Land Cruiser uses Toyota's turbocharged i-FORCE MAX hybrid system and full-time four-wheel drive.","title":"The Evolution of a Legend: The All-New 2024 Land Cruiser","url":"https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"},{"id":"lc-2024-name","year":2024,"topic":"grades","text":"Toyota used 1958 as a grade name for the U.S. 2024 Land Cruiser.","title":"The Evolution of a Legend: The All-New 2024 Land Cruiser","url":"https://pressroom.toyota.com/the-evolution-of-a-legend-the-all-new-2024-land-cruiser/"},{"id":"lc-2025-series","year":2025,"topic":"series","text":"Toyota describes the U.S. 2025 Land Cruiser as the second model year of the 250-series redesign.","title":"2025 Toyota Land Cruiser","url":"https://pressroom.toyota.com/vehicle/2025-toyota-land-cruiser/"}],"identity":{"make":"Toyota","models":[{"id":"TOYOTA_LAND_CRUISER_FULLSIZE","makeId":"TOYOTA","family":"Land Cruiser","name":"Land Cruiser (full-size)"},{"id":"TOYOTA_LAND_CRUISER_PRADO","makeId":"TOYOTA","family":"Land Cruiser","name":"Land Cruiser (250 series)"}],"aliases":["land cruiser","landcruiser","lc100","lc250"],"chassis":[{"id":"UZJ100","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","seriesId":"J100"}],"rules":[{"market":"us","from":1998,"to":2007,"modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","seriesId":"J100"},{"market":"us","from":2021,"to":2021,"modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","seriesId":"J200"},{"market":"us","from":2024,"to":2025,"modelId":"TOYOTA_LAND_CRUISER_PRADO","seriesId":"J250"}]},"passages":[{"id":"lc-2005-ahc-availability","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2005,"seriesId":"J100"},"source":{"id":"lc-2005-brochure","title":"Toyota U.S. 2005 Land Cruiser eBrochure","url":"https://www.auto-brochures.com/makes/Toyota/Land%20Cruiser/Toyota_US%20LandCruiser_2005.pdf#page=2","kind":"toyota_factory","modelYear":2005},"locator":"Packages and options, PDF p. 2, and suspension specifications, PDF p. 3","summary":"2005 Land Cruiser · No factory AHC offering. Toyota’s U.S. option list omits AHC, and its suspension specifications describe front torsion bars and rear coil springs.","outcome":"not_offered","review":{"state":"reviewed"}},{"id":"lc-2006-ahc-availability","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2006,"seriesId":"J100"},"source":{"id":"lc-2006-brochure","title":"Toyota U.S. 2006 Land Cruiser eBrochure","url":"https://cdn.dealereprocess.org/cdn/brochures/toyota/2006-landcruiser.pdf#page=5","kind":"toyota_factory","modelYear":2006,"publicationYear":2005},"locator":"Option combinations, p. 5","summary":"2006 Land Cruiser · Factory AHC was introduced as an option. The brochure lists four-wheel height control in selected option combinations.","outcome":"offered_as_option","review":{"state":"reviewed"}},{"id":"lc-2006-ahc-announcement","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2006,"seriesId":"J100"},"source":{"id":"lc-2006-press-announcement","title":"Toyota’s 2006 Land Cruiser announcement","url":"https://www.autointell.com/News-2005/May-2005/May-2005-4/May-25-05-p10.htm","kind":"toyota_factory","modelYear":2006,"publicationYear":2005},"locator":"Equipment changes, May 20, 2005","summary":"Toyota announced the new optional hydraulic height-control system on May 20, 2005, for the 2006 Land Cruiser.","outcome":"offered_as_option","review":{"state":"reviewed"},"supplemental":true},{"id":"lc-2007-ahc-availability","topic":"ahc_availability","scope":{"makeId":"TOYOTA","modelId":"TOYOTA_LAND_CRUISER_FULLSIZE","market":"us","year":2007,"seriesId":"J100"},"source":{"id":"lc-2007-brochure","title":"Toyota U.S. 2007 Land Cruiser eBrochure","url":"https://cdn.dealereprocess.org/cdn/brochures/toyota/2007-landcruiser.pdf#page=6","kind":"toyota_factory","modelYear":2007,"publicationYear":2006},"locator":"Options, p. 6","summary":"2007 Land Cruiser · Factory AHC was offered as an option alongside Adaptive Variable Suspension and automatic load leveling.","outcome":"offered_as_option","review":{"state":"reviewed"}}]},"examples":[{"question":"Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?","market":"us","status":"supported"},{"question":"Compare AHC options on 2007 and 2008 Land Cruisers","market":"us","status":"partial"},{"question":"What are the AHC height modes?","market":"us","status":"clarification_needed"},{"question":"How do I bleed the AHC on my 2007 Land Cruiser?","market":"us","status":"insufficient_evidence"},{"question":"What series is the 2024 U.S. Land Cruiser?","market":"us","status":"supported"},{"question":"Is a 2024 U.S. Land Cruiser with chassis UZJ100 a 250 series?","market":"us","status":"clarification_needed"}],"rackCatalog":{"reviewedOn":"2026-12-09","market":"US","modelYear":2002,"modelCodes":["UZJ100L-GNAEKA","UZJ100L-GNPEKA"],"component":"power-steering-gear","callout":"44250","rows":[{"number":"44250-60050","from":"1998-01","to":"2002-08","sources":["partsdeal","lakeland"]},{"number":"44250-60100","from":"2002-08","to":"2002-09","sources":["partsdeal"]}],"sources":[{"id":"partsdeal","type":"independent parts catalog","url":"https://www.toyotapartsdeal.com/parts-list/2002-toyota-land_cruiser/power_train_chassis/front_steering_gear_link.html","note":"The two steering-gear rows share the August 2002 endpoint. Dates are displayed to month precision. The seller gives the later gear row through September only.","vehicleSelectionUrl":"https://www.toyotapartsdeal.com/oem-2002-toyota-land_cruiser-steering_gear_box.html"},{"id":"lakeland","type":"U.S. Toyota dealer","url":"https://toyotaparts.lakelandtoyota.com/v-2002-toyota-land-cruiser--base--4-7l-v8-gas/steering--steering-gear-and-linkage","note":"The dealer lists 44250-60050 on the 2002 Base 4.7L page with an August 2002 end annotation."},{"id":"longo","type":"U.S. Toyota dealer; adjacent assembly reference","url":"https://parts.longotoyota.com/oem-parts/toyota-rack-and-pinion-assembly-4420060100","note":"The page for 44200-60100 describes a 2003–2007 rack assembly with an August 2002 start annotation. It does not establish substitution for 44250-60100 or fitment of a particular 2002 vehicle."}],"relatedAssemblyNumber":"44200-60100"}}</script>
 <script>
 function token(value, label) {
   if (typeof value !== "string" || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(value)) {
@@ -409,7 +440,7 @@ function decideLandCruiserResearch(input) {
   return { decision: "offer_research", answer, gaps: answer.missing };
 }
 
-const { corpus, examples } = JSON.parse(document.querySelector("#data").textContent);
+const { corpus, examples, rackCatalog } = JSON.parse(document.querySelector("#data").textContent);
 const result = document.querySelector("#result");
 const form = document.querySelector("#form");
 const question = document.querySelector("#question");
@@ -678,6 +709,135 @@ for (const item of examples) {
 }
 question.value = examples[0].question;
 show();
-</script>
+
+{
+const catalog = rackCatalog;
+function isObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+const fields = ["market", "modelYear", "modelCode", "component", "buildMonth", "candidatePartNumber"];
+const verify = "Ask a Toyota parts counter for the vehicle-specific steering-gear application and any supersession, using the build record and VIN or frame number privately.";
+
+function evaluateRack(request) {
+  const scope = {};
+  function receipt(decision, reason, rows = [], next = verify, extraSources = []) {
+    const sourceIds = new Set([...rows.flatMap(row => row.sources), ...extraSources]);
+    return {
+      schemaVersion: "steering-rack/v1", scope, decision, reason, purchaseApproved: false, reviewedOn: catalog.reviewedOn,
+      rows, sources: catalog.sources.filter(source => sourceIds.has(source.id)), next
+    };
+  }
+
+  if (!isObject(request) || Object.keys(request).some(key => !fields.includes(key))) {
+    return receipt("hold", "unsupported_input", [], "Use the reviewed input fields. Submit extra equipment or identifiers to a parts counter privately.");
+  }
+  if (request.market !== catalog.market || request.modelYear !== catalog.modelYear ||
+      !catalog.modelCodes.includes(request.modelCode) || request.component !== catalog.component) {
+    return receipt("hold", "unverified_vehicle_or_component", [], "Confirm U.S. market, 2002 model year, full model code and power steering gear (diagram callout 44250).");
+  }
+  Object.assign(scope, {
+    market: catalog.market, modelYear: catalog.modelYear, modelCode: request.modelCode,
+    component: catalog.component
+  });
+  // The source-backed candidate allowlist keeps arbitrary identifiers out of receipts.
+  const knownNumbers = [...catalog.rows.map(row => row.number), catalog.relatedAssemblyNumber];
+  if (knownNumbers.includes(request.candidatePartNumber)) {
+    scope.candidatePartNumber = request.candidatePartNumber;
+  }
+  const month = request.buildMonth;
+  if (month === undefined || month === null || month === "") {
+    return receipt("hold", "missing_build_month", [], "Check the build label for its month and year. Model year alone cannot resolve the split.");
+  }
+  if (typeof month !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    return receipt("hold", "invalid_build_month", [], "Use the manufacture date in YYYY-MM format.");
+  }
+  if (!month.startsWith("2002-")) return receipt("hold", "outside_pilot_build_year");
+  scope.buildMonth = month;
+  const rows = catalog.rows.filter(row => month >= row.from && month <= row.to);
+  if (!rows.length) return receipt("hold", "no_reviewed_row");
+  if ("candidatePartNumber" in request && !rows.some(row => row.number === request.candidatePartNumber)) {
+    return receipt("hold", "candidate_not_supported", rows, verify,
+      request.candidatePartNumber === catalog.relatedAssemblyNumber ? ["longo"] : []);
+  }
+  if (rows.length > 1) return receipt("hold", "overlapping_catalog_month", rows);
+  if (month === rows[0].from || month === rows[0].to) {
+    return receipt("hold", "endpoint_day_unspecified", rows);
+  }
+  return receipt("catalog_reference", "one_interior_month_match", rows);
+}
+
+const rackForm = document.querySelector("#rack-form");
+const rackAnswer = document.querySelector("#rack-answer");
+const code = document.querySelector("#rack-code");
+const candidate = document.querySelector("#rack-candidate");
+const build = document.querySelector("#rack-build");
+const selectedMarket = document.querySelector("#rack-market");
+const modelYear = document.querySelector("#rack-year");
+const component = document.querySelector("#rack-component");
+
+function addOption(select, value) {
+  const option = element("option", value);
+  option.value = value;
+  select.append(option);
+}
+
+for (const value of catalog.modelCodes) addOption(code, value);
+for (const value of [...new Set(catalog.rows.map(row => row.number)), catalog.relatedAssemblyNumber]) {
+  addOption(candidate, value);
+}
+
+const reasonLabels = {
+  missing_build_month: "Manufacture month needed",
+  invalid_build_month: "Check the manufacture date",
+  unverified_vehicle_or_component: "Vehicle or component scope unconfirmed",
+  outside_pilot_build_year: "Build year outside the reviewed scope",
+  no_reviewed_row: "No reviewed entry for this month",
+  overlapping_catalog_month: "Two entries share this month",
+  endpoint_day_unspecified: "The catalog omits the day of the change",
+  candidate_not_supported: "The supplied number does not match the reviewed gear row",
+  one_interior_month_match: "Catalog reference found"
+};
+
+function showRack() {
+  const input = {market: selectedMarket.value, modelYear: Number(modelYear.value),
+    modelCode: code.value, component: component.value, buildMonth: build.value};
+  if (candidate.value) input.candidatePartNumber = candidate.value;
+  const receipt = evaluateRack(input);
+  rackAnswer.dataset.decision = receipt.decision;
+  rackAnswer.replaceChildren(element("h3", reasonLabels[receipt.reason] ?? "Unresolved application"));
+  for (const row of receipt.rows) {
+    const entry = element("p");
+    entry.append(element("strong", row.number), document.createTextNode(" · " + row.from + " through " + row.to));
+    rackAnswer.append(entry);
+  }
+  rackAnswer.append(element("p", receipt.next));
+  if (receipt.sources.length) {
+    const list = element("ul");
+    for (const source of receipt.sources) {
+      const item = element("li");
+      item.append(sourceLink(source.url, new URL(source.url).hostname + " · " + source.type), element("p", source.note));
+      list.append(item);
+    }
+    rackAnswer.append(element("h4", "Sources reviewed " + receipt.reviewedOn), list);
+  }
+  const detail = element("details");
+  detail.append(element("summary", "Decision receipt"), element("pre", JSON.stringify(receipt, null, 2)));
+  rackAnswer.append(detail);
+}
+
+rackForm.addEventListener("submit", event => { event.preventDefault(); showRack(); });
+document.querySelector("#rack-example").addEventListener("click", () => {
+  selectedMarket.value = catalog.market;
+  modelYear.value = String(catalog.modelYear);
+  component.value = catalog.component;
+  code.value = catalog.modelCodes[0];
+  build.value = "2002-08";
+  candidate.value = "";
+  showRack();
+});
+showRack();
+
+}</script>
 </body>
 </html>
