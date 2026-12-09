@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add a reviewed 2002 U.S. steering-gear catalog pilot with a keyless browser form, CLI and read-only MCP lookup. Receipts retain build-month uncertainty, row-level sources and vehicle scope.
+- Save and replay redacted steering decisions against the bundled catalog. Opt into a loopback Qwen selection between two approved parts-counter wordings for a single CLI decision.
+
 ## 1.2.0
 
 - Require a PageVet guard result for new Toyota citations from SerpVet. A missing, unverified, or blocked result leaves the fact unresolved and records why in the research receipt.

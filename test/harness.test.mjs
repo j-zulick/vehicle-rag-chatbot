@@ -77,7 +77,7 @@ test("modern MCP discovery and a no-model tool call work over stdio", () => {
   ]);
   const byId = new Map(replies.map(reply => [reply.id, reply]));
   assert.equal(byId.get(1).result.supportedVersions[0], "2026-07-28");
-  assert.deepEqual(byId.get(2).result.tools.map(tool => tool.name), [workflow.toolName]);
+  assert.deepEqual(byId.get(2).result.tools.map(tool => tool.name), [workflow.toolName, "lookup_steering_rack"]);
   const call = byId.get(3).result;
   assert.equal(call.resultType, "complete");
   assert.equal(call.isError, false);

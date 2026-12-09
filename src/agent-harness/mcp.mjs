@@ -27,7 +27,7 @@ async function* readLines(stream) {
   if (oversized || pending.length) yield oversized ? null : pending.toString("utf8");
 }
 
-export async function serveMcp(workflow) {
+export async function serveMcp(workflow, extraTools = []) {
   const serverInfo = { name: workflow.name, version: workflow.version };
   const capabilities = { tools: {} };
   const tool = {
@@ -86,10 +86,12 @@ export async function serveMcp(workflow) {
     } else if (!initialized && !isModern) {
       error(id, -32002, "Initialize or declare a supported MCP version");
     } else if (method === "tools/list") {
-      complete({ tools: [tool] });
+      complete({ tools: [tool, ...extraTools.map(entry => entry.description)] });
     } else if (method === "tools/call") {
       const args = params?.arguments ?? {};
-      if (params?.name !== tool.name || !isObject(args) ||
+      const extra = extraTools.find(entry => entry.description.name === params?.name);
+      if ((!extra && params?.name !== tool.name) || !isObject(args) ||
+          (extra && !Object.hasOwn(args, "input")) ||
           Object.keys(args).some(key => key !== "input") ||
           (Object.hasOwn(args, "input") && !isObject(args.input))) {
         error(id, -32602, "Invalid tool name or arguments");
@@ -99,7 +101,8 @@ export async function serveMcp(workflow) {
         const controller = new AbortController();
         const promise = (async () => {
           try {
-            const report = await runWorkflow(workflow, args.input ?? await workflow.demo(), { signal: controller.signal });
+            const report = extra ? await extra.run(args.input)
+              : await runWorkflow(workflow, args.input ?? await workflow.demo(), { signal: controller.signal });
             if (!controller.signal.aborted) complete({
               content: [{ type: "text", text: JSON.stringify(report) }], isError: report.result === null,
             });
