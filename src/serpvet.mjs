@@ -38,6 +38,7 @@ export function createSerpVetAdapter({ endpoint, token, fetchImpl = fetch }) {
 
   return {
     research: (question, signal) => call("research", { question, depth: 1, wait_seconds: 60 }, signal),
+    report: (jobId, signal) => call("research_report", { job_id: jobId }, signal),
     verify: (citation, signal) => call("verify", { ...citation, check_live: true }, signal),
   };
 }

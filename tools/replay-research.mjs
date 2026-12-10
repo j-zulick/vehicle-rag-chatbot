@@ -9,6 +9,8 @@ export const corpus = await read("land-cruiser.json");
 export const cases = await read("research-replay.json");
 const jobId = "rj_" + "a".repeat(24);
 const fixtureToken = "fixture".repeat(6);
+const reportDigest = "b".repeat(64);
+const cleared = { status: "ok", allowed: true, findings: 0, max_severity: null, input: "raw_html" };
 
 export function recordedAdapter(provider = {}, calls = []) {
   const sources = Object.fromEntries((provider.sources ?? []).map(row => [row.id, {
@@ -30,9 +32,23 @@ export function recordedAdapter(provider = {}, calls = []) {
         assert.match(args.question, /2008 Toyota Land Cruiser.*United States.*Active Height Control/);
         if (provider.running) return Response.json({ status: "running", job_id: jobId });
         return Response.json({ status: "ok", job_id: jobId,
-          sources: Object.fromEntries(Object.values(sources).map(row => [row.id, { url: row.url }])),
+          report_sha256: reportDigest,
+          sources: Object.fromEntries(Object.values(sources).map(row => [row.id, {
+            url: row.url, ...(provider.compact ? {} : { guard: row.guard === undefined ? cleared : row.guard }),
+          }])),
           findings: Object.values(sources).map(row => ({ claim: "Synthetic evidence fixture",
             citations: [{ source_id: row.id, url: row.url, quote: row.quote }] })),
+        });
+      }
+      if (tool === "research_report") {
+        assert.deepEqual(args, { job_id: jobId });
+        if (provider.reportStatus) return Response.json({ status: "denied" }, { status: provider.reportStatus });
+        return Response.json({ status: "ok", report_sha256: provider.reportDigest ?? reportDigest,
+          report: { job_id: provider.reportJobId ?? jobId,
+            sources: Object.values(sources).map(row => ({
+              source_id: row.id, url: row.reportUrl ?? row.url, guard: row.guard === undefined ? cleared : row.guard,
+            })),
+          },
         });
       }
       assert.equal(tool, "verify");

@@ -422,6 +422,7 @@ const titles = { supported: "Answer supported", partial: "Partial answer",
 const researchStatus = {
   verified: "SerpVet verified a new Toyota passage. The answer includes it below.",
   conflicting_evidence: "Verified sources conflict. The lookup left this fact unresolved.",
+  pagevet_guard_hold: "PageVet could not clear all relevant sources. The lookup left this fact unresolved.",
   insufficient_evidence: "The lookup did not establish this fact. The bundled answer is shown.",
   provider_unavailable: "Live research is unavailable. The bundled answer is shown.",
   timed_out: "Live research timed out. The bundled answer is shown.",
@@ -434,6 +435,9 @@ const exclusions = {
   model_year_unconfirmed: "Requested model year could not be confirmed",
   market_unconfirmed: "U.S. market could not be confirmed",
   topic_unconfirmed: "Requested specification could not be confirmed",
+  pagevet_guard_missing: "PageVet guard evidence is missing",
+  pagevet_guard_unverified: "PageVet guard result could not be verified",
+  pagevet_guard_blocked: "PageVet blocked the source",
   verification_limit: "Verification limit reached",
   verification_unavailable: "Source verification was unavailable",
   verification_source_mismatch: "Verifier could not confirm source identity",
@@ -473,6 +477,7 @@ function showReceipt(receipt) {
       const item = element("li");
       if (row.url) item.append(sourceLink(row.url, row.url));
       if (row.reason) item.append(element("p", exclusions[row.reason] ?? row.reason));
+      if (row.pageVetGuard === "verified") item.append(element("p", "PageVet cleared the saved source"));
       if (row.quote) item.append(element("p", "“" + row.quote + "”"));
       list.append(item);
     }

@@ -69,5 +69,59 @@
     "request": { "question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": { "year": 2008, "topic": "ahc_availability" }, "optIn": true },
     "provider": { "running": true },
     "expected": { "decision": "offer_research", "answerStatus": "partial", "outcome": "timed_out", "calls": ["research"], "accepted": 0, "excluded": [] }
+  },
+  {
+    "id": "guard-via-saved-report",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"compact": true, "sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional."}]},
+    "expected": {"decision": "researched_answer", "answerStatus": "supported", "outcome": "verified", "calls": ["research", "research_report", "verify"], "accepted": 1, "excluded": []}
+  },
+  {
+    "id": "guard-report-denied",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"compact": true, "sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional."}], "reportStatus": 403},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research", "research_report"], "accepted": 0, "excluded": ["pagevet_guard_missing"]}
+  },
+  {
+    "id": "guard-report-hash-mismatch",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"compact": true, "sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional."}], "reportDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research", "research_report"], "accepted": 0, "excluded": ["pagevet_guard_missing"]}
+  },
+  {
+    "id": "guard-report-wrong-job",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"compact": true, "sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional."}], "reportJobId": "rj_cccccccccccccccccccccccc"},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research", "research_report"], "accepted": 0, "excluded": ["pagevet_guard_missing"]}
+  },
+  {
+    "id": "guard-report-wrong-source-url",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"compact": true, "sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional.", "reportUrl": "https://pressroom.toyota.com/other/"}]},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research", "research_report"], "accepted": 0, "excluded": ["pagevet_guard_missing"]}
+  },
+  {
+    "id": "guard-missing",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional.", "guard": null}]},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research"], "accepted": 0, "excluded": ["pagevet_guard_missing"]}
+  },
+  {
+    "id": "guard-unverified",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional.", "guard": {"status": "unavailable", "allowed": true}}]},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research"], "accepted": 0, "excluded": ["pagevet_guard_unverified"]}
+  },
+  {
+    "id": "guard-blocked",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional.", "guard": {"status": "blocked", "allowed": false}}]},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research"], "accepted": 0, "excluded": ["pagevet_guard_blocked"]}
+  },
+  {
+    "id": "guard-incomplete-set",
+    "request": {"question": "Compare AHC options on 2007 and 2008 Land Cruisers", "market": "us", "gap": {"year": 2008, "topic": "ahc_availability"}, "optIn": true},
+    "provider": {"compact": true, "sources": [{"id": "S1", "path": "test-land-cruiser-2008-a", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional."}, {"id": "S2", "path": "test-land-cruiser-2008-b", "quote": "For the 2008 Toyota Land Cruiser in the U.S. market, Active Height Control (AHC) is optional.", "guard": null}]},
+    "expected": {"decision": "offer_research", "answerStatus": "partial", "outcome": "pagevet_guard_hold", "calls": ["research", "research_report", "verify"], "accepted": 0, "excluded": ["pagevet_guard_missing", "incomplete_verification"]}
   }
 ]
