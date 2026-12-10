@@ -1,0 +1,52 @@
+{
+  "reviewedOn": "2026-12-09",
+  "market": "US",
+  "modelYear": 2002,
+  "modelCodes": [
+    "UZJ100L-GNAEKA",
+    "UZJ100L-GNPEKA"
+  ],
+  "component": "power-steering-gear",
+  "callout": "44250",
+  "rows": [
+    {
+      "number": "44250-60050",
+      "from": "1998-01",
+      "to": "2002-08",
+      "sources": [
+        "partsdeal",
+        "lakeland"
+      ]
+    },
+    {
+      "number": "44250-60100",
+      "from": "2002-08",
+      "to": "2002-09",
+      "sources": [
+        "partsdeal"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "partsdeal",
+      "type": "independent parts catalog",
+      "url": "https://www.toyotapartsdeal.com/parts-list/2002-toyota-land_cruiser/power_train_chassis/front_steering_gear_link.html",
+      "note": "The two steering-gear rows share the August 2002 endpoint. Dates are displayed to month precision. The seller gives the later gear row through September only.",
+      "vehicleSelectionUrl": "https://www.toyotapartsdeal.com/oem-2002-toyota-land_cruiser-steering_gear_box.html"
+    },
+    {
+      "id": "lakeland",
+      "type": "U.S. Toyota dealer",
+      "url": "https://toyotaparts.lakelandtoyota.com/v-2002-toyota-land-cruiser--base--4-7l-v8-gas/steering--steering-gear-and-linkage",
+      "note": "The dealer lists 44250-60050 on the 2002 Base 4.7L page with an August 2002 end annotation."
+    },
+    {
+      "id": "longo",
+      "type": "U.S. Toyota dealer; adjacent assembly reference",
+      "url": "https://parts.longotoyota.com/oem-parts/toyota-rack-and-pinion-assembly-4420060100",
+      "note": "The page for 44200-60100 describes a 2003–2007 rack assembly with an August 2002 start annotation. It does not establish substitution for 44250-60100 or fitment of a particular 2002 vehicle."
+    }
+  ],
+  "relatedAssemblyNumber": "44200-60100"
+}

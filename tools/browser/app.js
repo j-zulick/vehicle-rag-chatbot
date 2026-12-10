@@ -1,4 +1,4 @@
-const { corpus, examples } = JSON.parse(document.querySelector("#data").textContent);
+const { corpus, examples, rackCatalog } = JSON.parse(document.querySelector("#data").textContent);
 const result = document.querySelector("#result");
 const form = document.querySelector("#form");
 const question = document.querySelector("#question");

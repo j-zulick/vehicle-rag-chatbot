@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { landCruiserChat } from "../src/land-cruiser.mjs";
+import { isObject } from "../src/agent-harness/json.mjs";
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const write = (path, content) => writeFile(new URL(`../${path}`, import.meta.url), content);
@@ -20,12 +21,14 @@ for (const { question, market, status } of examples) {
 }
 await mkdir(new URL("../chatbot", import.meta.url), { recursive: true });
 
-const [template, css, app] = await Promise.all(
-  ["tools/browser/template.html", "tools/browser/style.css", "tools/browser/app.js"].map(read),
+const [template, css, app, rackUi, rackMatcher, rackFixture] = await Promise.all(
+  ["tools/browser/template.html", "tools/browser/style.css", "tools/browser/app.js",
+    "tools/browser/rack.js", "src/steering-rack.mjs", "fixtures/steering-rack.json"].map(read),
 );
-const payload = JSON.stringify({ corpus, examples }).replaceAll("<", "\\u003c");
+const payload = JSON.stringify({ corpus, examples, rackCatalog: JSON.parse(rackFixture) }).replaceAll("<", "\\u003c");
+const rackScript = rackMatcher.replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, "");
 const html = template
   .replace("<!-- CHAT_STYLE -->", () => `<style>\n${css}</style>`)
   .replace("<!-- CHAT_DATA -->", () => `<script type="application/json" id="data">${payload}</script>`)
-  .replace("<!-- CHAT_SCRIPT -->", () => `<script>\n${source}\n${app}</script>`);
+  .replace("<!-- CHAT_SCRIPT -->", () => `<script>\n${source}\n${app}\n{\nconst catalog = rackCatalog;\n${isObject.toString()}\n${rackScript}\n${rackUi}\n}</script>`);
 await write("chatbot/index.html", html);

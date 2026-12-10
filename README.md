@@ -1,5 +1,7 @@
 # Toyota Land Cruiser RAG Chatbot
 
+**Does a steering gear listed for a 2002 U.S. Land Cruiser match its production month?** Open [the offline parts and equipment demo](chatbot/index.html) and select **Try an August 2002 example**. The two catalog intervals share that month. The result shows both rows and the missing vehicle-specific evidence. [Steering gear cases and CLI](docs/STEERING-RACK.md)
+
 **Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?**
 
 ![The keyless demo showing J100 vehicle scope and Toyota citations for model years 2005, 2006, and 2007](https://github.com/j-zulick/vehicle-rag-chatbot/releases/download/v0.4.0/land-cruiser-demo.png)
@@ -69,7 +71,7 @@ npm run serve
 npm run mcp --silent
 ```
 
-The local chat is at `http://127.0.0.1:8789/`. Open `chatbot/index.html` directly for the downloadable experience. The stdio MCP tool is `answer_land_cruiser` and accepts a question plus an optional market. The CLI accepts a question and `--market us`. The optional SerpVet lookup requires a PageVet clearance and an exact quote recheck before it can add a citation. If guard evidence is missing, unverified, or blocked, the lookup leaves the fact unresolved and shows the reason in its research receipt. The included replay uses synthetic evidence. [Release history](CHANGELOG.md)
+The local chat is at `http://127.0.0.1:8789/`. Open `chatbot/index.html` directly for the downloadable experience. The stdio MCP server exposes `answer_land_cruiser` for equipment questions and `lookup_steering_rack` for structured parts lookups. Equipment questions accept an optional market. The CLI accepts a question and `--market us`. The optional SerpVet lookup requires a PageVet clearance and an exact quote recheck before it can add a citation. If guard evidence is missing, unverified, or blocked, the lookup leaves the fact unresolved and shows the reason in its research receipt. The included replay uses synthetic evidence. [Release history](CHANGELOG.md)
 
 The versioned answer receipt is available in the browser’s **Answer receipt** panel, the CLI’s `receipt` field, and the MCP run’s `result.receipt`. Every cited passage carries its vehicle scope, source identity, locator where available, decision, and outcome. [Self-hosting and upgrades](docs/OPERATIONS.md) · [Receipt schema](schemas/answer-receipt-v1.schema.json)
 

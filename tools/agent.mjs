@@ -5,6 +5,7 @@ import { readJson } from "../src/agent-harness/json.mjs";
 import { runWorkflow } from "../src/agent-harness/run.mjs";
 import { openAIPlanner } from "../src/agent-harness/planner.mjs";
 import { serveMcp } from "../src/agent-harness/mcp.mjs";
+import { steeringRackTool } from "../src/steering-rack-tool.mjs";
 
 try {
   const { values, positionals } = parseArgs({
@@ -16,7 +17,7 @@ try {
       + "Without input, run the bundled demo. Use --mcp for a local tools server.\n");
   } else if (values.mcp) {
     if (positionals.length || values.model !== undefined) throw new TypeError("Use --mcp on its own");
-    await serveMcp(workflow);
+    await serveMcp(workflow, [steeringRackTool]);
   } else {
     if (positionals.length > 1) throw new TypeError("Supply one input JSON file or - for stdin");
     const [path] = positionals;
