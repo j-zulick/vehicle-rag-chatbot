@@ -1,9 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 - RELEASE-DATE
 
-- Add a reviewed 2002 U.S. steering-gear catalog pilot with a keyless browser form, CLI and read-only MCP lookup. Receipts retain build-month uncertainty, row-level sources and vehicle scope.
-- Save and replay redacted steering decisions against the bundled catalog. Opt into a loopback Qwen selection between two approved parts-counter wordings for a single CLI decision.
+- Add a reviewed 2002 U.S. Land Cruiser steering-gear pilot (callout 44250). One shared matcher decides the result in every interface from the bundled source-reviewed catalog, and every result keeps `purchaseApproved=false`.
+- Add a keyless browser intake at `chatbot/index.html#rack-lookup` for market, model year, model code, manufacture month, component and an optional offered number. Results show the matching catalog rows, a link to each source and the decision receipt.
+- Add a CLI (`npm run demo:rack`, `node tools/steering-rack.mjs --query`) and the read-only MCP tool `lookup_steering_rack` beside `answer_land_cruiser`.
+- Save a redacted decision and replay it against the bundled catalog. Replay rejects a changed catalog or checksum, invented citations and resealed approvals, and never replaces an existing file.
+- Optionally let a loopback Qwen model choose between two approved parts-counter wordings for one CLI decision (`--explain`). An unavailable endpoint, a different model or an unsupported reply falls back to the catalog's own next step.
+- Not measured: lookup or model speed, and any time or money saved.
 
 ## 1.2.0
 
