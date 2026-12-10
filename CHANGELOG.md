@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 - RELEASE-DATE
+## 1.4.0 - 2026-12-10
 
 - Add a held-out evaluation for the steering-gear pilot: 29 original synthetic cases frozen by an independent labeler (`evaluation/heldout/cases-v1.json`, sha256 `d32e8f96a0afa537a9e73b8d1e5379bf185a75f3bdcb67e0677cfca35f349271`), a harness that refuses any other case file or resolver tree, and the results of December 9, 2026 (`evaluation/heldout/results-2026-12-09.json`). The cases are 7 expected catalog references and 22 expected holds, 14 of them critical negatives (other part families, vehicles, model years or markets).
 - Structured fields (browser form, CLI, MCP) through the resolver: 7/7 references, 22/22 holds, 0/14 wrong-scope answers on critical negatives, 0/29 purchase approvals, 29/29 decisions and reasons. The year-only comparator on the same inputs: 7/7 references, 5/22 holds, 17 unsupported references, 9/14 wrong-scope answers.
