@@ -13,3 +13,9 @@ Arms:
 - **B2 predictions**: any `[{id, request}]` file, for example from a local model collector. Its digest is recorded. A predictions file alone does not prove which model made it.
 
 The report covers each arm, overall and per stratum (`same_family`, `other_part_family`, `cross_family`), with denominators: positives retained, justified holds (policy-induced holds broken out), unsupported references, wrong-scope answers on critical negatives, purchase approvals, decision and reason match, and extraction errors by ID.
+
+## Files and results
+
+- `cases-v1.json` is the frozen case file; `cases-v1.json.sha256` records its digest.
+- `results-2026-12-09.json` holds the per-arm, per-stratum results of December 9, 2026 (resolver tree `2fea0d09`). Run against a checkout of that tree, the harness reproduces them.
+- Structured fields met every gate. Free-text extraction did not and is not a supported input: see the 1.4.0 entry in `CHANGELOG.md`.

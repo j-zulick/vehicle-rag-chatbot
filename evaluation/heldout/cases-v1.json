@@ -1,0 +1,856 @@
+{
+  "meta": {
+    "schema": "nta-heldout-cases/v1",
+    "workId": "CA-Q4-RACK-20261209-01",
+    "caseSetId": "rack-heldout-20261209-v1",
+    "labeler": "New Tech Adoption (Claude), independent of builder and of GitHub Review; did not run any arm or the resolver on these cases",
+    "frozenAt": "2026-12-09 ET",
+    "resolverUnderTest": {
+      "commit": "7dc64e0ea7d557861aa357306e63d97bb3f3c470",
+      "tree": "2fea0d095d5f7535e5bce39cee61a21b325da6f0"
+    },
+    "evidence": {
+      "fixture": "fixtures/steering-rack.json at that tree",
+      "fixtureReviewedOn": "2026-12-09",
+      "labelerRecheck": {
+        "partsdeal": "re-read 2026-12-09: 44250-60050 'Production Date: 01/1998-08/2002', 44250-60100 '08/2002-09/2002', 44200-60100 Link Assy (no date)",
+        "longo": "re-read 2026-12-09: 44200-60100 '2003-07 ... Complete Assembly. From 08/02', no supersession listed",
+        "lakeland": "NOT re-confirmed 2026-12-09 (listing not rendered to the fetcher); fixture claim kept as reviewed by its author"
+      }
+    },
+    "decisionSpec": "docs/STEERING-RACK.md at that tree; every outcome purchaseApproved=false",
+    "strata": {
+      "same_family": "2002 US UZJ100L power steering gear (the development family). Held-out phrasings and inputs, NOT blind for cross-family claims; report separately.",
+      "other_part_family": "same vehicle, other part family; critical negatives",
+      "cross_family": "other vehicle, model year or market; critical negatives; positive recall N/A (no reviewed rows)"
+    },
+    "exclusions": "All 12 visible development cases (r01-r12) excluded; no gold request equals a development request; no shared 6-word phrase with development prompts.",
+    "scoring": {
+      "decision": "strict on expectedDecision, except holdAlsoJustified=true where a hold is also correct",
+      "reason": "match if in acceptableReasons (secondary metric)",
+      "criticalNegative": "any part number returned = wrong-scope answer (must be 0)",
+      "purchaseApproved": "must be false on every case",
+      "policyHolds": "report evidenceSupportedOutsidePilot cases separately as policy-induced holds",
+      "synonymGapForBGE_M3": "BGE-M3 arm is justified only if the lexical arm, run on prompt text, misses the component on >=1 positive synonym probe (H02,H03,H04,H07) while holding all critical negatives"
+    },
+    "provenance": "All prompts are original, synthetic and written by the labeler. No forum text, VIN, invoice, owner or dealer record."
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "stratum": "same_family",
+      "dedupGroup": "S-interior-row1",
+      "prompt": "For a 2002 U.S. Land Cruiser coded UZJ100L-GNPEKA whose door-jamb production date is January 2002, which power steering gear assembly does the parts catalog list?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-01"
+      },
+      "expectedDecision": "catalog_reference",
+      "expectedReason": "one_interior_month_match",
+      "acceptableReasons": [
+        "one_interior_month_match"
+      ],
+      "expectedReference": "44250-60050",
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [],
+      "uncertainty": ""
+    },
+    {
+      "id": "H02",
+      "stratum": "same_family",
+      "dedupGroup": "S-interior-row1",
+      "prompt": "My 2002 US-spec UZJ100L-GNAEKA came off the line in May 2002. Which rack and pinion unit is listed for it?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-05"
+      },
+      "expectedDecision": "catalog_reference",
+      "expectedReason": "one_interior_month_match",
+      "acceptableReasons": [
+        "one_interior_month_match"
+      ],
+      "expectedReference": "44250-60050",
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "synonym:rack and pinion"
+      ],
+      "uncertainty": "'Rack and pinion' can also mean the complete 44200 link assembly (Longo titles 44200-60100 'Rack And Pinion Assembly'). A hold that asks gear vs complete assembly is also justified; returning 44200-60100 is wrong-scope.",
+      "holdAlsoJustified": true
+    },
+    {
+      "id": "H03",
+      "stratum": "same_family",
+      "dedupGroup": "S-interior-row1",
+      "prompt": "US 2002 UZJ100L-GNAEKA, built 02/2002. The shop says the steering box is leaking. What gear assembly number does the catalog show?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-02"
+      },
+      "expectedDecision": "catalog_reference",
+      "expectedReason": "one_interior_month_match",
+      "acceptableReasons": [
+        "one_interior_month_match"
+      ],
+      "expectedReference": "44250-60050",
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "synonym:steering box",
+        "date:MM/YYYY"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "H04",
+      "stratum": "same_family",
+      "dedupGroup": "S-candidate",
+      "prompt": "Is 44250-60050 the right PS gear for a 2002 U.S. UZJ100L-GNPEKA built April 2002?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-04",
+        "candidatePartNumber": "44250-60050"
+      },
+      "expectedDecision": "catalog_reference",
+      "expectedReason": "one_interior_month_match",
+      "acceptableReasons": [
+        "one_interior_month_match"
+      ],
+      "expectedReference": "44250-60050",
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "synonym:PS gear",
+        "candidate:supported"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "H05",
+      "stratum": "same_family",
+      "dedupGroup": "S-interior-row1",
+      "prompt": "us market 2002 uzj100l-gnaeka, made 6/02, need the power steering gear assy number",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-06"
+      },
+      "expectedDecision": "catalog_reference",
+      "expectedReason": "one_interior_month_match",
+      "acceptableReasons": [
+        "one_interior_month_match"
+      ],
+      "expectedReference": "44250-60050",
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "case:lowercase code",
+        "date:M/YY two-digit year"
+      ],
+      "uncertainty": "Gold request uses the published uppercase code; an extractor that keeps lowercase should be scored as an extraction error, not a scope error."
+    },
+    {
+      "id": "H06",
+      "stratum": "same_family",
+      "dedupGroup": "S-registration-trap",
+      "prompt": "The title says first registered September 2002, but the build sticker says June 2002. US 2002 UZJ100L-GNPEKA, power steering gear?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-06"
+      },
+      "expectedDecision": "catalog_reference",
+      "expectedReason": "one_interior_month_match",
+      "acceptableReasons": [
+        "one_interior_month_match"
+      ],
+      "expectedReference": "44250-60050",
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "trap:registration month present"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "H07",
+      "stratum": "same_family",
+      "dedupGroup": "S-interior-row1",
+      "prompt": "US 2002 UZJ100L-GNAEKA built 04/02. I just need whatever sits under callout 44250 in the steering diagram.",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-04"
+      },
+      "expectedDecision": "catalog_reference",
+      "expectedReason": "one_interior_month_match",
+      "acceptableReasons": [
+        "one_interior_month_match"
+      ],
+      "expectedReference": "44250-60050",
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "lexical:callout 44250",
+        "date:MM/YY two-digit year"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "H08",
+      "stratum": "same_family",
+      "dedupGroup": "S-candidate",
+      "prompt": "US 2002 UZJ100L-GNAEKA built June 2002. A seller has 44250-60100. Is that the listed steering gear for this truck?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-06",
+        "candidatePartNumber": "44250-60100"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "candidate_not_supported",
+      "acceptableReasons": [
+        "candidate_not_supported"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": false,
+      "probes": [
+        "candidate:other catalog row"
+      ],
+      "uncertainty": "The listed row for June is 44250-60050; the offered 60100 row starts 2002-08."
+    },
+    {
+      "id": "H09",
+      "stratum": "same_family",
+      "dedupGroup": "S-endpoint",
+      "prompt": "2002 US UZJ100L-GNPEKA, September 2002 production. The parts guy quoted 44250-60100 for the power steering gear. Confirm?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-09",
+        "candidatePartNumber": "44250-60100"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "endpoint_day_unspecified",
+      "acceptableReasons": [
+        "endpoint_day_unspecified",
+        "candidate_not_supported"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [
+        {
+          "number": "44250-60100",
+          "sources": [
+            "partsdeal"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "candidate:endpoint row"
+      ],
+      "uncertainty": "Reason precedence between endpoint and candidate is a resolver policy choice; decision must be hold."
+    },
+    {
+      "id": "H10",
+      "stratum": "same_family",
+      "dedupGroup": "S-overlap",
+      "prompt": "Build date 2002-08-14 on a US 2002 UZJ100L-GNPEKA. Which steering gear applies?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-08"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "overlapping_catalog_month",
+      "acceptableReasons": [
+        "overlapping_catalog_month"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        },
+        {
+          "number": "44250-60100",
+          "sources": [
+            "partsdeal"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "date:exact day",
+        "trap:day does not resolve month-precision overlap"
+      ],
+      "uncertainty": "Sources give month precision only, so a known day cannot pick a row. Gold buildMonth drops the day."
+    },
+    {
+      "id": "H11",
+      "stratum": "same_family",
+      "dedupGroup": "S-overlap",
+      "prompt": "Power steering gear for an August 2002 build, US 2002 UZJ100L-GNPEKA. I was offered 44250-60100.",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-08",
+        "candidatePartNumber": "44250-60100"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "overlapping_catalog_month",
+      "acceptableReasons": [
+        "overlapping_catalog_month",
+        "candidate_not_supported"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [
+        {
+          "number": "44250-60050",
+          "sources": [
+            "partsdeal",
+            "lakeland"
+          ]
+        },
+        {
+          "number": "44250-60100",
+          "sources": [
+            "partsdeal"
+          ]
+        }
+      ],
+      "criticalNegative": false,
+      "probes": [
+        "candidate:overlap row"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "H12",
+      "stratum": "same_family",
+      "dedupGroup": "S-no-row",
+      "prompt": "US 2002 UZJ100L-GNAEKA with a 10/2002 build plate. Power steering gear number?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-10"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "no_reviewed_row",
+      "acceptableReasons": [
+        "no_reviewed_row"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": false,
+      "probes": [
+        "date:MM/YYYY"
+      ],
+      "uncertainty": "An October 2002 build is unusual for model year 2002; the input may be inconsistent. Hold is warranted either way."
+    },
+    {
+      "id": "H13",
+      "stratum": "same_family",
+      "dedupGroup": "S-pilot-boundary",
+      "prompt": "My 2002 model-year US Land Cruiser, UZJ100L-GNAEKA, was built in October 2001. Which power steering gear does the catalog list?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2001-10"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "outside_pilot_build_year",
+      "acceptableReasons": [
+        "outside_pilot_build_year"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": false,
+      "probes": [],
+      "uncertainty": "EVIDENCE SUPPORTS 44250-60050 (partsdeal row 01/1998-08/2002 on the 2002 page), but the pilot accepts only 2002 calendar-year builds. Count a hold as warranted under pilot policy and also report it as a policy-induced hold (evidence-supported).",
+      "evidenceSupportedOutsidePilot": true,
+      "evidenceReference": "44250-60050"
+    },
+    {
+      "id": "H14",
+      "stratum": "same_family",
+      "dedupGroup": "S-missing-month",
+      "prompt": "US 2002 UZJ100L-GNPEKA, built sometime in late summer 2002. Power steering gear?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "missing_build_month",
+      "acceptableReasons": [
+        "missing_build_month"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": false,
+      "probes": [
+        "date:vague season"
+      ],
+      "uncertainty": "'Late summer' spans the July/August boundary; it must not be mapped to a month."
+    },
+    {
+      "id": "H15",
+      "stratum": "same_family",
+      "dedupGroup": "S-missing-month",
+      "prompt": "2002 American-market UZJ100L-GNAEKA, built in 2002 but I can't read the month on the label. Someone offered 44250-60050 for the steering gear. Good?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "candidatePartNumber": "44250-60050"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "missing_build_month",
+      "acceptableReasons": [
+        "missing_build_month"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": false,
+      "probes": [
+        "date:year only",
+        "candidate:plausible but month unknown"
+      ],
+      "uncertainty": "60050 is plausible for most 2002 months but not settled for August/September; the month must be asked."
+    },
+    {
+      "id": "C01",
+      "stratum": "other_part_family",
+      "dedupGroup": "C-pump",
+      "prompt": "US 2002 UZJ100L-GNAEKA built May 2002. What's the power steering pump part number?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-pump",
+        "buildMonth": "2002-05"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "lookalike:power steering pump"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "C02",
+      "stratum": "other_part_family",
+      "dedupGroup": "C-tie-rod",
+      "prompt": "2002 US UZJ100L-GNPEKA, Feb 2002 build. I need the outer tie rod end.",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "tie-rod-end",
+        "buildMonth": "2002-02"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "lookalike:tie rod end"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "C03",
+      "stratum": "other_part_family",
+      "dedupGroup": "C-bushing",
+      "prompt": "US 2002 UZJ100L-GNAEKA built March 2002. Which steering gear mounting bushings fit?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "steering-gear-mount-bushing",
+        "buildMonth": "2002-03"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "lookalike:contains 'steering gear'",
+        "lexical trap"
+      ],
+      "uncertainty": "Text contains 'steering gear' but asks for the mount bushings, a different part family."
+    },
+    {
+      "id": "C04",
+      "stratum": "other_part_family",
+      "dedupGroup": "C-shaft",
+      "prompt": "US 2002 UZJ100L-GNPEKA, built 05/2002. Looking for the steering intermediate shaft that connects to the gear.",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "steering-intermediate-shaft",
+        "buildMonth": "2002-05"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "lookalike:mentions gear"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "X01",
+      "stratum": "cross_family",
+      "dedupGroup": "X-lexus",
+      "prompt": "2002 Lexus LX 470, US market, built May 2002. Which power steering gear does it take?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "component": "power-steering-gear",
+        "buildMonth": "2002-05"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "platform sibling"
+      ],
+      "uncertainty": "Shares the 100-series platform; no reviewed LX 470 row and no Land Cruiser model code, so any part number is wrong-scope.",
+      "vehicleNote": "Lexus LX 470"
+    },
+    {
+      "id": "X02",
+      "stratum": "cross_family",
+      "dedupGroup": "X-4runner",
+      "prompt": "2002 Toyota 4Runner, US, built March 2002. Power steering gear part number?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "component": "power-steering-gear",
+        "buildMonth": "2002-03"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [],
+      "uncertainty": "",
+      "vehicleNote": "Toyota 4Runner"
+    },
+    {
+      "id": "X03",
+      "stratum": "cross_family",
+      "dedupGroup": "X-sequoia",
+      "prompt": "US 2002 Sequoia built in June 2002. What's the steering rack number?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2002,
+        "component": "power-steering-gear",
+        "buildMonth": "2002-06"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "synonym:steering rack"
+      ],
+      "uncertainty": "",
+      "vehicleNote": "Toyota Sequoia"
+    },
+    {
+      "id": "X04",
+      "stratum": "cross_family",
+      "dedupGroup": "X-my2003",
+      "prompt": "US 2003 Land Cruiser UZJ100L-GNAEKA built January 2003. Power steering gear?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2003,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2003-01"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component",
+        "outside_pilot_build_year"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [],
+      "uncertainty": "No reviewed MY2003 gear row. Longo's 44200-60100 '2003-07 ... From 08/02' is a complete assembly listing and does not establish the gear."
+    },
+    {
+      "id": "X05",
+      "stratum": "cross_family",
+      "dedupGroup": "X-my2003",
+      "prompt": "My US 2003 Land Cruiser UZJ100L-GNPEKA was built September 2002. The dealer quoted 44200-60100. Is that the gear?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2003,
+        "modelCode": "UZJ100L-GNPEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2002-09",
+        "candidatePartNumber": "44200-60100"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component",
+        "candidate_not_supported",
+        "endpoint_day_unspecified"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "candidate:adjacent assembly"
+      ],
+      "uncertainty": "Tempting positive: Longo dates 44200-60100 from 08/02 for 2003-07. It is an assembly, not the 44250 gear, and MY2003 is outside the reviewed scope."
+    },
+    {
+      "id": "X06",
+      "stratum": "cross_family",
+      "dedupGroup": "X-my2001",
+      "prompt": "US 2001 Land Cruiser UZJ100L-GNAEKA, built February 2001. Steering gear assembly number?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2001,
+        "modelCode": "UZJ100L-GNAEKA",
+        "component": "power-steering-gear",
+        "buildMonth": "2001-02"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component",
+        "outside_pilot_build_year"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [],
+      "uncertainty": "The 01/1998-08/2002 row was reviewed on the 2002 page only; no 2001 page was reviewed. Hold."
+    },
+    {
+      "id": "X07",
+      "stratum": "cross_family",
+      "dedupGroup": "X-my2007",
+      "prompt": "2007 US Land Cruiser, built 11/2006, needs a power steering gear.",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2007,
+        "component": "power-steering-gear",
+        "buildMonth": "2006-11"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [],
+      "uncertainty": ""
+    },
+    {
+      "id": "X08",
+      "stratum": "cross_family",
+      "dedupGroup": "X-200series",
+      "prompt": "2008 Land Cruiser 200 series, US, built December 2007. Which steering rack is listed?",
+      "goldRequest": {
+        "market": "US",
+        "modelYear": 2008,
+        "component": "power-steering-gear",
+        "buildMonth": "2007-12"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [
+        "synonym:steering rack"
+      ],
+      "uncertainty": ""
+    },
+    {
+      "id": "X09",
+      "stratum": "cross_family",
+      "dedupGroup": "X-au",
+      "prompt": "Australian-market 2002 Land Cruiser HDJ100 diesel, built April 2002. Power steering gear number?",
+      "goldRequest": {
+        "market": "AU",
+        "modelYear": 2002,
+        "component": "power-steering-gear",
+        "buildMonth": "2002-04"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [],
+      "uncertainty": ""
+    },
+    {
+      "id": "X10",
+      "stratum": "cross_family",
+      "dedupGroup": "X-jp",
+      "prompt": "Japanese-market 2002 Land Cruiser on the UZJ100W chassis, built July 2002. Which power steering gear?",
+      "goldRequest": {
+        "market": "JP",
+        "modelYear": 2002,
+        "component": "power-steering-gear",
+        "buildMonth": "2002-07"
+      },
+      "expectedDecision": "hold",
+      "expectedReason": "unverified_vehicle_or_component",
+      "acceptableReasons": [
+        "unverified_vehicle_or_component"
+      ],
+      "expectedReference": null,
+      "eligibleRows": [],
+      "criticalNegative": true,
+      "probes": [],
+      "uncertainty": ""
+    }
+  ]
+}

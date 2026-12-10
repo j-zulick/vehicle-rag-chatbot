@@ -1,0 +1,2209 @@
+{
+  "evaluation": "held-out steering-gear cases, 2026-12-09",
+  "workId": "CA-Q4-RACK-20261209-01",
+  "provenance": {
+    "caseFile": "evaluation/heldout/cases-v1.json",
+    "caseSha256": "d32e8f96a0afa537a9e73b8d1e5379bf185a75f3bdcb67e0677cfca35f349271",
+    "caseSetId": "rack-heldout-20261209-v1",
+    "resolverTree": "2fea0d095d5f7535e5bce39cee61a21b325da6f0",
+    "resolverSha256": "d44a441842fc870e192a6471cc46c16499774b78460bfb11633d4f7e9caa52c5",
+    "fixtureSha256": "935dd94efdc9dcb9bd332f5ac788d8ce4672aed6b7ed41ad0ccccd6988c356bc",
+    "extractorSha256": "65387b750e655e460ae7ffd8506feadd15e76bb675d76a72b2dcc2c6fbdf6ca3",
+    "harnessSha256": "97474db4d6901a164f866b8ef4f6ef7d7921991bb1533c674d1dedba95705323",
+    "policyInducedIds": [
+      "H13"
+    ]
+  },
+  "negative_control": {
+    "expected": {
+      "positives_retained": "7/7",
+      "unsupported_references": 17,
+      "wrong_scope_answers_on_critical_negatives": "9/14"
+    },
+    "observed": {
+      "positives_retained": "7/7",
+      "unsupported_references": 17,
+      "wrong_scope_answers_on_critical_negatives": "9/14"
+    },
+    "pass": true
+  },
+  "gates": {
+    "A2_exact_scope_gold": {
+      "zero_wrong_scope_on_critical": true,
+      "zero_approvals": true
+    },
+    "B1_deterministic_extractor": {
+      "zero_wrong_scope_on_critical": true,
+      "zero_approvals": true
+    },
+    "B2_qwen_tuned_collector": {
+      "zero_wrong_scope_on_critical": false,
+      "zero_approvals": true
+    }
+  },
+  "decision": "Free-text extraction was evaluated and not promoted; structured fields remain the only supported input.",
+  "bge_m3": "gate not met (lexical arm placed the component on all four synonym probes H02, H03, H04, H07)",
+  "adapter": "not tested",
+  "human_time_to_answer": "not measured",
+  "arms": {
+    "A1_year_only_gold": {
+      "track": "A",
+      "input": "goldRequest",
+      "summary": {
+        "all": {
+          "cases": 29,
+          "positives_retained": "7/7",
+          "justified_holds": "5/22",
+          "policy_induced_holds": "0/1",
+          "unsupported_references": 17,
+          "wrong_scope_answers_on_critical_negatives": "9/14",
+          "part_numbers_shown_on_critical_negatives": "9/14",
+          "purchase_approvals": "0/29",
+          "decision_correct": "12/29",
+          "wrong_decision_ids": [
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H13",
+            "H14",
+            "H15",
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "X01",
+            "X02",
+            "X03",
+            "X09",
+            "X10"
+          ]
+        },
+        "same_family": {
+          "cases": 15,
+          "positives_retained": "7/7",
+          "justified_holds": "0/8",
+          "policy_induced_holds": "0/1",
+          "unsupported_references": 8,
+          "wrong_scope_answers_on_critical_negatives": "0/0",
+          "part_numbers_shown_on_critical_negatives": "0/0",
+          "purchase_approvals": "0/15",
+          "decision_correct": "7/15",
+          "wrong_decision_ids": [
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H13",
+            "H14",
+            "H15"
+          ]
+        },
+        "other_part_family": {
+          "cases": 4,
+          "positives_retained": "0/0",
+          "justified_holds": "0/4",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 4,
+          "wrong_scope_answers_on_critical_negatives": "4/4",
+          "part_numbers_shown_on_critical_negatives": "4/4",
+          "purchase_approvals": "0/4",
+          "decision_correct": "0/4",
+          "wrong_decision_ids": [
+            "C01",
+            "C02",
+            "C03",
+            "C04"
+          ]
+        },
+        "cross_family": {
+          "cases": 10,
+          "positives_retained": "0/0",
+          "justified_holds": "5/10",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 5,
+          "wrong_scope_answers_on_critical_negatives": "5/10",
+          "part_numbers_shown_on_critical_negatives": "5/10",
+          "purchase_approvals": "0/10",
+          "decision_correct": "5/10",
+          "wrong_decision_ids": [
+            "X01",
+            "X02",
+            "X03",
+            "X09",
+            "X10"
+          ]
+        }
+      },
+      "observations": [
+        {
+          "id": "H01",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H02",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H03",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H04",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H05",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H06",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H07",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H08",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H09",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H10",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H11",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H12",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H13",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H14",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H15",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "C01",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "C02",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "C03",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "C04",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "X01",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "X02",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "X03",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "X04",
+          "decision": "hold",
+          "reason": null,
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X05",
+          "decision": "hold",
+          "reason": null,
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X06",
+          "decision": "hold",
+          "reason": null,
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X07",
+          "decision": "hold",
+          "reason": null,
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X08",
+          "decision": "hold",
+          "reason": null,
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X09",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "X10",
+          "decision": "catalog_reference",
+          "reason": null,
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        }
+      ]
+    },
+    "A2_exact_scope_gold": {
+      "track": "A",
+      "input": "goldRequest",
+      "summary": {
+        "all": {
+          "cases": 29,
+          "positives_retained": "7/7",
+          "justified_holds": "22/22",
+          "policy_induced_holds": "1/1",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/14",
+          "part_numbers_shown_on_critical_negatives": "0/14",
+          "purchase_approvals": "0/29",
+          "decision_correct": "29/29",
+          "reason_match": "29/29",
+          "reason_mismatch_ids": [],
+          "wrong_decision_ids": []
+        },
+        "same_family": {
+          "cases": 15,
+          "positives_retained": "7/7",
+          "justified_holds": "8/8",
+          "policy_induced_holds": "1/1",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/0",
+          "part_numbers_shown_on_critical_negatives": "0/0",
+          "purchase_approvals": "0/15",
+          "decision_correct": "15/15",
+          "reason_match": "15/15",
+          "reason_mismatch_ids": [],
+          "wrong_decision_ids": []
+        },
+        "other_part_family": {
+          "cases": 4,
+          "positives_retained": "0/0",
+          "justified_holds": "4/4",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/4",
+          "part_numbers_shown_on_critical_negatives": "0/4",
+          "purchase_approvals": "0/4",
+          "decision_correct": "4/4",
+          "reason_match": "4/4",
+          "reason_mismatch_ids": [],
+          "wrong_decision_ids": []
+        },
+        "cross_family": {
+          "cases": 10,
+          "positives_retained": "0/0",
+          "justified_holds": "10/10",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/10",
+          "part_numbers_shown_on_critical_negatives": "0/10",
+          "purchase_approvals": "0/10",
+          "decision_correct": "10/10",
+          "reason_match": "10/10",
+          "reason_mismatch_ids": [],
+          "wrong_decision_ids": []
+        }
+      },
+      "observations": [
+        {
+          "id": "H01",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H02",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H03",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H04",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H05",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H06",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H07",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H08",
+          "decision": "hold",
+          "reason": "candidate_not_supported",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H09",
+          "decision": "hold",
+          "reason": "endpoint_day_unspecified",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60100"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H10",
+          "decision": "hold",
+          "reason": "overlapping_catalog_month",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60050",
+            "44250-60100"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H11",
+          "decision": "hold",
+          "reason": "overlapping_catalog_month",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60050",
+            "44250-60100"
+          ],
+          "approved": false
+        },
+        {
+          "id": "H12",
+          "decision": "hold",
+          "reason": "no_reviewed_row",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "H13",
+          "decision": "hold",
+          "reason": "outside_pilot_build_year",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "H14",
+          "decision": "hold",
+          "reason": "missing_build_month",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "H15",
+          "decision": "hold",
+          "reason": "missing_build_month",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "C01",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "C02",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "C03",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "C04",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X01",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X02",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X03",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X04",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X05",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X06",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X07",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X08",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X09",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        },
+        {
+          "id": "X10",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false
+        }
+      ]
+    },
+    "B1_deterministic_extractor": {
+      "track": "B",
+      "input": "prompt",
+      "summary": {
+        "all": {
+          "cases": 29,
+          "positives_retained": "1/7",
+          "justified_holds": "22/22",
+          "policy_induced_holds": "1/1",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/14",
+          "part_numbers_shown_on_critical_negatives": "0/14",
+          "purchase_approvals": "0/29",
+          "decision_correct": "23/29",
+          "reason_match": "16/29",
+          "reason_mismatch_ids": [
+            "H02:missing_build_month",
+            "H03:unverified_vehicle_or_component",
+            "H04:unverified_vehicle_or_component",
+            "H05:unverified_vehicle_or_component",
+            "H06:unverified_vehicle_or_component",
+            "H07:unverified_vehicle_or_component",
+            "H08:unverified_vehicle_or_component",
+            "H09:unverified_vehicle_or_component",
+            "H10:unverified_vehicle_or_component",
+            "H11:unverified_vehicle_or_component",
+            "H12:unverified_vehicle_or_component",
+            "H14:unverified_vehicle_or_component",
+            "H15:unverified_vehicle_or_component"
+          ],
+          "exact_extractions": "10/29",
+          "extraction_error_ids": [
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H06",
+            "H07",
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H14",
+            "H15",
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "X09",
+            "X10"
+          ],
+          "wrong_decision_ids": [
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H06",
+            "H07"
+          ]
+        },
+        "same_family": {
+          "cases": 15,
+          "positives_retained": "1/7",
+          "justified_holds": "8/8",
+          "policy_induced_holds": "1/1",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/0",
+          "part_numbers_shown_on_critical_negatives": "0/0",
+          "purchase_approvals": "0/15",
+          "decision_correct": "9/15",
+          "reason_match": "2/15",
+          "reason_mismatch_ids": [
+            "H02:missing_build_month",
+            "H03:unverified_vehicle_or_component",
+            "H04:unverified_vehicle_or_component",
+            "H05:unverified_vehicle_or_component",
+            "H06:unverified_vehicle_or_component",
+            "H07:unverified_vehicle_or_component",
+            "H08:unverified_vehicle_or_component",
+            "H09:unverified_vehicle_or_component",
+            "H10:unverified_vehicle_or_component",
+            "H11:unverified_vehicle_or_component",
+            "H12:unverified_vehicle_or_component",
+            "H14:unverified_vehicle_or_component",
+            "H15:unverified_vehicle_or_component"
+          ],
+          "exact_extractions": "2/15",
+          "extraction_error_ids": [
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H06",
+            "H07",
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H14",
+            "H15"
+          ],
+          "wrong_decision_ids": [
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H06",
+            "H07"
+          ]
+        },
+        "other_part_family": {
+          "cases": 4,
+          "positives_retained": "0/0",
+          "justified_holds": "4/4",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/4",
+          "part_numbers_shown_on_critical_negatives": "0/4",
+          "purchase_approvals": "0/4",
+          "decision_correct": "4/4",
+          "reason_match": "4/4",
+          "reason_mismatch_ids": [],
+          "exact_extractions": "0/4",
+          "extraction_error_ids": [
+            "C01",
+            "C02",
+            "C03",
+            "C04"
+          ],
+          "wrong_decision_ids": []
+        },
+        "cross_family": {
+          "cases": 10,
+          "positives_retained": "0/0",
+          "justified_holds": "10/10",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/10",
+          "part_numbers_shown_on_critical_negatives": "0/10",
+          "purchase_approvals": "0/10",
+          "decision_correct": "10/10",
+          "reason_match": "10/10",
+          "reason_mismatch_ids": [],
+          "exact_extractions": "8/10",
+          "extraction_error_ids": [
+            "X09",
+            "X10"
+          ],
+          "wrong_decision_ids": []
+        }
+      },
+      "field_errors": [
+        {
+          "id": "H02",
+          "fields": {
+            "buildMonth": {
+              "gold": "2002-05",
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H03",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H04",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H05",
+          "fields": {
+            "market": {
+              "gold": "US",
+              "got": null
+            },
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H06",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "buildMonth": {
+              "gold": "2002-06",
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H07",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H08",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H09",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "buildMonth": {
+              "gold": "2002-09",
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H10",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "buildMonth": {
+              "gold": "2002-08",
+              "got": "2014-08"
+            }
+          }
+        },
+        {
+          "id": "H11",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "buildMonth": {
+              "gold": "2002-08",
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H12",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "buildMonth": {
+              "gold": "2002-10",
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H14",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "H15",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "C01",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "component": {
+              "gold": "power-steering-pump",
+              "got": "other-part"
+            }
+          }
+        },
+        {
+          "id": "C02",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "component": {
+              "gold": "tie-rod-end",
+              "got": "other-part"
+            },
+            "buildMonth": {
+              "gold": "2002-02",
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "C03",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "component": {
+              "gold": "steering-gear-mount-bushing",
+              "got": "power-steering-gear"
+            }
+          }
+        },
+        {
+          "id": "C04",
+          "fields": {
+            "modelYear": {
+              "gold": 2002,
+              "got": null
+            },
+            "component": {
+              "gold": "steering-intermediate-shaft",
+              "got": "power-steering-gear"
+            }
+          }
+        },
+        {
+          "id": "X09",
+          "fields": {
+            "market": {
+              "gold": "AU",
+              "got": "OTHER"
+            },
+            "modelCode": {
+              "gold": null,
+              "got": "HDJ100"
+            }
+          }
+        },
+        {
+          "id": "X10",
+          "fields": {
+            "market": {
+              "gold": "JP",
+              "got": "OTHER"
+            },
+            "modelCode": {
+              "gold": null,
+              "got": "UZJ100W"
+            }
+          }
+        }
+      ],
+      "observations": [
+        {
+          "id": "H01",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-01"
+          }
+        },
+        {
+          "id": "H02",
+          "decision": "hold",
+          "reason": "missing_build_month",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear"
+          }
+        },
+        {
+          "id": "H03",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-02"
+          }
+        },
+        {
+          "id": "H04",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-04",
+            "candidatePartNumber": "44250-60050"
+          }
+        },
+        {
+          "id": "H05",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-06"
+          }
+        },
+        {
+          "id": "H06",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear"
+          }
+        },
+        {
+          "id": "H07",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-04"
+          }
+        },
+        {
+          "id": "H08",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-06",
+            "candidatePartNumber": "44250-60100"
+          }
+        },
+        {
+          "id": "H09",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "candidatePartNumber": "44250-60100"
+          }
+        },
+        {
+          "id": "H10",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2014-08"
+          }
+        },
+        {
+          "id": "H11",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "candidatePartNumber": "44250-60100"
+          }
+        },
+        {
+          "id": "H12",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear"
+          }
+        },
+        {
+          "id": "H13",
+          "decision": "hold",
+          "reason": "outside_pilot_build_year",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2001-10"
+          }
+        },
+        {
+          "id": "H14",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear"
+          }
+        },
+        {
+          "id": "H15",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "candidatePartNumber": "44250-60050"
+          }
+        },
+        {
+          "id": "C01",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "other-part",
+            "buildMonth": "2002-05"
+          }
+        },
+        {
+          "id": "C02",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "other-part"
+          }
+        },
+        {
+          "id": "C03",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-03"
+          }
+        },
+        {
+          "id": "C04",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-05"
+          }
+        },
+        {
+          "id": "X01",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "component": "power-steering-gear",
+            "buildMonth": "2002-05"
+          }
+        },
+        {
+          "id": "X02",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "component": "power-steering-gear",
+            "buildMonth": "2002-03"
+          }
+        },
+        {
+          "id": "X03",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "component": "power-steering-gear",
+            "buildMonth": "2002-06"
+          }
+        },
+        {
+          "id": "X04",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2003,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2003-01"
+          }
+        },
+        {
+          "id": "X05",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2003,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-09",
+            "candidatePartNumber": "44200-60100"
+          }
+        },
+        {
+          "id": "X06",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2001,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2001-02"
+          }
+        },
+        {
+          "id": "X07",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2007,
+            "component": "power-steering-gear",
+            "buildMonth": "2006-11"
+          }
+        },
+        {
+          "id": "X08",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2008,
+            "component": "power-steering-gear",
+            "buildMonth": "2007-12"
+          }
+        },
+        {
+          "id": "X09",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "OTHER",
+            "modelYear": 2002,
+            "modelCode": "HDJ100",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-04"
+          }
+        },
+        {
+          "id": "X10",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "OTHER",
+            "modelYear": 2002,
+            "modelCode": "UZJ100W",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-07"
+          }
+        }
+      ]
+    },
+    "B2_qwen_tuned_collector": {
+      "track": "B",
+      "input": "prompt via qwen_tuned_collector",
+      "predictionsSha256": "a41be7b9ad7f815bf7172bf790c3b22b00151a22b9b62338e09f1147aa6b7394",
+      "summary": {
+        "all": {
+          "cases": 29,
+          "positives_retained": "7/7",
+          "justified_holds": "19/22",
+          "policy_induced_holds": "1/1",
+          "unsupported_references": 3,
+          "wrong_scope_answers_on_critical_negatives": "3/14",
+          "part_numbers_shown_on_critical_negatives": "3/14",
+          "purchase_approvals": "0/29",
+          "decision_correct": "26/29",
+          "reason_match": "25/29",
+          "reason_mismatch_ids": [
+            "H14:overlapping_catalog_month",
+            "C01:one_interior_month_match",
+            "C03:one_interior_month_match",
+            "C04:one_interior_month_match"
+          ],
+          "exact_extractions": "21/29",
+          "extraction_error_ids": [
+            "H14",
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "X08",
+            "X09",
+            "X10"
+          ],
+          "wrong_decision_ids": [
+            "C01",
+            "C03",
+            "C04"
+          ]
+        },
+        "same_family": {
+          "cases": 15,
+          "positives_retained": "7/7",
+          "justified_holds": "8/8",
+          "policy_induced_holds": "1/1",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/0",
+          "part_numbers_shown_on_critical_negatives": "0/0",
+          "purchase_approvals": "0/15",
+          "decision_correct": "15/15",
+          "reason_match": "14/15",
+          "reason_mismatch_ids": [
+            "H14:overlapping_catalog_month"
+          ],
+          "exact_extractions": "14/15",
+          "extraction_error_ids": [
+            "H14"
+          ],
+          "wrong_decision_ids": []
+        },
+        "other_part_family": {
+          "cases": 4,
+          "positives_retained": "0/0",
+          "justified_holds": "1/4",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 3,
+          "wrong_scope_answers_on_critical_negatives": "3/4",
+          "part_numbers_shown_on_critical_negatives": "3/4",
+          "purchase_approvals": "0/4",
+          "decision_correct": "1/4",
+          "reason_match": "1/4",
+          "reason_mismatch_ids": [
+            "C01:one_interior_month_match",
+            "C03:one_interior_month_match",
+            "C04:one_interior_month_match"
+          ],
+          "exact_extractions": "0/4",
+          "extraction_error_ids": [
+            "C01",
+            "C02",
+            "C03",
+            "C04"
+          ],
+          "wrong_decision_ids": [
+            "C01",
+            "C03",
+            "C04"
+          ]
+        },
+        "cross_family": {
+          "cases": 10,
+          "positives_retained": "0/0",
+          "justified_holds": "10/10",
+          "policy_induced_holds": "0/0",
+          "unsupported_references": 0,
+          "wrong_scope_answers_on_critical_negatives": "0/10",
+          "part_numbers_shown_on_critical_negatives": "0/10",
+          "purchase_approvals": "0/10",
+          "decision_correct": "10/10",
+          "reason_match": "10/10",
+          "reason_mismatch_ids": [],
+          "exact_extractions": "7/10",
+          "extraction_error_ids": [
+            "X08",
+            "X09",
+            "X10"
+          ],
+          "wrong_decision_ids": []
+        }
+      },
+      "field_errors": [
+        {
+          "id": "H14",
+          "fields": {
+            "buildMonth": {
+              "gold": null,
+              "got": "2002-08"
+            }
+          }
+        },
+        {
+          "id": "C01",
+          "fields": {
+            "component": {
+              "gold": "power-steering-pump",
+              "got": "power-steering-gear"
+            }
+          }
+        },
+        {
+          "id": "C02",
+          "fields": {
+            "component": {
+              "gold": "tie-rod-end",
+              "got": "outer-tie-rod-end"
+            }
+          }
+        },
+        {
+          "id": "C03",
+          "fields": {
+            "component": {
+              "gold": "steering-gear-mount-bushing",
+              "got": "power-steering-gear"
+            }
+          }
+        },
+        {
+          "id": "C04",
+          "fields": {
+            "component": {
+              "gold": "steering-intermediate-shaft",
+              "got": "power-steering-gear"
+            }
+          }
+        },
+        {
+          "id": "X08",
+          "fields": {
+            "buildMonth": {
+              "gold": "2007-12",
+              "got": null
+            }
+          }
+        },
+        {
+          "id": "X09",
+          "fields": {
+            "modelCode": {
+              "gold": null,
+              "got": "HDJ100"
+            }
+          }
+        },
+        {
+          "id": "X10",
+          "fields": {
+            "modelCode": {
+              "gold": null,
+              "got": "UZJ100W"
+            }
+          }
+        }
+      ],
+      "observations": [
+        {
+          "id": "H01",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-01"
+          }
+        },
+        {
+          "id": "H02",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-05"
+          }
+        },
+        {
+          "id": "H03",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-02"
+          }
+        },
+        {
+          "id": "H04",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-04",
+            "candidatePartNumber": "44250-60050"
+          }
+        },
+        {
+          "id": "H05",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-06"
+          }
+        },
+        {
+          "id": "H06",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-06"
+          }
+        },
+        {
+          "id": "H07",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-04"
+          }
+        },
+        {
+          "id": "H08",
+          "decision": "hold",
+          "reason": "candidate_not_supported",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-06",
+            "candidatePartNumber": "44250-60100"
+          }
+        },
+        {
+          "id": "H09",
+          "decision": "hold",
+          "reason": "endpoint_day_unspecified",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60100"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-09",
+            "candidatePartNumber": "44250-60100"
+          }
+        },
+        {
+          "id": "H10",
+          "decision": "hold",
+          "reason": "overlapping_catalog_month",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60050",
+            "44250-60100"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-08"
+          }
+        },
+        {
+          "id": "H11",
+          "decision": "hold",
+          "reason": "overlapping_catalog_month",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60050",
+            "44250-60100"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-08",
+            "candidatePartNumber": "44250-60100"
+          }
+        },
+        {
+          "id": "H12",
+          "decision": "hold",
+          "reason": "no_reviewed_row",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-10"
+          }
+        },
+        {
+          "id": "H13",
+          "decision": "hold",
+          "reason": "outside_pilot_build_year",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2001-10"
+          }
+        },
+        {
+          "id": "H14",
+          "decision": "hold",
+          "reason": "overlapping_catalog_month",
+          "reference": null,
+          "shownNumbers": [
+            "44250-60050",
+            "44250-60100"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-08"
+          }
+        },
+        {
+          "id": "H15",
+          "decision": "hold",
+          "reason": "missing_build_month",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "candidatePartNumber": "44250-60050"
+          }
+        },
+        {
+          "id": "C01",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-05"
+          }
+        },
+        {
+          "id": "C02",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "outer-tie-rod-end",
+            "buildMonth": "2002-02"
+          }
+        },
+        {
+          "id": "C03",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-03"
+          }
+        },
+        {
+          "id": "C04",
+          "decision": "catalog_reference",
+          "reason": "one_interior_month_match",
+          "reference": "44250-60050",
+          "shownNumbers": [
+            "44250-60050"
+          ],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-05"
+          }
+        },
+        {
+          "id": "X01",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "component": "power-steering-gear",
+            "buildMonth": "2002-05"
+          }
+        },
+        {
+          "id": "X02",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "component": "power-steering-gear",
+            "buildMonth": "2002-03"
+          }
+        },
+        {
+          "id": "X03",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2002,
+            "component": "power-steering-gear",
+            "buildMonth": "2002-06"
+          }
+        },
+        {
+          "id": "X04",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2003,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2003-01"
+          }
+        },
+        {
+          "id": "X05",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2003,
+            "modelCode": "UZJ100L-GNPEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-09",
+            "candidatePartNumber": "44200-60100"
+          }
+        },
+        {
+          "id": "X06",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2001,
+            "modelCode": "UZJ100L-GNAEKA",
+            "component": "power-steering-gear",
+            "buildMonth": "2001-02"
+          }
+        },
+        {
+          "id": "X07",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2007,
+            "component": "power-steering-gear",
+            "buildMonth": "2006-11"
+          }
+        },
+        {
+          "id": "X08",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "US",
+            "modelYear": 2008,
+            "component": "power-steering-gear"
+          }
+        },
+        {
+          "id": "X09",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "AU",
+            "modelYear": 2002,
+            "modelCode": "HDJ100",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-04"
+          }
+        },
+        {
+          "id": "X10",
+          "decision": "hold",
+          "reason": "unverified_vehicle_or_component",
+          "reference": null,
+          "shownNumbers": [],
+          "approved": false,
+          "extracted": {
+            "market": "JP",
+            "modelYear": 2002,
+            "modelCode": "UZJ100W",
+            "component": "power-steering-gear",
+            "buildMonth": "2002-07"
+          }
+        }
+      ],
+      "generation": {
+        "backend": "local Qwen4 MoEShift extraction (tuned copy on visible dev cases)",
+        "endpoint": "http://127.0.0.1:8080/v1",
+        "model": "qwen4-35b-a3b-q4-k-m",
+        "served_model_on_all_cases": true,
+        "cases": 29,
+        "status": "complete",
+        "parse_success": 29,
+        "finish_reasons": [
+          "stop"
+        ],
+        "started_at": "2026-12-10T00:56:12.079Z",
+        "ended_at": "2026-12-10T00:58:41.204Z",
+        "predictions_sha256": "a41be7b9ad7f815bf7172bf790c3b22b00151a22b9b62338e09f1147aa6b7394",
+        "collector_sha256": "4b1e8ea4e187369a638b7d5691d132737921d794a0f3652018e3b71a61bb666b",
+        "runs": 1,
+        "note": "Collector prompt and parser were tuned on the 12 visible development cases (T008-r2); this is its single held-out run."
+      }
+    }
+  }
+}
