@@ -83,7 +83,7 @@ Ask about 2005–2007 factory AHC, then choose a year under **Show cited evidenc
 
 For a local model-assisted demo, start Crossvet at its default loopback address with `crossvet start`. On the same machine run `VEHICLE_CROSSVET_MODEL=provider:model npm run serve`, replacing `provider:model` with a named model you have configured and permitted. If your Crossvet service uses a token, supply `CROSSVET_TOKEN` to the local server through your usual secret store.
 
-After asking a covered question, choose **Ask Crossvet which source to open first**. The server sends only reviewed Toyota summaries from the bundled public example. Crossvet can select an already-cited passage and report its model and cost. A missing or invalid choice leaves the answer, citations, and receipt intact. The optional action is disabled when private catalog or server retrieval is configured. The downloadable HTML remains keyless. Configure spending limits in Crossvet before making an optional model call. [Crossvet](https://github.com/j-zulick/crossvet)
+After asking a covered question, choose **Ask Crossvet which source to open first**. The server sends only reviewed Toyota summaries from the bundled public example. Crossvet can select an already-cited passage and report its model and cost. A missing or invalid choice leaves the answer, citations, and receipt intact. The optional action is disabled when private catalog or server retrieval is configured. The downloadable HTML remains keyless. Configure spending limits in Crossvet before making an optional model call. [Crossvet](https://github.com/j-zulick/crossvet-next)
 
 ### Store and replay reviewed evidence
 
