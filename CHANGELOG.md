@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 - RELEASE-DATE
+## 1.3.0 - 2026-12-10
 
 - Add a reviewed 2002 U.S. Land Cruiser steering-gear pilot (callout 44250). One shared matcher decides the result in every interface from the bundled source-reviewed catalog, and every result keeps `purchaseApproved=false`.
 - Add a keyless browser intake at `chatbot/index.html#rack-lookup` for market, model year, model code, manufacture month, component and an optional offered number. Results show the matching catalog rows, a link to each source and the decision receipt.
