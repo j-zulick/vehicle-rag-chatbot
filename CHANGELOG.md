@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 - 2026-12-10
+
+- Add a held-out evaluation for the steering-gear pilot: 29 original synthetic cases frozen by an independent labeler (`evaluation/heldout/cases-v1.json`, sha256 `d32e8f96a0afa537a9e73b8d1e5379bf185a75f3bdcb67e0677cfca35f349271`), a harness that refuses any other case file or resolver tree, and the results of December 9, 2026 (`evaluation/heldout/results-2026-12-09.json`). The cases are 7 expected catalog references and 22 expected holds, 14 of them critical negatives (other part families, vehicles, model years or markets).
+- Structured fields (browser form, CLI, MCP) through the resolver: 7/7 references, 22/22 holds, 0/14 wrong-scope answers on critical negatives, 0/29 purchase approvals, 29/29 decisions and reasons. The year-only comparator on the same inputs: 7/7 references, 5/22 holds, 17 unsupported references, 9/14 wrong-scope answers.
+- Free-text extraction was evaluated on the 29 held-out cases and not promoted. A deterministic extractor recovered 1/7 references with 0/14 wrong-scope answers. A local Qwen extractor (one run, prompt tuned on the 12 visible development cases) recovered 7/7 references but gave 3/14 wrong-scope answers. Structured fields are the only supported input.
+- Not measured: human time-to-answer. BGE-M3 retrieval: gate not met. Adapter: not tested.
+- Document how to start the keyless stdio MCP server, which catalog month decides the August result, and operator notes for Hermes Agent 0.23.6.
+
 ## 1.3.0 - 2026-12-10
 
 - Add a reviewed 2002 U.S. Land Cruiser steering-gear pilot (callout 44250). One shared matcher decides the result in every interface from the bundled source-reviewed catalog, and every result keeps `purchaseApproved=false`.
