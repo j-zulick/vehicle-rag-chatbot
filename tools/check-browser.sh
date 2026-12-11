@@ -16,6 +16,10 @@ const rackCases = [
   { buildMonth: "2002-07", market: "" }, { buildMonth: "2002-07", modelYear: 0 },
   { buildMonth: "2002-07", component: "" }, { buildMonth: "2002-07", modelCode: "" }
 ].map(input => ({ ...rackScope, ...input })).map(input => ({ input, expected: evaluateRack(input) }));
+const rackExampleCases = [
+  { buildMonth: "2002-07" }, { buildMonth: "2002-09" }, { buildMonth: "2002-11" }, {},
+  { buildMonth: "2002-07", candidatePartNumber: "44200-60100" }
+].map(input => evaluateRack({ ...rackScope, ...input }));
 const test = `<script>
   function verify(condition) { if (!condition) throw new Error("chatbot smoke failed"); }
   verify(result.dataset.status === "supported");
@@ -56,6 +60,13 @@ const test = `<script>
   const rackNode = id => document.querySelector("#rack-" + id);
   rackNode("example").click();
   verify(rackNode("answer").dataset.decision === "hold" && rackNode("answer").textContent.includes("Two entries share this month"));
+  const rackExampleButtons = [...document.querySelectorAll("#rack-examples button")];
+  verify(rackExampleButtons.length === ${JSON.stringify(rackExampleCases.length)});
+  rackExampleButtons.forEach((button, index) => {
+    button.click();
+    const actual = JSON.parse(rackNode("answer").querySelector("pre").textContent);
+    verify(JSON.stringify(actual) === JSON.stringify(${JSON.stringify(rackExampleCases).replaceAll("<", "\\u003c")}[index]));
+  });
   for (const {input, expected} of ${JSON.stringify(rackCases).replaceAll("<", "\\u003c")}) {
     rackNode("market").value = input.market;
     rackNode("year").value = String(input.modelYear || "");

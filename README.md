@@ -1,6 +1,6 @@
 # Toyota Land Cruiser RAG Chatbot
 
-**Does a steering gear listed for a 2002 U.S. Land Cruiser match its production month?** Open [the offline parts and equipment demo](chatbot/index.html) and select **Try an August 2002 example**. The two catalog intervals share that month. The result shows both rows and the missing vehicle-specific evidence. [Steering gear cases and CLI](docs/STEERING-RACK.md)
+**Does a steering gear listed for a 2002 U.S. Land Cruiser match its production month?** Open [the offline parts and equipment demo](chatbot/index.html) and select **Try an August 2002 example**. The two catalog intervals share that month. The result shows both rows and the missing vehicle-specific evidence. Five more one-click examples cover a single catalog row, an unpublished change day, a month with no reviewed row, a missing manufacture month and an offered number that does not match. [Steering gear cases and CLI](docs/STEERING-RACK.md)
 
 **Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?**
 

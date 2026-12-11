@@ -58,13 +58,29 @@ function showRack() {
 }
 
 rackForm.addEventListener("submit", event => { event.preventDefault(); showRack(); });
-document.querySelector("#rack-example").addEventListener("click", () => {
+function tryRackExample(buildMonth, offered = "") {
   selectedMarket.value = catalog.market;
   modelYear.value = String(catalog.modelYear);
   component.value = catalog.component;
   code.value = catalog.modelCodes[0];
-  build.value = "2002-08";
-  candidate.value = "";
+  build.value = buildMonth;
+  candidate.value = offered;
   showRack();
-});
+}
+document.querySelector("#rack-example").addEventListener("click", () => tryRackExample("2002-08"));
+const rackExamples = [
+  ["July 2002 build: one catalog row", "2002-07"],
+  ["September 2002 build: day of the change not published", "2002-09"],
+  ["November 2002 build: no reviewed row", "2002-11"],
+  ["No manufacture month given", ""],
+  ["July 2002 with the assembly number offered", "2002-07", catalog.relatedAssemblyNumber]
+];
+for (const [label, buildMonth, offered] of rackExamples) {
+  const button = element("button", label);
+  button.type = "button";
+  button.dataset.build = buildMonth;
+  button.dataset.candidate = offered ?? "";
+  button.addEventListener("click", () => tryRackExample(buildMonth, offered));
+  document.querySelector("#rack-examples").append(button);
+}
 showRack();
