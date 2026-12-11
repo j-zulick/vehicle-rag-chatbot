@@ -13,7 +13,9 @@ form,#examples{display:grid;gap:9px}
 label{font-size:.9rem;font-weight:650}
 textarea,select,button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px;color:inherit}
 input[type=month]{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px;color:inherit}
-#rack-example{background:var(--paper);color:var(--accent)}
+#rack-example,#rack-examples button{background:var(--paper);color:var(--accent)}
+#rack-examples{display:grid;gap:9px}
+#rack-examples button{text-align:left;font-size:.9rem}
 main>section+section{margin-top:2.5rem}
 #rack-answer pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
 textarea{width:100%;min-height:84px;resize:vertical}
