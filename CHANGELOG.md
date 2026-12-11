@@ -2,7 +2,7 @@
 
 ## 1.5.0 - 2026-12-11
 
-- Add five one-click steering-gear examples to the keyless browser lookup, next to the August 2002 example: a July 2002 build with one catalog row, a September 2002 build where the catalog omits the day of the change, a November 2002 build with no reviewed row, a lookup with no manufacture month, and a July 2002 lookup offered the separate assembly number. Each example covers a different decision in the bundled catalog and uses the same matcher as the CLI and MCP tool.
+- Add five one-click steering-gear examples to the keyless browser lookup, next to the August 2002 example: a July 2002 build with one catalog row, a September 2002 build where the catalog omits the day of the change, a November 2002 build with no reviewed row, a lookup with no manufacture month, and a July 2002 lookup offered the separate assembly number. Each example shows a different decision reason from the bundled catalog and uses the same matcher as the CLI and MCP tool.
 - The browser check now clicks every example and requires the receipt shown to match the matcher's own result for that input.
 - No change to the catalog, the matcher, the equipment answers or the MCP tools.
 
