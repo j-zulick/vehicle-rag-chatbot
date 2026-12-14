@@ -1,5 +1,9 @@
 # Toyota Land Cruiser RAG Chatbot
 
+**Is a 2007 100 Series worth a trip?** [Try the buyer report](https://j-zulick.github.io/vehicle-rag-chatbot/#buyer) or choose **Buyer report** in the [offline demo](https://github.com/j-zulick/vehicle-rag-chatbot/releases/download/v1.6.0/vehicle-rag-chatbot-demo.html). Inspect why only five of thirteen fictional records qualify. Change the history to unknown to see the price withheld. Simulate a missing listing or a change in search ranking and print a checklist for an independent inspection.
+
+Try **100LC**, **100 Series** and **UZJ100** in the vehicle field. The first needs confirmation, the second identifies a family and the third supplies a chassis code to verify. The US buyer exercise covers 1998–2007. Its fictional sales cover one 2007 Northeast example. The [comparison rules](buyer/core.mjs) illustrate a method and provide no live appraisal. Equipment questions use the separate cited catalog below.
+
 **Does a steering gear listed for a 2002 U.S. Land Cruiser match its production month?** Open [the offline parts and equipment demo](chatbot/index.html) and select **Try an August 2002 example**. The two catalog intervals share that month. The result shows both rows and the missing vehicle-specific evidence. Five more one-click examples cover a single catalog row, an unpublished change day, a month with no reviewed row, a missing manufacture month and an offered number that does not match. [Steering gear cases and CLI](docs/STEERING-RACK.md)
 
 **Was factory height control offered on the U.S. Toyota Land Cruiser in 2005, 2006, and 2007?**
