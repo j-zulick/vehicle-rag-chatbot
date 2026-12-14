@@ -31,4 +31,33 @@ const html = template
   .replace("<!-- CHAT_STYLE -->", () => `<style>\n${css}</style>`)
   .replace("<!-- CHAT_DATA -->", () => `<script type="application/json" id="data">${payload}</script>`)
   .replace("<!-- CHAT_SCRIPT -->", () => `<script>\n${source}\n${app}\n{\nconst catalog = rackCatalog;\n${isObject.toString()}\n${rackScript}\n${rackUi}\n}</script>`);
-await write("chatbot/index.html", html);
+// Ship the report in the same offline file. Keep its form and styles isolated.
+const report = await read("buyer/index.html");
+const reportBody = report.slice(report.indexOf("<style>"), report.indexOf("<script type="))
+  .replace("../chatbot/index.html#ahc-lookup", "#ahc-lookup")
+  .replace("body{", ":host{display:block;");
+const reportScript = (await Promise.all(["identity.mjs","core.mjs","ui.mjs"].map(file => read("buyer/" + file))))
+  .join("\n").replace(/^import .*$/gm, "").replace(/^export /gm, "");
+const reportBundle = `<div id="buyer" hidden></div>
+<script>
+(() => {
+  const panel = document.getElementById("buyer");
+  const catalogView = document.querySelector("main");
+  const root = panel.attachShadow({mode:"open"});
+  root.innerHTML = ${JSON.stringify(reportBody).replaceAll("<", "\\u003c")};
+  function switchView(){
+    const active = location.hash === "#buyer";
+    catalogView.hidden = active;
+    panel.hidden = !active;
+    panel.style.display = active ? "block" : "none";
+    if(active) window.scrollTo(0,0);
+    else document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  window.addEventListener("hashchange", switchView);
+  switchView();
+  ((document) => {
+    ${reportScript}
+  })(root);
+})();
+</script>`;
+await write("chatbot/index.html", html.replace("</body>", () => reportBundle + "</body>"));

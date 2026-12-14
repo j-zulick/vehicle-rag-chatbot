@@ -55,7 +55,7 @@ details li{margin-bottom:8px}
 <main>
   <header>
     <h1>Land Cruiser parts and equipment</h1>
-    <nav aria-label="Reference tools"><a href="#rack-lookup">2002 steering gear</a> · <a href="#ahc-lookup">Factory height control</a></nav>
+    <nav aria-label="Reference tools"><a href="#buyer">Buyer report</a> · <a href="#rack-lookup">2002 steering gear</a> · <a href="#ahc-lookup">Factory height control</a></nav>
   </header>
   <section id="rack-lookup" aria-labelledby="rack-heading">
     <h2 id="rack-heading">2002 U.S. steering gear lookup</h2>
@@ -236,14 +236,20 @@ function resolveVehicle({ question, year, market, identity }) {
   const explicitMarkets = Object.keys(marketNames).filter(key => marketNames[key].test(question));
   if (explicitMarkets.some(key => key !== market)) return { status: "clarification_needed", reason: "market_conflict", year, market };
 
-  const chassisId = question.match(/\b[A-Z]{2,4}J\d{2,3}\b/i)?.[0].toUpperCase();
+  const codes = new Set(Array.from(question.matchAll(/\b[A-Z]{2,4}J\d{2,3}[A-Z]?\b/gi), match => match[0].toUpperCase()));
+  if (codes.size > 1) return { status: "clarification_needed", reason: "chassis_year_conflict", year, market };
+  const [chassisId] = codes;
   const chassis = identity.chassis.find(row => row.id === chassisId);
   const rule = identity.rules.find(row => row.market === market && year >= row.from && year <= row.to);
   if (chassisId && (!chassis || (year && (!rule || rule.seriesId !== chassis.seriesId)))) {
     return { status: "clarification_needed", reason: chassis ? "chassis_year_conflict" : "unknown_chassis", year, market, chassisId };
   }
-  const series = question.match(/\b(?:LC|J)(100|200|250)\b/i)?.[1];
-  if (series && rule && rule.seriesId !== "J" + series) {
+  const explicitSeries = new Set(Array.from(
+    question.matchAll(/\b(?:LC[\s-]*|J)(\d{2,3})\b/gi), match => "J" + match[1]));
+  for (const match of question.matchAll(/\b(\d{2,3})[\s-]*series\b/gi)) explicitSeries.add("J" + match[1]);
+  if (/\b(?:100[\s-]*series|land[\s-]*cruiser[\s-]+100)\b/i.test(question)) explicitSeries.add("J100");
+  if (explicitSeries.size > 1 || [...explicitSeries].some(id =>
+      (rule && rule.seriesId !== id) || (chassis && chassis.seriesId !== id))) {
     return { status: "clarification_needed", reason: "series_year_conflict", year, market };
   }
   const alias = identity.aliases.find(label => question.toLowerCase().includes(label));
@@ -330,8 +336,13 @@ function scopeLandCruiserQuestion({ question, corpus, market = "us" }) {
   if (market !== corpus?.market) {
     return { decision: { status: "out_of_scope", output: "This collection covers the U.S. market.", citations: [] } };
   }
-  if (/\b(?:lexus|lx\s?(?:470|570|600)|prado|4runner)\b/i.test(question)) {
+  if (/\b(?:fj[\s-]*cruiser|lexus|lx\s?(?:470|570|600)|prado|4runner)\b/i.test(question)) {
     return { decision: { status: "out_of_scope", output: "This collection covers the Toyota Land Cruiser. Other vehicle lines need their own documentation.", citations: [] } };
+  }
+  // A recorded nickname is a lead, not a verified chassis or model.
+  if (/\b100[\s-]*lc\b/i.test(question)) {
+    return { decision: { status: "clarification_needed", citations: [],
+      output: "Does 100LC mean the Toyota Land Cruiser 100 Series? Confirm the vehicle and model year." } };
   }
   // Questions about a specific VIN, safety or mechanical procedures need appropriate service information.
   if (/\b(vin|recalls?|repair|torque|tow(?:s|ing)?|fluids?|pressure|warning lights?|part numbers?|safety|jack(?:s|ing)?|bleed(?:ing)?|calibrat(?:e|ion)|bypass|diagnos(?:e|is))\b/i.test(question)) {
@@ -858,5 +869,134 @@ for (const [label, buildMonth, offered] of rackExamples) {
 showRack();
 
 }</script>
-</body>
+<div id="buyer" hidden></div>
+<script>
+(() => {
+  const panel = document.getElementById("buyer");
+  const catalogView = document.querySelector("main");
+  const root = panel.attachShadow({mode:"open"});
+  root.innerHTML = "\u003cstyle>\n*{box-sizing:border-box}:host{display:block;margin:0;background:#f5f3ed;color:#152e29;font:16px/1.5 system-ui}main,header{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cad2c7}b,summary{font-weight:650}small,legend{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:#52685e}h1,h2,p{margin:0 0 14px}h1{font:clamp(36px,5vw,58px)/1.08 Georgia}h2{font:28px Georgia}section,form{border:1px solid #d6dbd0;padding:22px;border-radius:14px;background:#fffefa;margin-bottom:18px}article{display:grid;grid-template-columns:32% 1fr;gap:18px;margin-top:24px}label{display:block;margin:10px 0}input,select,button{font:inherit;padding:9px;border-radius:7px;border:1px solid #b4c1b6;background:white;color:inherit;max-width:100%}input:not([type=checkbox]),select{width:100%}button{background:#134739;color:white;cursor:pointer}a{color:#136754}summary{cursor:pointer}table{width:100%;font-size:14px;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ddd}.mark{background:#ffedce;padding:7px 12px;color:#724006;border-radius:6px}#price{background:#163f37;color:white}#price small{color:#a8d5c4}#price h2{margin-top:14px}#rows{overflow:auto}#event{margin-bottom:14px}#ppi label{padding-bottom:8px;border-bottom:1px solid #e6e4dd}input[type=checkbox]{accent-color:#135743} @media(max-width:740px){article{display:block}main,header{padding:14px}header{gap:8px}section,form{padding:15px}}@media print{body,section,#price{background:white;color:black}article{display:block}button,details,#scenario{display:none}section{break-inside:avoid}}\n\u003c/style>\n\u003cheader>\u003cb>LAND CRUISER &nbsp; / &nbsp; 100\u003c/b>\u003cbutton id=\"print\">Print buyer brief\u003c/button>\u003c/header>\n\u003cmain>\u003csmall>US market · 1998–2007 · Buyer exercise\u003c/small>\u003ch1>Is this one worth a trip?\u003c/h1>\n\u003cp class=mark>Practice report · All sale records and default inputs are fictional. No live market valuation or vehicle clearance.\u003c/p>\n\u003cp>\u003ca href=\"#ahc-lookup\">Ask the Vehicle RAG chatbot about factory equipment and citations →\u003c/a>\u003c/p>\u003carticle>\u003caside>\u003cform id=\"car\">\u003ch2>The listing\u003c/h2>\n\u003clabel>Vehicle name\u003cinput name=label maxlength=60 value=\"100 Series\">\u003c/label>\n\u003clabel>Model year\u003cinput name=year type=number value=2007>\u003c/label>\n\u003clabel>Market\u003cselect name=market>\u003coption>US\u003c/option>\u003coption>Other\u003c/option>\u003coption>Unknown\u003c/option>\u003c/select>\u003c/label>\n\u003clabel>Region\u003cselect name=region>\u003coption>Northeast\u003c/option>\u003coption>Other\u003c/option>\u003c/select>\u003c/label>\n\u003clabel>Odometer (miles)\u003cinput name=miles type=number value=165000>\u003c/label>\n\u003clabel>Asking price (USD)\u003cinput name=ask type=number value=25900>\u003c/label>\n\u003clabel>Condition &amp; history\u003cselect name=condition>\u003coption>stock / clean / documented\u003c/option>\u003coption>modified\u003c/option>\u003coption>unknown\u003c/option>\u003coption>branded title\u003c/option>\u003c/select>\u003c/label>\n\u003cbutton type=reset>Restore example\u003c/button>\u003c/form>\n\u003csection>\u003csmall>Field guide\u003c/small>\u003ch2>What’s in a name?\u003c/h2>\u003cp>LC100 and 100 Series identify a family. UZJ100 is a specific code. Confirm the chassis from records.\u003c/p>\u003cp>Try 100LC to see when the assistant pauses for confirmation.\u003c/p>\u003ca href=\"https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60012613/index.html\">Toyota lineage ↗\u003c/a>\u003c/section>\u003c/aside>\n\u003cdiv>\u003csection id=price aria-live=polite>\u003csmall id=identity>\u003c/small>\u003ch2 id=answer>\u003c/h2>\u003cp id=note>\u003c/p>\u003cdiv id=stats>\u003c/div>\u003c/section>\n\u003csection>\u003csmall>Ask about this listing · rule-based\u003c/small>\u003clabel>Buyer question\u003cselect id=\"question\">\u003coption value=\"price\">How does the ask compare?\u003c/option>\u003coption value=\"trip\">Should I travel?\u003c/option>\u003coption value=\"code\">What does this name prove?\u003c/option>\u003coption value=\"records\">Which records should I request?\u003c/option>\u003c/select>\u003c/label>\u003cdiv id=\"reply\" aria-live=\"polite\">\u003c/div>\u003c/section>\u003csection id=pool>\u003ch2>Which sales count?\u003c/h2>\u003cp>Same year, US region and J100 family, stock with documented clean history, ±25,000 miles, within 90 days of Dec 13, 2026. Minimum five unique sales in USD before fees. Equipment and individual condition remain unadjusted.\u003c/p>\u003cdetails>\u003csummary id=count>\u003c/summary>\u003cdiv id=rows>\u003c/div>\u003c/details>\u003c/section>\n\u003csection id=ppi>\u003csmall>Pre-purchase inspection\u003c/small>\u003ch2 id=step>\u003c/h2>\u003cp>Request a written report and itemized repair estimates from an independent shop. Check each item only after reviewing the evidence.\u003c/p>\n\u003clabel>\u003cinput type=checkbox> Seller confirmed availability, title and identity against documents\u003c/label>\n\u003clabel>\u003cinput type=checkbox> Service invoices show dates and odometer readings\u003c/label>\n\u003clabel>\u003cinput type=checkbox> Shop documented frame condition, leaks and prior repairs with photos\u003c/label>\n\u003clabel>\u003cinput type=checkbox> Shop checked installed suspension equipment and driveline condition\u003c/label>\n\u003clabel>\u003cinput type=checkbox> Recall history checked with Toyota and NHTSA\u003c/label>\n\u003cp id=seller>\u003c/p>\n\u003ca id=guide href=\"https://assets.sia.toyota.com/publications/en/omms-s/07ToyMS_MS0013/pdf/07ToyMS_MS0013.pdf\">Toyota 2007 schedule ↗\u003c/a> \u003ca href=\"https://consumer.ftc.gov/articles/buying-used-car-dealer\">FTC inspection guide ↗\u003c/a> · \u003ca href=\"https://www.nhtsa.gov/recalls\">NHTSA ↗\u003c/a>\u003c/section>\n\u003csection id=scenario>\u003csmall>Source refresh simulation\u003c/small>\u003ch2>What if the listing changes?\u003c/h2>\u003cselect id=event aria-label=\"Simulate change\">\u003coption value=base>Original example\u003c/option>\u003coption value=rank>Search ranking rises\u003c/option>\u003coption value=price>Seller lowers the price\u003c/option>\u003coption value=gone>Page stops loading\u003c/option>\u003coption value=sold>Page says sold\u003c/option>\u003coption value=text>Guide is revised\u003c/option>\u003c/select>\u003cp id=impact aria-live=polite>\u003c/p>\u003c/section>\u003c/div>\u003c/article>\n\u003cp>Local session only. Changing listing details resets the checklist. Leave out VINs and contact information.\u003c/p>\u003c/main>";
+  function switchView(){
+    const active = location.hash === "#buyer";
+    catalogView.hidden = active;
+    panel.hidden = !active;
+    panel.style.display = active ? "block" : "none";
+    if(active) window.scrollTo(0,0);
+    else document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  window.addEventListener("hashchange", switchView);
+  switchView();
+  ((document) => {
+    function identify(label, year, market) {
+ if(typeof label!=='string')return 'hold'
+ const text=label.toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim()
+ if(/\b(FJ ?CRUISER|LEXUS|LX ?470|PRADO|4 ?RUNNER)\b/.test(text))return 'exclude'
+ if(!Number.isInteger(year)||year<1998||year>2007||String(market).trim().toUpperCase()!=='US')return 'hold'
+ const name=text.replace(new RegExp('^'+year+' '),'').replace(/^US /,'').replace(/^TOYOTA /,'')
+ if(/^(LAND CRUISER )?UZJ100$/.test(name))return 'UZJ100'
+ if(/^(LAND CRUISER( 100)?|(LAND CRUISER )?(J100|LC ?100|100 SERIES))$/.test(name))return 'J100'
+ return 'hold'
+}
+
+
+const asof='2026-12-13'
+const sales=[19100,21500,23800,24900,26100,27000,29500,21900,25000,18800,14400,20900,25100].map((usd,i)=>({
+ id:'S'+(i+1),vehicle:i===5?1:i+1,year:2007,series:'J100',market:'US',region:'Northeast',miles:151000+i*4100,usd,
+ outcome:'sold',condition:'stock / clean / documented',basis:'USD before fees',date:'2026-11-'+(10+i),
+ ...([,,,,,,{outcome:'asking'},{outcome:'reserve unmet'},{date:'2025-12-01'},{market:'CA'},{condition:'modified'},{miles:291000},{year:2008}][i])
+}))
+sales[5]={...sales[0],id:"S6"}
+function evaluate(q,rows=sales){
+ const id=identify(q.label,q.year,q.market)
+ const ok=['UZJ100','J100'].includes(id)
+ if(!ok)return {id:id==='exclude'?'exclude':'hold',message:id==='exclude'?'Different vehicle. Remove it from this comparison.':'Confirm the exact US vehicle, year and series. For 100LC, ask the seller for documentation before selecting 100 Series.'}
+ const result={id,items:[]},seen=new Set(),values=[]
+ if(!Number.isSafeInteger(q.miles)||q.miles<1||q.miles>999999||!Number.isSafeInteger(q.ask)||q.ask<1||q.ask>999999)return {...result,message:'Enter a valid asking price and mileage.'}
+ const conflicts=new Set(),known=new Map()
+ for(const {id, ...sale} of rows){
+ const hash=JSON.stringify(sale,Object.keys(sale).sort())
+ if(known.has(sale.vehicle)&&known.get(sale.vehicle)!==hash)conflicts.add(sale.vehicle)
+ known.set(sale.vehicle,hash)
+ }
+ for(const r of rows){
+ const age=(Date.parse(asof)-Date.parse(r.date))/86400000
+ const reason=conflicts.has(r.vehicle)?'Conflicting reports':r.outcome!=='sold'?'No closed sale':!r.vehicle||!Number.isSafeInteger(r.usd)||r.usd<=0||r.basis!=='USD before fees'?'Incomplete transaction':
+ !(age>=0&&age<=90)?'Outside date window':r.year!==q.year||r.series!=='J100'||r.market!=='US'||r.region!==q.region?'Different year or market':
+ r.condition!==q.condition||q.condition!=='stock / clean / documented'?'Different or unknown history':
+ !(Number.isSafeInteger(r.miles)&&Math.abs(r.miles-q.miles)<=25000)?'Mileage mismatch':seen.has(r.vehicle)?'Duplicate vehicle':'Included'
+ if(reason==='Included'){seen.add(r.vehicle);values.push(r.usd)}
+ result.items.push({...r,reason})
+ }
+ result.count=values.length
+ if(values.length<5)return {...result,message:'Too few matching sales. Keep the price open.'}
+ values.sort((a,b)=>a-b)
+ const median=(values[Math.floor(values.length/2)]+values[Math.floor((values.length-1)/2)])/2
+ return {...result,median,low:values[0],high:values.at(-1),gap:q.ask-median,message:'Illustration only. Request actual closed sales before negotiating.'}
+}
+function refresh(event){
+ switch(event){
+ case 'base':return 'Example listing active. Choose a change to see what needs a fresh check.'
+ case 'rank':return 'Search position moved. Queue a source check. Keep the last verified price and date.'
+ case 'price':return 'Seller changed the ask. Save a new listing revision and expire the previous comparison. Closed sales stay unchanged.'
+ case 'gone':return 'Fetch failed. Mark availability unknown and retry. Confirm with the seller before traveling.'
+ case 'sold':return 'Listing says sold. Remove it from active results. Hold the sale amount until verified.'
+ case 'text':return 'Source text changed. Withdraw dependent answers, review the new passage and embed approved changes only.'
+ default:return 'Unverified event. Hold for review.'
+ }
+}
+
+
+const el=id=>document.getElementById(id), set=(id,value)=>el(id).textContent=value
+const cash=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
+const checks=[...document.querySelectorAll('[type=checkbox]')]
+function inspect(){
+ const left=checks.filter(c=>!c.checked).length
+ set('step',left?left+' checks before deciding on travel':'Review the report and total costs')
+ set('seller',left?'Ask the seller — “Can you share dated records, underside photos and a time for an independent inspection before I travel?”':'These are your observations. Resolve remaining concerns with your inspector before making an offer.')
+}
+function answer(){
+ const q=Object.fromEntries(new FormData(el('car')))
+ const r=evaluate({...q,year:Number(q.year),ask:Number(q.ask),miles:Number(q.miles)})
+ const event=el('event').value
+ const question=el('question').value
+ let reply=r.message
+ if(r.items){
+ if(question==='price'&&r.median)reply='The example ask is '+cash(Math.abs(r.gap))+(r.gap<0?' below':r.gap>0?' above':' away from')+' the median of '+r.count+' fictional sales. Get real sales with matching equipment and condition.'
+ if(question==='trip')reply=checks.every(x=>x.checked)?'Review the inspection estimate and reconfirm availability before making plans.':'Wait for the missing records and an independent inspection before committing to travel.'
+ if(question==='code')reply=r.id==='UZJ100'?'The listing explicitly claims UZJ100. Verify the code on the vehicle.':'This label identifies a family only. Ask for a photo of the vehicle identification plate.'
+ if(question==='records')reply=(q.year==='2007'?'Check the linked 2007 Toyota schedule and request the timing belt invoice. ':'Request the correct year and market service guide. ')+'Ask for dated records and independent underside photos.'
+ if(['price','sold','gone','text'].includes(event)) reply=refresh(event)
+ }
+ set('reply',reply)
+}
+function draw(reset=true){
+ const q=Object.fromEntries(new FormData(el('car')))
+ for(const key of ['year','ask','miles'])q[key]=Number(q[key])
+ const r=evaluate(q)
+ const event=el('event').value
+ const inactive=['price','sold','gone'].includes(event)
+ const blocked=!r.items
+ if(inactive&&r.items){r.median=null;r.message=refresh(event)}
+ set('identity',r.id+' · '+(blocked?'Vehicle unresolved':r.id==='J100'?'Chassis unconfirmed':'Code supplied by shopper'))
+ set('answer',blocked?'Pause the comparison':!r.median?'Price on hold':cash(r.median)+' simulated median')
+ set('note',r.message)
+ set('stats',r.median?cash(q.ask)+' ask · '+cash(Math.abs(r.gap))+(r.gap<0?' below':r.gap>0?' above':' difference from')+' median · Range '+cash(r.low)+'–'+cash(r.high):'')
+ el('ppi').hidden=blocked||inactive||event==='text';el('pool').hidden=!r.items?.length;el('guide').hidden=q.year!==2007
+ set('count',(r.count||0)+' of '+(r.items?.length||0)+' included · Review records')
+ const table=window.document.createElement('table')
+ for(const [i,row] of [['ID','Date','Miles','USD','Decision'],...(r.items||[]).map(x=>[x.id,x.date,x.miles,cash(x.usd),x.reason])].entries()){
+ const tr=table.insertRow()
+ for(const v of row){const cell=window.document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell)}
+ }
+ el('rows').replaceChildren(table);if(reset)checks.forEach(c=>c.checked=false);inspect();answer()
+}
+el('car').oninput=draw;el('car').onreset=()=>setTimeout(()=>{el('event').value='base';el('question').value='price';el('event').onchange();draw()},0)
+el('car').onsubmit=e=>e.preventDefault()
+el('ppi').onchange=()=>{inspect();answer()};el('question').onchange=answer;el('print').onclick=()=>window.print()
+el('event').onchange=()=>{set('impact',refresh(el('event').value));draw(false)}
+el('event').onchange();draw()
+
+  })(root);
+})();
+</script></body>
 </html>

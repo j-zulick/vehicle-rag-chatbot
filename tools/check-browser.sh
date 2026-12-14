@@ -22,6 +22,23 @@ const rackExampleCases = [
 ].map(input => evaluateRack({ ...rackScope, ...input }));
 const test = `<script>
   function verify(condition) { if (!condition) throw new Error("chatbot smoke failed"); }
+  {
+    const report = document.getElementById("buyer").shadowRoot;
+    const field = report.querySelector('[name="label"]');
+    const heading = report.getElementById("answer");
+    verify(heading.textContent.includes("23,800") && report.querySelectorAll("tr").length === 14);
+    for (const [name,expected] of [["100LC","Pause"],["FJ Cruiser","Pause"],["UZJ100","23,800"],["100 Series","23,800"]]) {
+      field.value = name;
+      field.dispatchEvent(new Event("input",{bubbles:true}));
+      verify(heading.textContent.includes(expected));
+    }
+    const sourceChange = report.getElementById("event");
+    for (const event of ["sold","gone","rank","base"]) {
+      sourceChange.value = event;
+      sourceChange.dispatchEvent(new Event("change"));
+      verify(heading.textContent.includes(["sold","gone"].includes(event) ? "hold" : "23,800"));
+    }
+  }
   verify(result.dataset.status === "supported");
   verify(result.querySelectorAll("a").length === 4);
   verify([2005, 2006, 2007].every(year => result.textContent.includes(year + " Land Cruiser")));

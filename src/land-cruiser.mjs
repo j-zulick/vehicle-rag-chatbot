@@ -33,8 +33,13 @@ export function scopeLandCruiserQuestion({ question, corpus, market = "us" }) {
   if (market !== corpus?.market) {
     return { decision: { status: "out_of_scope", output: "This collection covers the U.S. market.", citations: [] } };
   }
-  if (/\b(?:lexus|lx\s?(?:470|570|600)|prado|4runner)\b/i.test(question)) {
+  if (/\b(?:fj[\s-]*cruiser|lexus|lx\s?(?:470|570|600)|prado|4runner)\b/i.test(question)) {
     return { decision: { status: "out_of_scope", output: "This collection covers the Toyota Land Cruiser. Other vehicle lines need their own documentation.", citations: [] } };
+  }
+  // A recorded nickname is a lead, not a verified chassis or model.
+  if (/\b100[\s-]*lc\b/i.test(question)) {
+    return { decision: { status: "clarification_needed", citations: [],
+      output: "Does 100LC mean the Toyota Land Cruiser 100 Series? Confirm the vehicle and model year." } };
   }
   // Questions about a specific VIN, safety or mechanical procedures need appropriate service information.
   if (/\b(vin|recalls?|repair|torque|tow(?:s|ing)?|fluids?|pressure|warning lights?|part numbers?|safety|jack(?:s|ing)?|bleed(?:ing)?|calibrat(?:e|ion)|bypass|diagnos(?:e|is))\b/i.test(question)) {

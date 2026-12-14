@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 - 2026-12-13
+
+- Add a printable US 100 Series buyer report to the offline demo. The practice listing uses fictional sales, shows why records were excluded and lets a shopper simulate source changes.
+- Ask for clarification on 100LC, keep unrelated vehicles outside the factory equipment answers and flag conflicting series or chassis references.
+- Include buyer and vehicle scope tests. The demo uses no live pricing or seller data.
+
 ## 1.5.0 - 2026-12-11
 
 - Add five one-click steering-gear examples to the keyless browser lookup, next to the August 2002 example: a July 2002 build with one catalog row, a September 2002 build where the catalog omits the day of the change, a November 2002 build with no reviewed row, a lookup with no manufacture month, and a July 2002 lookup offered the separate assembly number. Each example shows a different decision reason from the bundled catalog and uses the same matcher as the CLI and MCP tool.
